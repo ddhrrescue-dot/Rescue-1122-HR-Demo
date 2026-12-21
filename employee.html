@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rescue 1122 - Employee Management</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: #f1f5f2;
+  color: #24352b;
+}
+header {
+  background: #075b36;
+  color: white;
+  padding: 22px 15px;
+  text-align: center;
+}
+header h2 { margin: 5px; }
+.container { padding: 18px; }
+h3 { color: #075b36; }
+.search {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bbb;
+  border-radius: 7px;
+  box-sizing: border-box;
+  margin: 10px 0 18px;
+  font-size: 16px;
+}
+.table-box {
+  overflow-x: auto;
+  background: white;
+  border-radius: 8px;
+  padding: 10px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 650px;
+}
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+th {
+  background: #e0eee5;
+  color: #075b36;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  color: #666;
+  font-size: 13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h2>RESCUE 1122</h2>
+<h3 style="color:white">Employee Management System</h3>
+<p>Human Resource Wing | Punjab</p>
+</header>
+
+<div class="container">
+<h3>Employee Records</h3>
+
+<input class="search" type="text"
+id="searchBox"
+placeholder="Search employee, designation or district..."
+onkeyup="searchEmployees()">
+
+<div class="table-box">
+<table id="employeeTable">
+<thead>
+<tr>
+<th>Service No.</th>
+<th>Employee Name</th>
+<th>Designation</th>
+<th>BPS</th>
+<th>District</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10001</td>
+<td>Ali Ahmed</td>
+<td>Emergency Officer</td>
+<td>17</td>
+<td>Lahore</td>
+<td>Active</td>
+</tr>
+<tr>
+<td>10002</td>
+<td>Usman Tariq</td>
+<td>Station Coordinator</td>
+<td>14</td>
+<td>Rawalpindi</td>
+<td>Active</td>
+</tr>
+<tr>
+<td>10003</td>
+<td>Hassan Raza</td>
+<td>Rescue Driver</td>
+<td>11</td>
+<td>Multan</td>
+<td>Active</td>
+</tr>
+<tr>
+<td>10004</td>
+<td>Ahmed Bilal</td>
+<td>EMT</td>
+<td>11</td>
+<td>Faisalabad</td>
+<td>Active</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+<footer>
+Rescue 1122 HR Demo | For demonstration only
+</footer>
+
+<script>
+function searchEmployees() {
+  let input = document.getElementById("searchBox");
+  let filter = input.value.toLowerCase();
+  let rows = document.querySelectorAll("#employeeTable tbody tr");
+
+  rows.forEach(function(row) {
+    row.style.display =
+      row.innerText.toLowerCase().includes(filter)
+      ? "" : "none";
+  });
+}
+</script>
+
+</body>
+</html>
