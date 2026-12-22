@@ -20,6 +20,7 @@ button:hover{opacity:.92}
 .edit{background:#2765a5}
 .delete{background:#b42318}
 .secondary{background:#526059}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
 .tab-btn{background:#e0eee5;color:#075b36;font-weight:bold}
 .tab-btn.active{background:#075b36;color:#fff}
 .table-box{overflow-x:auto;background:#fff;padding:10px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -186,7 +187,12 @@ footer{text-align:center;padding:20px;color:#666}
 
   <div class="panel">
     <h3>Employee Records</h3>
-    <p id="totalEmployees">Total Employees: 0</p>
+    <div class="toolbar">
+      <p id="totalEmployees" style="margin:0 8px 0 0">Total Employees: 0</p>
+      <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
+      <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
+      <input id="importJsonFile" type="file" accept="application/json,.json" hidden>
+    </div>
     <input id="searchBox" placeholder="Search employee, service number, district, or posting...">
   </div>
 
@@ -484,6 +490,59 @@ function saveHistory() {
 function saveExtras() {
   localStorage.setItem(extrasKey, JSON.stringify(profileExtras));
 }
+
+document.getElementById("exportJsonBtn").onclick = () => {
+  const payload = {
+    app: "rescue1122_hr_demo",
+    exportedAt: new Date().toISOString(),
+    employees,
+    serviceHistory,
+    profileExtras
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `rescue1122-hr-backup-${new Date().toISOString().slice(0, 10)}.json`;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+};
+
+const importInput = document.getElementById("importJsonFile");
+document.getElementById("importJsonBtn").onclick = () => importInput.click();
+
+importInput.onchange = function() {
+  const file = this.files && this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result || ""));
+      if (!parsed || !Array.isArray(parsed.employees)) {
+        alert("Invalid backup file: missing employees array.");
+        return;
+      }
+      if (!confirm(`Replace current demo records with ${parsed.employees.length} imported employees?`)) {
+        return;
+      }
+      employees = parsed.employees;
+      serviceHistory = (parsed.serviceHistory && typeof parsed.serviceHistory === "object") ? parsed.serviceHistory : {};
+      profileExtras = (parsed.profileExtras && typeof parsed.profileExtras === "object") ? parsed.profileExtras : {};
+      saveRecords();
+      saveHistory();
+      saveExtras();
+      render();
+      alert("Backup imported successfully.");
+    } catch (e) {
+      alert("Could not read JSON file.");
+    } finally {
+      importInput.value = "";
+    }
+  };
+  reader.readAsText(file);
+};
 
 function getExtras(serviceNo) {
   if (!profileExtras[serviceNo]) {
