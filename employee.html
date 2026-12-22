@@ -12,6 +12,7 @@ header h3{color:#fff;margin:6px 0}
 .container{max-width:1160px;margin:auto;padding:16px}
 .panel{background:#fff;padding:16px;border-radius:9px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 h3{color:#075b36;margin-top:0}
+h4{color:#075b36;margin:14px 0 8px}
 input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #bbb;border-radius:6px;font-size:15px;font-family:inherit}
 button{padding:9px 13px;border:0;border-radius:6px;background:#075b36;color:#fff;margin:2px;cursor:pointer;font-size:14px}
 button:hover{opacity:.92}
@@ -30,13 +31,17 @@ footer{text-align:center;padding:20px;color:#666}
 /* Profile Modal */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
 .modal-backdrop.open{display:flex}
-.modal{background:#fff;width:100%;max-width:740px;max-height:90vh;overflow-y:auto;border-radius:10px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
-.modal-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3e8e5;padding-bottom:10px;margin-bottom:10px}
+.modal{background:#fff;width:100%;max-width:780px;max-height:90vh;overflow-y:auto;border-radius:10px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e3e8e5;padding-bottom:10px;margin-bottom:10px}
+.modal-actions{display:flex;gap:6px;flex-wrap:wrap}
 .tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px;border-bottom:1px solid #e3e8e5;padding-bottom:10px}
+.profile-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#f6f9f7;padding:12px;border-radius:8px;border:1px solid #e1eae4;margin-bottom:12px}
+.avatar-box{width:84px;height:84px;border-radius:8px;background:#e0eee5;border:1px solid #c5dacd;display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:bold;color:#075b36;font-size:22px;flex-shrink:0}
+.avatar-box img{width:100%;height:100%;object-fit:cover}
 .profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:12px}
 .profile-item{background:#f6f9f7;padding:10px;border-radius:6px;border:1px solid #e1eae4}
 .profile-label{font-size:12px;color:#526059;text-transform:uppercase;letter-spacing:.03em}
-.profile-value{font-size:15px;font-weight:bold;margin-top:3px}
+.profile-value{font-size:15px;font-weight:bold;margin-top:3px;white-space:pre-line}
 .history-list{list-style:none;padding:0;margin:0 0 14px}
 .history-list li{background:#f6f9f7;border-left:4px solid #075b36;padding:10px 12px;border-radius:4px;margin-bottom:8px}
 .history-meta{font-size:12px;color:#526059}
@@ -44,7 +49,37 @@ footer{text-align:center;padding:20px;color:#666}
 .history-form .full{grid-column:1 / -1}
 .check-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #dce5e0}
 .check-row input[type="checkbox"]{width:auto;margin:0}
+.print-only-heading{display:none}
 @media (max-width:600px){.history-form{grid-template-columns:1fr}}
+
+/* 1-Page Print Summary */
+@media print {
+  @page { size: A4 portrait; margin: 8mm; }
+  body{background:#fff;font-size:10px}
+  body > header,
+  body > .container,
+  body > footer,
+  .modal-actions,
+  .tab-bar,
+  #historyForm,
+  #saveLeaveBtn,
+  #saveExtrasTabBtn,
+  #leaveSavedMsg,
+  #extrasSavedMsg{display:none !important}
+  .modal-backdrop.open{position:static;background:none;padding:0;display:block}
+  .modal{max-height:none;overflow:visible;box-shadow:none;width:100%;max-width:100%;padding:0;border-radius:0}
+  .modal-header{margin-bottom:6px;padding-bottom:4px}
+  .print-only-heading{display:block;font-size:10px;color:#526059;margin-bottom:6px}
+  .tab-panel,.tab-panel[hidden]{display:block !important}
+  .profile-top{padding:8px;margin-bottom:6px}
+  .avatar-box{width:60px;height:60px;font-size:16px}
+  .profile-grid{grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px}
+  .profile-item{padding:5px 7px}
+  .profile-value{font-size:11px}
+  .history-list li{padding:5px 7px;margin-bottom:4px;break-inside:avoid}
+  .check-row{padding:3px 0;break-inside:avoid}
+  input,select,textarea{border:1px solid #ccc;padding:4px 6px;margin:2px 0 5px;font-size:10px}
+}
 </style>
 </head>
 <body>
@@ -87,8 +122,23 @@ footer{text-align:center;padding:20px;color:#666}
         <option>Other</option>
       </select>
 
+      <label for="bloodGroup">Blood Group</label>
+      <select id="bloodGroup">
+        <option value="">Select Blood Group</option>
+        <option>A+</option><option>A-</option>
+        <option>B+</option><option>B-</option>
+        <option>O+</option><option>O-</option>
+        <option>AB+</option><option>AB-</option>
+      </select>
+
+      <label for="height">Height (e.g. 5'9" or 175 cm)</label>
+      <input id="height" placeholder="e.g. 5'9&quot; / 175 cm">
+
       <label for="joiningDate">Date of Joining</label>
       <input id="joiningDate" type="date">
+
+      <label for="promotionDate">Last Promotion Date</label>
+      <input id="promotionDate" type="date">
 
       <label for="employmentType">Employment Type</label>
       <select id="employmentType">
@@ -110,6 +160,12 @@ footer{text-align:center;padding:20px;color:#666}
         <option>Retired</option>
         <option>Transferred</option>
       </select>
+
+      <label for="photoUrl">Picture URL (Demo only)</label>
+      <input id="photoUrl" placeholder="https://... (optional)">
+
+      <label for="photoFile">Or Upload Small Photo (Demo only)</label>
+      <input id="photoFile" type="file" accept="image/*">
 
       <button type="submit" id="saveButton">Save Employee</button>
       <button type="button" id="cancelButton" class="secondary" hidden>Cancel Edit</button>
@@ -144,28 +200,63 @@ footer{text-align:center;padding:20px;color:#666}
 
 </div>
 
-<!-- Employee Profile Modal with Tabs -->
+<!-- Employee Profile Modal with Tabs & 1-Page Print Summary -->
 <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div class="modal-header">
       <h3 id="modalTitle" style="margin:0">Employee Profile</h3>
-      <button type="button" id="closeModalBtn" class="secondary">Close</button>
+      <div class="modal-actions">
+        <button type="button" id="printSummaryBtn">Print 1-Page Summary</button>
+        <button type="button" id="closeModalBtn" class="secondary">Close</button>
+      </div>
     </div>
+
+    <div id="printMeta" class="print-only-heading">Rescue 1122 HR Management System • 1-Page Employee Summary (Demo)</div>
 
     <div class="tab-bar">
       <button type="button" class="tab-btn active" data-tab="overview">Overview</button>
+      <button type="button" class="tab-btn" data-tab="family">Addresses &amp; Family</button>
       <button type="button" class="tab-btn" data-tab="history">Service History</button>
+      <button type="button" class="tab-btn" data-tab="education">Education &amp; Courses</button>
       <button type="button" class="tab-btn" data-tab="leave">Attendance &amp; Leave</button>
       <button type="button" class="tab-btn" data-tab="checklist">Checklist</button>
     </div>
 
     <!-- Tab 1: Overview -->
     <div id="tab-overview" class="tab-panel">
+      <h4>Overview</h4>
+      <div id="profileTop" class="profile-top"></div>
       <div id="profileDetails" class="profile-grid"></div>
     </div>
 
-    <!-- Tab 2: Service History -->
+    <!-- Tab 2: Addresses & Family -->
+    <div id="tab-family" class="tab-panel" hidden>
+      <h4>Addresses &amp; Family Details</h4>
+      <div class="profile-grid">
+        <div class="profile-item">
+          <label class="profile-label" for="currentAddress">Current Address (Demo)</label>
+          <textarea id="currentAddress" rows="2" placeholder="Street, area, city"></textarea>
+        </div>
+        <div class="profile-item">
+          <label class="profile-label" for="permanentAddress">Permanent Address (Demo)</label>
+          <textarea id="permanentAddress" rows="2" placeholder="Domicile / home address"></textarea>
+        </div>
+        <div class="profile-item">
+          <label class="profile-label" for="familyDetails">Family / Next-of-Kin</label>
+          <textarea id="familyDetails" rows="2" placeholder="Father/spouse name, relation, contact"></textarea>
+        </div>
+        <div class="profile-item">
+          <label class="profile-label" for="childrenDetails">Children Details</label>
+          <textarea id="childrenDetails" rows="2" placeholder="Count, ages, or notes"></textarea>
+        </div>
+      </div>
+      <button type="button" id="saveExtrasTabBtn">Save Addresses &amp; Family</button>
+      <span id="extrasSavedMsg" style="margin-left:8px;color:#075b36;font-size:13px;"></span>
+    </div>
+
+    <!-- Tab 3: Service History -->
     <div id="tab-history" class="tab-panel" hidden>
+      <h4>Service History</h4>
       <ul id="historyList" class="history-list"></ul>
       <form id="historyForm" class="history-form">
         <div>
@@ -191,8 +282,26 @@ footer{text-align:center;padding:20px;color:#666}
       </form>
     </div>
 
-    <!-- Tab 3: Attendance & Leave -->
+    <!-- Tab 4: Education & Courses -->
+    <div id="tab-education" class="tab-panel" hidden>
+      <h4>Education &amp; Courses Done</h4>
+      <div class="profile-grid">
+        <div class="profile-item">
+          <label class="profile-label" for="educationInfo">Education / Qualification</label>
+          <textarea id="educationInfo" rows="3" placeholder="Degree, diploma, institute"></textarea>
+        </div>
+        <div class="profile-item">
+          <label class="profile-label" for="coursesDone">Courses &amp; Certifications Done</label>
+          <textarea id="coursesDone" rows="3" placeholder="EMT, firefighting, driving, leadership courses"></textarea>
+        </div>
+      </div>
+      <button type="button" id="saveEduBtn">Save Education &amp; Courses</button>
+      <span id="eduSavedMsg" style="margin-left:8px;color:#075b36;font-size:13px;"></span>
+    </div>
+
+    <!-- Tab 5: Attendance & Leave -->
     <div id="tab-leave" class="tab-panel" hidden>
+      <h4>Attendance &amp; Leave</h4>
       <div class="profile-grid">
         <div class="profile-item">
           <label class="profile-label" for="leaveBalance">Leave Balance (Demo)</label>
@@ -207,8 +316,9 @@ footer{text-align:center;padding:20px;color:#666}
       <span id="leaveSavedMsg" style="margin-left:8px;color:#075b36;font-size:13px;"></span>
     </div>
 
-    <!-- Tab 4: Checklist -->
+    <!-- Tab 6: Checklist -->
     <div id="tab-checklist" class="tab-panel" hidden>
+      <h4>Checklist</h4>
       <div id="checklistItems"></div>
     </div>
   </div>
@@ -225,14 +335,14 @@ const CHECKLIST_LABELS = [
   "Service file & CNIC copy verified (demo)",
   "Uniform & safety gear issued",
   "Station reporting & duty roster assigned",
-  "Emergency contact confirmed"
+  "Emergency contact & family record confirmed"
 ];
 
 const sample = [
-  {serviceNo:"10001",name:"Ali Ahmed",designation:"Emergency Officer",bps:"17",district:"Lahore",dob:"1990-05-10",gender:"Male",joiningDate:"2015-01-10",employmentType:"Regular",mobile:"03000000001",posting:"Lahore Central",status:"Active"},
-  {serviceNo:"10002",name:"Usman Tariq",designation:"Station Coordinator",bps:"14",district:"Rawalpindi",dob:"1992-07-15",gender:"Male",joiningDate:"2017-03-12",employmentType:"Regular",mobile:"03000000002",posting:"Rawalpindi",status:"Active"},
-  {serviceNo:"10003",name:"Hassan Raza",designation:"Rescue Driver",bps:"11",district:"Multan",dob:"1994-02-20",gender:"Male",joiningDate:"2019-06-01",employmentType:"Regular",mobile:"03000000003",posting:"Multan",status:"Active"},
-  {serviceNo:"10004",name:"Ahmed Bilal",designation:"EMT",bps:"11",district:"Faisalabad",dob:"1995-09-11",gender:"Male",joiningDate:"2020-08-15",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active"}
+  {serviceNo:"10001",name:"Ali Ahmed",designation:"Emergency Officer",bps:"17",district:"Lahore",dob:"1990-05-10",gender:"Male",bloodGroup:"O+",height:"5'10\"",joiningDate:"2015-01-10",promotionDate:"2022-04-01",employmentType:"Regular",mobile:"03000000001",posting:"Lahore Central",status:"Active",photoUrl:""},
+  {serviceNo:"10002",name:"Usman Tariq",designation:"Station Coordinator",bps:"14",district:"Rawalpindi",dob:"1992-07-15",gender:"Male",bloodGroup:"B+",height:"5'9\"",joiningDate:"2017-03-12",promotionDate:"2023-01-15",employmentType:"Regular",mobile:"03000000002",posting:"Rawalpindi",status:"Active",photoUrl:""},
+  {serviceNo:"10003",name:"Hassan Raza",designation:"Rescue Driver",bps:"11",district:"Multan",dob:"1994-02-20",gender:"Male",bloodGroup:"A+",height:"5'8\"",joiningDate:"2019-06-01",promotionDate:"",employmentType:"Regular",mobile:"03000000003",posting:"Multan",status:"Active",photoUrl:""},
+  {serviceNo:"10004",name:"Ahmed Bilal",designation:"EMT",bps:"11",district:"Faisalabad",dob:"1995-09-11",gender:"Male",bloodGroup:"AB+",height:"5'7\"",joiningDate:"2020-08-15",promotionDate:"",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",photoUrl:""}
 ];
 
 function loadJson(key, fallback) {
@@ -257,10 +367,12 @@ if (!profileExtras || typeof profileExtras !== "object") profileExtras = {};
 
 let editing = null;
 let activeProfileServiceNo = null;
+let uploadedPhotoData = "";
 
 const fields = [
   "serviceNo","name","designation","bps","district","dob",
-  "gender","joiningDate","employmentType","mobile","posting","status"
+  "gender","bloodGroup","height","joiningDate","promotionDate",
+  "employmentType","mobile","posting","status","photoUrl"
 ];
 
 function getFormRecord() {
@@ -268,6 +380,7 @@ function getFormRecord() {
   fields.forEach(id => {
     record[id] = document.getElementById(id).value.trim();
   });
+  if (uploadedPhotoData) record.photoUrl = uploadedPhotoData;
   return record;
 }
 
@@ -275,7 +388,19 @@ function fillForm(record) {
   fields.forEach(id => {
     document.getElementById(id).value = record[id] || "";
   });
+  uploadedPhotoData = (record.photoUrl && record.photoUrl.startsWith("data:")) ? record.photoUrl : "";
 }
+
+document.getElementById("photoFile").onchange = function() {
+  const file = this.files && this.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    uploadedPhotoData = String(reader.result || "");
+    document.getElementById("photoUrl").value = "(Uploaded image attached)";
+  };
+  reader.readAsDataURL(file);
+};
 
 function saveRecords() {
   localStorage.setItem(storageKey, JSON.stringify(employees));
@@ -294,6 +419,12 @@ function getExtras(serviceNo) {
     profileExtras[serviceNo] = {
       leaveBalance: "",
       attendanceNote: "",
+      currentAddress: "",
+      permanentAddress: "",
+      familyDetails: "",
+      childrenDetails: "",
+      educationInfo: "",
+      coursesDone: "",
       checklist: [false, false, false, false]
     };
   }
@@ -361,6 +492,10 @@ function render() {
     });
 }
 
+function getInitials(name) {
+  return String(name || "HR").split(/\s+/).slice(0, 2).map(p => p[0] || "").join("").toUpperCase() || "HR";
+}
+
 function openProfile(serviceNo) {
   const emp = employees.find(e => e.serviceNo === serviceNo);
   if (!emp) return;
@@ -368,17 +503,33 @@ function openProfile(serviceNo) {
 
   document.getElementById("modalTitle").textContent = `${emp.name} (${emp.serviceNo})`;
 
+  const top = document.getElementById("profileTop");
+  top.replaceChildren();
+  const avatar = document.createElement("div");
+  avatar.className = "avatar-box";
+  if (emp.photoUrl && (emp.photoUrl.startsWith("http") || emp.photoUrl.startsWith("data:image/"))) {
+    const img = document.createElement("img");
+    img.src = emp.photoUrl;
+    img.alt = emp.name;
+    avatar.appendChild(img);
+  } else {
+    avatar.textContent = getInitials(emp.name);
+  }
+  const intro = document.createElement("div");
+  intro.innerHTML = `<div style="font-size:18px;font-weight:bold;">${emp.name}</div>
+    <div style="color:#526059;font-size:13px;">${emp.designation} • BPS-${emp.bps} • ${emp.district}</div>
+    <div style="color:#075b36;font-size:13px;margin-top:2px;">Status: ${emp.status} • Posting: ${emp.posting || "-"}</div>`;
+  top.append(avatar, intro);
+
   const labels = [
     ["Service No.", emp.serviceNo],
-    ["Designation", emp.designation],
-    ["BPS", emp.bps],
-    ["District", emp.district],
-    ["Current Posting", emp.posting],
-    ["Status", emp.status],
     ["Employment Type", emp.employmentType],
     ["Joining Date", emp.joiningDate],
+    ["Last Promotion", emp.promotionDate],
     ["Date of Birth", emp.dob],
     ["Gender", emp.gender],
+    ["Blood Group", emp.bloodGroup],
+    ["Height", emp.height],
     ["Mobile", emp.mobile]
   ];
 
@@ -398,7 +549,7 @@ function openProfile(serviceNo) {
   });
 
   renderHistory(serviceNo);
-  renderLeaveAndChecklist(serviceNo);
+  renderExtrasTabs(serviceNo);
   setActiveTab("overview");
   document.getElementById("profileModal").classList.add("open");
 }
@@ -427,11 +578,20 @@ function renderHistory(serviceNo) {
   });
 }
 
-function renderLeaveAndChecklist(serviceNo) {
+function renderExtrasTabs(serviceNo) {
   const extra = getExtras(serviceNo);
+  document.getElementById("currentAddress").value = extra.currentAddress || "";
+  document.getElementById("permanentAddress").value = extra.permanentAddress || "";
+  document.getElementById("familyDetails").value = extra.familyDetails || "";
+  document.getElementById("childrenDetails").value = extra.childrenDetails || "";
+  document.getElementById("educationInfo").value = extra.educationInfo || "";
+  document.getElementById("coursesDone").value = extra.coursesDone || "";
   document.getElementById("leaveBalance").value = extra.leaveBalance || "";
   document.getElementById("attendanceNote").value = extra.attendanceNote || "";
-  document.getElementById("leaveSavedMsg").textContent = "";
+
+  ["extrasSavedMsg", "eduSavedMsg", "leaveSavedMsg"].forEach(id => {
+    document.getElementById(id).textContent = "";
+  });
 
   const box = document.getElementById("checklistItems");
   box.replaceChildren();
@@ -456,6 +616,34 @@ function renderLeaveAndChecklist(serviceNo) {
 document.querySelectorAll(".tab-btn").forEach(btn => {
   btn.onclick = () => setActiveTab(btn.dataset.tab);
 });
+
+document.getElementById("printSummaryBtn").onclick = () => {
+  if (!activeProfileServiceNo) return;
+  const emp = employees.find(e => e.serviceNo === activeProfileServiceNo);
+  document.getElementById("printMeta").textContent =
+    `Rescue 1122 HR Summary • ${emp ? emp.name + " (" + emp.serviceNo + ")" : ""} • Printed ${new Date().toISOString().slice(0, 10)}`;
+  window.print();
+};
+
+document.getElementById("saveExtrasTabBtn").onclick = () => {
+  if (!activeProfileServiceNo) return;
+  const extra = getExtras(activeProfileServiceNo);
+  extra.currentAddress = document.getElementById("currentAddress").value.trim();
+  extra.permanentAddress = document.getElementById("permanentAddress").value.trim();
+  extra.familyDetails = document.getElementById("familyDetails").value.trim();
+  extra.childrenDetails = document.getElementById("childrenDetails").value.trim();
+  saveExtras();
+  document.getElementById("extrasSavedMsg").textContent = "Saved";
+};
+
+document.getElementById("saveEduBtn").onclick = () => {
+  if (!activeProfileServiceNo) return;
+  const extra = getExtras(activeProfileServiceNo);
+  extra.educationInfo = document.getElementById("educationInfo").value.trim();
+  extra.coursesDone = document.getElementById("coursesDone").value.trim();
+  saveExtras();
+  document.getElementById("eduSavedMsg").textContent = "Saved";
+};
 
 document.getElementById("saveLeaveBtn").onclick = () => {
   if (!activeProfileServiceNo) return;
@@ -516,6 +704,13 @@ document.getElementById("employeeForm").onsubmit = function(event) {
         note: `Posting updated from ${prev.posting} to ${record.posting}`
       });
     }
+    if (record.promotionDate && record.promotionDate !== prev.promotionDate) {
+      appendHistory(record.serviceNo, {
+        date: record.promotionDate,
+        type: "Promotion",
+        note: `Promotion recorded (BPS-${record.bps}, ${record.designation})`
+      });
+    }
   } else {
     employees.push(record);
     if (record.posting) {
@@ -529,6 +724,7 @@ document.getElementById("employeeForm").onsubmit = function(event) {
 
   saveRecords();
   this.reset();
+  uploadedPhotoData = "";
   editing = null;
   document.getElementById("formTitle").textContent = "Add New Employee";
   document.getElementById("saveButton").textContent = "Save Employee";
@@ -561,6 +757,7 @@ function deleteEmployee(serviceNo) {
 
 document.getElementById("cancelButton").onclick = function() {
   editing = null;
+  uploadedPhotoData = "";
   document.getElementById("employeeForm").reset();
   document.getElementById("formTitle").textContent = "Add New Employee";
   document.getElementById("saveButton").textContent = "Save Employee";
