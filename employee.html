@@ -21,6 +21,9 @@ button:hover{opacity:.92}
 .delete{background:#b42318}
 .secondary{background:#526059}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:6px 0 10px}
+.filter-grid label{display:block;font-size:12px;font-weight:bold;color:#526059;text-transform:uppercase;letter-spacing:.03em}
+.filter-grid select{margin:4px 0 0;padding:9px;font-size:14px}
 .tab-btn{background:#e0eee5;color:#075b36;font-weight:bold}
 .tab-btn.active{background:#075b36;color:#fff}
 .table-box{overflow-x:auto;background:#fff;padding:10px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
@@ -147,11 +150,17 @@ footer{text-align:center;padding:20px;color:#666}
       <label for="height">Height (e.g. 5'9" or 175 cm)</label>
       <input id="height" placeholder="e.g. 5'9&quot; / 175 cm">
 
+      <label for="medicalFitness">Medical Fitness (Demo only)</label>
+      <input id="medicalFitness" placeholder="e.g. Fit for Duty / Category B / Pending Review">
+
       <label for="joiningDate">Date of Joining</label>
       <input id="joiningDate" type="date">
 
       <label for="promotionDate">Last Promotion Date</label>
       <input id="promotionDate" type="date">
+
+      <label for="retirementDate">Retirement Date (if applicable)</label>
+      <input id="retirementDate" type="date">
 
       <label for="employmentType">Employment Type</label>
       <select id="employmentType">
@@ -170,9 +179,16 @@ footer{text-align:center;padding:20px;color:#666}
       <select id="status">
         <option>Active</option>
         <option>On Leave</option>
-        <option>Retired</option>
         <option>Transferred</option>
+        <option>Retired</option>
+        <option>In-Service Death</option>
       </select>
+
+      <label for="deathDate">In-Service Death Date (if applicable)</label>
+      <input id="deathDate" type="date">
+
+      <label for="deathNotes">In-Service Death / Survivor Notes (Demo only)</label>
+      <textarea id="deathNotes" rows="2" placeholder="Duty incident ref, pension/survivor status"></textarea>
 
       <label for="photoUrl">Picture URL (Demo only)</label>
       <input id="photoUrl" placeholder="https://... (optional)">
@@ -191,9 +207,38 @@ footer{text-align:center;padding:20px;color:#666}
       <p id="totalEmployees" style="margin:0 8px 0 0">Total Employees: 0</p>
       <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
       <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
+      <button type="button" id="clearFiltersBtn" class="secondary">Clear Filters</button>
       <input id="importJsonFile" type="file" accept="application/json,.json" hidden>
     </div>
-    <input id="searchBox" placeholder="Search employee, service number, district, or posting...">
+
+    <input id="searchBox" placeholder="Search employee, service number, district, posting, or medical fitness...">
+
+    <div class="filter-grid">
+      <div>
+        <label for="filterEducation">Same Education</label>
+        <select id="filterEducation">
+          <option value="">All Education</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterHeight">Same Height</label>
+        <select id="filterHeight">
+          <option value="">All Heights</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterJoining">Same Joining Date</label>
+        <select id="filterJoining">
+          <option value="">All Joining Dates</option>
+        </select>
+      </div>
+      <div>
+        <label for="filterPromotion">Same Promotion Date</label>
+        <select id="filterPromotion">
+          <option value="">All Promotion Dates</option>
+        </select>
+      </div>
+    </div>
   </div>
 
   <div class="table-box">
@@ -289,6 +334,8 @@ footer{text-align:center;padding:20px;color:#666}
             <option>Posting</option>
             <option>Transfer</option>
             <option>Promotion</option>
+            <option>Retirement</option>
+            <option>In-Service Death</option>
             <option>Leave / Attachment</option>
           </select>
         </div>
@@ -416,10 +463,10 @@ const CHECKLIST_LABELS = [
 ];
 
 const sample = [
-  {serviceNo:"10001",name:"Ali Ahmed",designation:"Emergency Officer",bps:"17",district:"Lahore",dob:"1990-05-10",gender:"Male",bloodGroup:"O+",height:"5'10\"",joiningDate:"2015-01-10",promotionDate:"2022-04-01",employmentType:"Regular",mobile:"03000000001",posting:"Lahore Central",status:"Active",photoUrl:""},
-  {serviceNo:"10002",name:"Usman Tariq",designation:"Station Coordinator",bps:"14",district:"Rawalpindi",dob:"1992-07-15",gender:"Male",bloodGroup:"B+",height:"5'9\"",joiningDate:"2017-03-12",promotionDate:"2023-01-15",employmentType:"Regular",mobile:"03000000002",posting:"Rawalpindi",status:"Active",photoUrl:""},
-  {serviceNo:"10003",name:"Hassan Raza",designation:"Rescue Driver",bps:"11",district:"Multan",dob:"1994-02-20",gender:"Male",bloodGroup:"A+",height:"5'8\"",joiningDate:"2019-06-01",promotionDate:"",employmentType:"Regular",mobile:"03000000003",posting:"Multan",status:"Active",photoUrl:""},
-  {serviceNo:"10004",name:"Ahmed Bilal",designation:"EMT",bps:"11",district:"Faisalabad",dob:"1995-09-11",gender:"Male",bloodGroup:"AB+",height:"5'7\"",joiningDate:"2020-08-15",promotionDate:"",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",photoUrl:""}
+  {serviceNo:"10001",name:"Ali Ahmed",designation:"Emergency Officer",bps:"17",district:"Lahore",dob:"1990-05-10",gender:"Male",bloodGroup:"O+",height:"5'10\"",medicalFitness:"Fit for Duty",joiningDate:"2015-01-10",promotionDate:"2022-04-01",retirementDate:"2050-05-10",employmentType:"Regular",mobile:"03000000001",posting:"Lahore Central",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10002",name:"Usman Tariq",designation:"Station Coordinator",bps:"14",district:"Rawalpindi",dob:"1992-07-15",gender:"Male",bloodGroup:"B+",height:"5'9\"",medicalFitness:"Fit for Duty",joiningDate:"2017-03-12",promotionDate:"2023-01-15",retirementDate:"2052-07-15",employmentType:"Regular",mobile:"03000000002",posting:"Rawalpindi",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10003",name:"Hassan Raza",designation:"Rescue Driver",bps:"11",district:"Multan",dob:"1994-02-20",gender:"Male",bloodGroup:"A+",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2019-06-01",promotionDate:"",retirementDate:"2054-02-20",employmentType:"Regular",mobile:"03000000003",posting:"Multan",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10004",name:"Ahmed Bilal",designation:"EMT",bps:"11",district:"Faisalabad",dob:"1995-09-11",gender:"Male",bloodGroup:"AB+",height:"5'7\"",medicalFitness:"Pending Review",joiningDate:"2020-08-15",promotionDate:"",retirementDate:"",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",deathDate:"",deathNotes:"",photoUrl:""}
 ];
 
 function loadJson(key, fallback) {
@@ -448,8 +495,9 @@ let uploadedPhotoData = "";
 
 const fields = [
   "serviceNo","name","designation","bps","district","dob",
-  "gender","bloodGroup","height","joiningDate","promotionDate",
-  "employmentType","mobile","posting","status","photoUrl"
+  "gender","bloodGroup","height","medicalFitness","joiningDate",
+  "promotionDate","retirementDate","employmentType","mobile",
+  "posting","status","deathDate","deathNotes","photoUrl"
 ];
 
 function getFormRecord() {
@@ -533,6 +581,7 @@ importInput.onchange = function() {
       saveRecords();
       saveHistory();
       saveExtras();
+      populateFilterOptions();
       render();
       alert("Backup imported successfully.");
     } catch (e) {
@@ -582,47 +631,108 @@ function setActiveTab(tabName) {
   });
 }
 
+function syncSelectOptions(selectId, values, placeholder) {
+  const select = document.getElementById(selectId);
+  const current = select.value;
+  select.replaceChildren();
+  const baseOpt = document.createElement("option");
+  baseOpt.value = "";
+  baseOpt.textContent = placeholder;
+  select.appendChild(baseOpt);
+
+  values.forEach(val => {
+    const opt = document.createElement("option");
+    opt.value = val;
+    opt.textContent = val;
+    select.appendChild(opt);
+  });
+  select.value = values.includes(current) ? current : "";
+}
+
+function populateFilterOptions() {
+  const eduSet = new Set();
+  const heightSet = new Set();
+  const joinSet = new Set();
+  const promoSet = new Set();
+
+  employees.forEach(e => {
+    const edu = (getExtras(e.serviceNo).educationInfo || "").trim();
+    if (edu) eduSet.add(edu);
+    if (e.height) heightSet.add(e.height.trim());
+    if (e.joiningDate) joinSet.add(e.joiningDate.trim());
+    if (e.promotionDate) promoSet.add(e.promotionDate.trim());
+  });
+
+  syncSelectOptions("filterEducation", Array.from(eduSet).sort(), "All Education");
+  syncSelectOptions("filterHeight", Array.from(heightSet).sort(), "All Heights");
+  syncSelectOptions("filterJoining", Array.from(joinSet).sort(), "All Joining Dates");
+  syncSelectOptions("filterPromotion", Array.from(promoSet).sort(), "All Promotion Dates");
+}
+
 function render() {
   const table = document.getElementById("employeeTable");
   const query = document.getElementById("searchBox").value.toLowerCase();
+  const fEdu = document.getElementById("filterEducation").value;
+  const fHeight = document.getElementById("filterHeight").value;
+  const fJoin = document.getElementById("filterJoining").value;
+  const fPromo = document.getElementById("filterPromotion").value;
+
   table.replaceChildren();
 
-  document.getElementById("totalEmployees").textContent = "Total Employees: " + employees.length;
+  const filtered = employees.filter(e => {
+    const extra = getExtras(e.serviceNo);
+    const searchable = Object.values(e).concat(
+      extra.educationInfo || "",
+      extra.coursesDone || "",
+      e.medicalFitness || "",
+      e.retirementDate || "",
+      e.deathDate || "",
+      e.deathNotes || ""
+    );
+    const matchesQuery = searchable.some(v => String(v || "").toLowerCase().includes(query));
+    if (!matchesQuery) return false;
+    if (fEdu && (extra.educationInfo || "").trim() !== fEdu) return false;
+    if (fHeight && (e.height || "").trim() !== fHeight) return false;
+    if (fJoin && (e.joiningDate || "").trim() !== fJoin) return false;
+    if (fPromo && (e.promotionDate || "").trim() !== fPromo) return false;
+    return true;
+  });
 
-  employees
-    .filter(e => Object.values(e).some(v => String(v || "").toLowerCase().includes(query)))
-    .forEach(e => {
-      const row = document.createElement("tr");
-      [
-        e.serviceNo, e.name, e.designation, e.bps, e.district,
-        e.posting, e.joiningDate, e.employmentType, e.status
-      ].forEach(value => {
-        const cell = document.createElement("td");
-        cell.textContent = value || "-";
-        row.appendChild(cell);
-      });
+  document.getElementById("totalEmployees").textContent =
+    `Total Employees: ${employees.length} (Showing: ${filtered.length})`;
 
-      const actions = document.createElement("td");
-
-      const view = document.createElement("button");
-      view.textContent = "View";
-      view.className = "view";
-      view.onclick = () => openProfile(e.serviceNo);
-
-      const edit = document.createElement("button");
-      edit.textContent = "Edit";
-      edit.className = "edit";
-      edit.onclick = () => editEmployee(e.serviceNo);
-
-      const del = document.createElement("button");
-      del.textContent = "Delete";
-      del.className = "delete";
-      del.onclick = () => deleteEmployee(e.serviceNo);
-
-      actions.append(view, edit, del);
-      row.appendChild(actions);
-      table.appendChild(row);
+  filtered.forEach(e => {
+    const row = document.createElement("tr");
+    [
+      e.serviceNo, e.name, e.designation, e.bps, e.district,
+      e.posting, e.joiningDate, e.employmentType, e.status
+    ].forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value || "-";
+      row.appendChild(cell);
     });
+
+    const actions = document.createElement("td");
+
+    const view = document.createElement("button");
+    view.textContent = "View";
+    view.className = "view";
+    view.onclick = () => openProfile(e.serviceNo);
+
+    const edit = document.createElement("button");
+    edit.textContent = "Edit";
+    edit.className = "edit";
+    edit.onclick = () => editEmployee(e.serviceNo);
+
+    const del = document.createElement("button");
+    del.textContent = "Delete";
+    del.className = "delete";
+    del.onclick = () => deleteEmployee(e.serviceNo);
+
+    actions.append(view, edit, del);
+    row.appendChild(actions);
+    table.appendChild(row);
+  });
 }
 
 function getInitials(name) {
@@ -661,11 +771,15 @@ function openProfile(serviceNo) {
     ["Employment Type", emp.employmentType],
     ["Joining Date", emp.joiningDate],
     ["Last Promotion", emp.promotionDate],
+    ["Retirement Date", emp.retirementDate],
+    ["Medical Fitness", emp.medicalFitness],
     ["Date of Birth", emp.dob],
     ["Gender", emp.gender],
     ["Blood Group", emp.bloodGroup],
     ["Height", emp.height],
-    ["Mobile", emp.mobile]
+    ["Mobile", emp.mobile],
+    ["In-Service Death Date", emp.deathDate],
+    ["Death / Survivor Notes", emp.deathNotes]
   ];
 
   const details = document.getElementById("profileDetails");
@@ -858,6 +972,8 @@ document.getElementById("saveEduBtn").onclick = () => {
   extra.educationInfo = document.getElementById("educationInfo").value.trim();
   extra.coursesDone = document.getElementById("coursesDone").value.trim();
   saveExtras();
+  populateFilterOptions();
+  render();
   document.getElementById("eduSavedMsg").textContent = "Saved";
 };
 
@@ -960,6 +1076,20 @@ document.getElementById("employeeForm").onsubmit = function(event) {
         note: `Promotion recorded (BPS-${record.bps}, ${record.designation})`
       });
     }
+    if (record.status === "Retired" && prev.status !== "Retired") {
+      appendHistory(record.serviceNo, {
+        date: record.retirementDate || new Date().toISOString().slice(0, 10),
+        type: "Retirement",
+        note: "Employee marked as Retired"
+      });
+    }
+    if (record.status === "In-Service Death" && prev.status !== "In-Service Death") {
+      appendHistory(record.serviceNo, {
+        date: record.deathDate || new Date().toISOString().slice(0, 10),
+        type: "In-Service Death",
+        note: record.deathNotes || "In-service death recorded"
+      });
+    }
   } else {
     employees.push(record);
     if (record.posting) {
@@ -978,6 +1108,7 @@ document.getElementById("employeeForm").onsubmit = function(event) {
   document.getElementById("formTitle").textContent = "Add New Employee";
   document.getElementById("saveButton").textContent = "Save Employee";
   document.getElementById("cancelButton").hidden = true;
+  populateFilterOptions();
   render();
   alert("Employee record saved successfully.");
 };
@@ -1001,6 +1132,7 @@ function deleteEmployee(serviceNo) {
   saveRecords();
   saveHistory();
   saveExtras();
+  populateFilterOptions();
   render();
 }
 
@@ -1014,8 +1146,19 @@ document.getElementById("cancelButton").onclick = function() {
 };
 
 document.getElementById("searchBox").oninput = render;
+["filterEducation", "filterHeight", "filterJoining", "filterPromotion"].forEach(id => {
+  document.getElementById(id).onchange = render;
+});
+document.getElementById("clearFiltersBtn").onclick = () => {
+  document.getElementById("searchBox").value = "";
+  ["filterEducation", "filterHeight", "filterJoining", "filterPromotion"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+  render();
+};
 
 if (!localStorage.getItem(storageKey)) saveRecords();
+populateFilterOptions();
 render();
 </script>
 </body>
