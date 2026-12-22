@@ -31,7 +31,7 @@ footer{text-align:center;padding:20px;color:#666}
 /* Profile Modal */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
 .modal-backdrop.open{display:flex}
-.modal{background:#fff;width:100%;max-width:780px;max-height:90vh;overflow-y:auto;border-radius:10px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.modal{background:#fff;width:100%;max-width:820px;max-height:90vh;overflow-y:auto;border-radius:10px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .modal-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid #e3e8e5;padding-bottom:10px;margin-bottom:10px}
 .modal-actions{display:flex;gap:6px;flex-wrap:wrap}
 .tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px;border-bottom:1px solid #e3e8e5;padding-bottom:10px}
@@ -43,42 +43,54 @@ footer{text-align:center;padding:20px;color:#666}
 .profile-label{font-size:12px;color:#526059;text-transform:uppercase;letter-spacing:.03em}
 .profile-value{font-size:15px;font-weight:bold;margin-top:3px;white-space:pre-line}
 .history-list{list-style:none;padding:0;margin:0 0 14px}
-.history-list li{background:#f6f9f7;border-left:4px solid #075b36;padding:10px 12px;border-radius:4px;margin-bottom:8px}
+.history-list li{background:#f6f9f7;border-left:4px solid #075b36;padding:10px 12px;border-radius:4px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.history-list li.discipline-item{border-left-color:#b42318}
+.history-list li.perf-item{border-left-color:#2765a5}
 .history-meta{font-size:12px;color:#526059}
-.history-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.history-form .full{grid-column:1 / -1}
+.grade-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:bold;margin-left:6px;background:#e0eee5;color:#075b36}
+.grade-A{background:#dcfce7;color:#166534}
+.grade-B{background:#dbeafe;color:#1e40af}
+.grade-C{background:#fef3c7;color:#92400e}
+.grade-D{background:#fee2e2;color:#991b1b}
+.entry-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.entry-form .full{grid-column:1 / -1}
 .check-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #dce5e0}
 .check-row input[type="checkbox"]{width:auto;margin:0}
+.mini-del{padding:4px 8px;font-size:12px;background:#b42318}
 .print-only-heading{display:none}
-@media (max-width:600px){.history-form{grid-template-columns:1fr}}
+@media (max-width:600px){.entry-form{grid-template-columns:1fr}}
 
 /* 1-Page Print Summary */
 @media print {
-  @page { size: A4 portrait; margin: 8mm; }
-  body{background:#fff;font-size:10px}
+  @page { size: A4 portrait; margin: 7mm; }
+  body{background:#fff;font-size:9.5px}
   body > header,
   body > .container,
   body > footer,
   .modal-actions,
   .tab-bar,
-  #historyForm,
+  .entry-form,
+  .mini-del,
   #saveLeaveBtn,
   #saveExtrasTabBtn,
+  #saveEduBtn,
   #leaveSavedMsg,
-  #extrasSavedMsg{display:none !important}
+  #extrasSavedMsg,
+  #eduSavedMsg{display:none !important}
   .modal-backdrop.open{position:static;background:none;padding:0;display:block}
   .modal{max-height:none;overflow:visible;box-shadow:none;width:100%;max-width:100%;padding:0;border-radius:0}
-  .modal-header{margin-bottom:6px;padding-bottom:4px}
-  .print-only-heading{display:block;font-size:10px;color:#526059;margin-bottom:6px}
+  .modal-header{margin-bottom:5px;padding-bottom:4px}
+  .print-only-heading{display:block;font-size:9.5px;color:#526059;margin-bottom:5px}
   .tab-panel,.tab-panel[hidden]{display:block !important}
-  .profile-top{padding:8px;margin-bottom:6px}
-  .avatar-box{width:60px;height:60px;font-size:16px}
-  .profile-grid{grid-template-columns:repeat(3,1fr);gap:5px;margin-bottom:6px}
-  .profile-item{padding:5px 7px}
-  .profile-value{font-size:11px}
-  .history-list li{padding:5px 7px;margin-bottom:4px;break-inside:avoid}
-  .check-row{padding:3px 0;break-inside:avoid}
-  input,select,textarea{border:1px solid #ccc;padding:4px 6px;margin:2px 0 5px;font-size:10px}
+  h4{margin:8px 0 4px;font-size:10.5px}
+  .profile-top{padding:6px;margin-bottom:5px}
+  .avatar-box{width:54px;height:54px;font-size:15px}
+  .profile-grid{grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:5px}
+  .profile-item{padding:4px 6px}
+  .profile-value{font-size:10px}
+  .history-list li{padding:4px 6px;margin-bottom:3px;break-inside:avoid}
+  .check-row{padding:2px 0;break-inside:avoid}
+  input,select,textarea{border:1px solid #ccc;padding:3px 5px;margin:2px 0 4px;font-size:9.5px}
 }
 </style>
 </head>
@@ -218,6 +230,8 @@ footer{text-align:center;padding:20px;color:#666}
       <button type="button" class="tab-btn" data-tab="family">Addresses &amp; Family</button>
       <button type="button" class="tab-btn" data-tab="history">Service History</button>
       <button type="button" class="tab-btn" data-tab="education">Education &amp; Courses</button>
+      <button type="button" class="tab-btn" data-tab="performance">Performance (A-D)</button>
+      <button type="button" class="tab-btn" data-tab="discipline">Discipline History</button>
       <button type="button" class="tab-btn" data-tab="leave">Attendance &amp; Leave</button>
       <button type="button" class="tab-btn" data-tab="checklist">Checklist</button>
     </div>
@@ -258,7 +272,7 @@ footer{text-align:center;padding:20px;color:#666}
     <div id="tab-history" class="tab-panel" hidden>
       <h4>Service History</h4>
       <ul id="historyList" class="history-list"></ul>
-      <form id="historyForm" class="history-form">
+      <form id="historyForm" class="entry-form">
         <div>
           <label for="historyDate">Effective Date</label>
           <input id="historyDate" type="date" required>
@@ -299,7 +313,64 @@ footer{text-align:center;padding:20px;color:#666}
       <span id="eduSavedMsg" style="margin-left:8px;color:#075b36;font-size:13px;"></span>
     </div>
 
-    <!-- Tab 5: Attendance & Leave -->
+    <!-- Tab 5: Past Performance History (A / B / C / D) -->
+    <div id="tab-performance" class="tab-panel" hidden>
+      <h4>Past Performance History (Grades A – D)</h4>
+      <ul id="performanceList" class="history-list"></ul>
+      <form id="performanceForm" class="entry-form">
+        <div>
+          <label for="perfPeriod">Period / Year</label>
+          <input id="perfPeriod" placeholder="e.g. 2025 Annual / 2026 H1" required>
+        </div>
+        <div>
+          <label for="perfGrade">Grade</label>
+          <select id="perfGrade">
+            <option value="A">A — Outstanding</option>
+            <option value="B">B — Good / Satisfactory</option>
+            <option value="C">C — Average / Needs Improvement</option>
+            <option value="D">D — Unsatisfactory</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="perfNote">Reviewer Remarks / Summary</label>
+          <input id="perfNote" placeholder="e.g. Strong field response and roster discipline" required>
+        </div>
+        <div class="full">
+          <button type="submit">Add Performance Grade</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tab 6: Discipline History -->
+    <div id="tab-discipline" class="tab-panel" hidden>
+      <h4>Discipline History</h4>
+      <ul id="disciplineList" class="history-list"></ul>
+      <form id="disciplineForm" class="entry-form">
+        <div>
+          <label for="discDate">Date</label>
+          <input id="discDate" type="date" required>
+        </div>
+        <div>
+          <label for="discType">Action / Category</label>
+          <select id="discType">
+            <option>Warning</option>
+            <option>Show-Cause Notice</option>
+            <option>Inquiry</option>
+            <option>Penalty / Deduction</option>
+            <option>Cleared / Commendation</option>
+          </select>
+        </div>
+        <div class="full">
+          <label for="discNote">Details / Order Reference</label>
+          <input id="discNote" placeholder="e.g. Verbal warning for late duty handover (demo)" required>
+        </div>
+        <div class="full">
+          <button type="submit">Add Discipline Record</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Tab 7: Attendance & Leave -->
     <div id="tab-leave" class="tab-panel" hidden>
       <h4>Attendance &amp; Leave</h4>
       <div class="profile-grid">
@@ -316,7 +387,7 @@ footer{text-align:center;padding:20px;color:#666}
       <span id="leaveSavedMsg" style="margin-left:8px;color:#075b36;font-size:13px;"></span>
     </div>
 
-    <!-- Tab 6: Checklist -->
+    <!-- Tab 8: Checklist -->
     <div id="tab-checklist" class="tab-panel" hidden>
       <h4>Checklist</h4>
       <div id="checklistItems"></div>
@@ -425,13 +496,16 @@ function getExtras(serviceNo) {
       childrenDetails: "",
       educationInfo: "",
       coursesDone: "",
+      performanceHistory: [],
+      disciplineHistory: [],
       checklist: [false, false, false, false]
     };
   }
-  if (!Array.isArray(profileExtras[serviceNo].checklist)) {
-    profileExtras[serviceNo].checklist = [false, false, false, false];
-  }
-  return profileExtras[serviceNo];
+  const extra = profileExtras[serviceNo];
+  if (!Array.isArray(extra.checklist)) extra.checklist = [false, false, false, false];
+  if (!Array.isArray(extra.performanceHistory)) extra.performanceHistory = [];
+  if (!Array.isArray(extra.disciplineHistory)) extra.disciplineHistory = [];
+  return extra;
 }
 
 function appendHistory(serviceNo, entry) {
@@ -500,6 +574,8 @@ function openProfile(serviceNo) {
   const emp = employees.find(e => e.serviceNo === serviceNo);
   if (!emp) return;
   activeProfileServiceNo = serviceNo;
+  const extra = getExtras(serviceNo);
+  const latestGrade = extra.performanceHistory[0]?.grade || "-";
 
   document.getElementById("modalTitle").textContent = `${emp.name} (${emp.serviceNo})`;
 
@@ -516,7 +592,7 @@ function openProfile(serviceNo) {
     avatar.textContent = getInitials(emp.name);
   }
   const intro = document.createElement("div");
-  intro.innerHTML = `<div style="font-size:18px;font-weight:bold;">${emp.name}</div>
+  intro.innerHTML = `<div style="font-size:18px;font-weight:bold;">${emp.name} <span class="grade-pill grade-${latestGrade}">Grade: ${latestGrade}</span></div>
     <div style="color:#526059;font-size:13px;">${emp.designation} • BPS-${emp.bps} • ${emp.district}</div>
     <div style="color:#075b36;font-size:13px;margin-top:2px;">Status: ${emp.status} • Posting: ${emp.posting || "-"}</div>`;
   top.append(avatar, intro);
@@ -549,6 +625,8 @@ function openProfile(serviceNo) {
   });
 
   renderHistory(serviceNo);
+  renderPerformance(serviceNo);
+  renderDiscipline(serviceNo);
   renderExtrasTabs(serviceNo);
   setActiveTab("overview");
   document.getElementById("profileModal").classList.add("open");
@@ -568,12 +646,91 @@ function renderHistory(serviceNo) {
 
   records.forEach(item => {
     const li = document.createElement("li");
+    const body = document.createElement("div");
     const meta = document.createElement("div");
     meta.className = "history-meta";
     meta.textContent = `${item.date || "-"} • ${item.type || "Update"}`;
     const note = document.createElement("div");
     note.textContent = item.note || "";
-    li.append(meta, note);
+    body.append(meta, note);
+    li.appendChild(body);
+    list.appendChild(li);
+  });
+}
+
+function renderPerformance(serviceNo) {
+  const extra = getExtras(serviceNo);
+  const list = document.getElementById("performanceList");
+  list.replaceChildren();
+
+  if (!extra.performanceHistory.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No performance grades recorded yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  extra.performanceHistory.forEach((item, idx) => {
+    const li = document.createElement("li");
+    li.className = "perf-item";
+    const body = document.createElement("div");
+    const meta = document.createElement("div");
+    meta.className = "history-meta";
+    meta.innerHTML = `${item.period || "-"} • <span class="grade-pill grade-${item.grade}">Grade ${item.grade || "-"}</span>`;
+    const note = document.createElement("div");
+    note.textContent = item.note || "";
+    body.append(meta, note);
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "mini-del";
+    del.textContent = "Remove";
+    del.onclick = () => {
+      extra.performanceHistory.splice(idx, 1);
+      saveExtras();
+      openProfile(serviceNo);
+      setActiveTab("performance");
+    };
+
+    li.append(body, del);
+    list.appendChild(li);
+  });
+}
+
+function renderDiscipline(serviceNo) {
+  const extra = getExtras(serviceNo);
+  const list = document.getElementById("disciplineList");
+  list.replaceChildren();
+
+  if (!extra.disciplineHistory.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No discipline records logged.";
+    list.appendChild(empty);
+    return;
+  }
+
+  extra.disciplineHistory.forEach((item, idx) => {
+    const li = document.createElement("li");
+    li.className = "discipline-item";
+    const body = document.createElement("div");
+    const meta = document.createElement("div");
+    meta.className = "history-meta";
+    meta.textContent = `${item.date || "-"} • ${item.type || "Notice"}`;
+    const note = document.createElement("div");
+    note.textContent = item.note || "";
+    body.append(meta, note);
+
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "mini-del";
+    del.textContent = "Remove";
+    del.onclick = () => {
+      extra.disciplineHistory.splice(idx, 1);
+      saveExtras();
+      renderDiscipline(serviceNo);
+    };
+
+    li.append(body, del);
     list.appendChild(li);
   });
 }
@@ -643,6 +800,39 @@ document.getElementById("saveEduBtn").onclick = () => {
   extra.coursesDone = document.getElementById("coursesDone").value.trim();
   saveExtras();
   document.getElementById("eduSavedMsg").textContent = "Saved";
+};
+
+document.getElementById("performanceForm").onsubmit = function(event) {
+  event.preventDefault();
+  if (!activeProfileServiceNo) return;
+  const extra = getExtras(activeProfileServiceNo);
+  const entry = {
+    period: document.getElementById("perfPeriod").value.trim(),
+    grade: document.getElementById("perfGrade").value,
+    note: document.getElementById("perfNote").value.trim()
+  };
+  if (!entry.period || !entry.note) return;
+  extra.performanceHistory.unshift(entry);
+  saveExtras();
+  this.reset();
+  openProfile(activeProfileServiceNo);
+  setActiveTab("performance");
+};
+
+document.getElementById("disciplineForm").onsubmit = function(event) {
+  event.preventDefault();
+  if (!activeProfileServiceNo) return;
+  const extra = getExtras(activeProfileServiceNo);
+  const entry = {
+    date: document.getElementById("discDate").value,
+    type: document.getElementById("discType").value,
+    note: document.getElementById("discNote").value.trim()
+  };
+  if (!entry.note) return;
+  extra.disciplineHistory.unshift(entry);
+  saveExtras();
+  this.reset();
+  renderDiscipline(activeProfileServiceNo);
 };
 
 document.getElementById("saveLeaveBtn").onclick = () => {
