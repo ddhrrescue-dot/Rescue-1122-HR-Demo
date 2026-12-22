@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,251 +6,451 @@
 <title>Rescue 1122 HR Management</title>
 <style>
 *{box-sizing:border-box}
-body{font-family:Arial;margin:0;background:#f1f5f2;color:#24352b}
-header{background:#075b36;color:white;text-align:center;padding:22px 12px}
-.container{max-width:1100px;margin:auto;padding:16px}
-.panel{background:white;padding:16px;border-radius:9px;margin-bottom:18px}
-h3{color:#075b36}
-input,select{width:100%;padding:12px;margin:6px 0 12px;border:1px solid #bbb;border-radius:6px;font-size:15px}
-button{padding:11px 15px;border:0;border-radius:6px;background:#075b36;color:white;margin:4px}
+body{font-family:Arial,sans-serif;margin:0;background:#f1f5f2;color:#24352b}
+header{background:#075b36;color:#fff;text-align:center;padding:22px 12px}
+header h3{color:#fff;margin:6px 0}
+.container{max-width:1160px;margin:auto;padding:16px}
+.panel{background:#fff;padding:16px;border-radius:9px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+h3{color:#075b36;margin-top:0}
+input,select,textarea{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #bbb;border-radius:6px;font-size:15px;font-family:inherit}
+button{padding:9px 13px;border:0;border-radius:6px;background:#075b36;color:#fff;margin:2px;cursor:pointer;font-size:14px}
+button:hover{opacity:.92}
+.view{background:#1f6f54}
 .edit{background:#2765a5}
 .delete{background:#b42318}
-.table-box{overflow-x:auto;background:white;padding:10px;border-radius:8px}
-table{border-collapse:collapse;width:100%;min-width:850px}
-th,td{padding:11px;border-bottom:1px solid #ddd;text-align:left}
+.secondary{background:#526059}
+.table-box{overflow-x:auto;background:#fff;padding:10px;border-radius:8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left;vertical-align:top}
 th{background:#e0eee5;color:#075b36}
 footer{text-align:center;padding:20px;color:#666}
+
+/* Profile Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;width:100%;max-width:720px;max-height:90vh;overflow-y:auto;border-radius:10px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.modal-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #e3e8e5;padding-bottom:10px;margin-bottom:14px}
+.profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.profile-item{background:#f6f9f7;padding:10px;border-radius:6px;border:1px solid #e1eae4}
+.profile-label{font-size:12px;color:#526059;text-transform:uppercase;letter-spacing:.03em}
+.profile-value{font-size:15px;font-weight:bold;margin-top:3px}
+.history-list{list-style:none;padding:0;margin:0 0 14px}
+.history-list li{background:#f6f9f7;border-left:4px solid #075b36;padding:10px 12px;border-radius:4px;margin-bottom:8px}
+.history-meta{font-size:12px;color:#526059}
+.history-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.history-form .full{grid-column:1 / -1}
+@media (max-width:600px){.history-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
 <header>
-<h2>RESCUE 1122</h2>
-<h3 style="color:white">HR Management System</h3>
-<p>Human Resource Wing | Punjab</p>
+  <h2>RESCUE 1122</h2>
+  <h3>HR Management System</h3>
+  <p>Human Resource Wing | Punjab</p>
 </header>
 
 <div class="container">
 
-<div class="panel">
-<h3 id="formTitle">Add New Employee</h3>
+  <div class="panel">
+    <h3 id="formTitle">Add New Employee</h3>
 
-<form id="employeeForm">
+    <form id="employeeForm">
+      <label for="serviceNo">Service Number</label>
+      <input id="serviceNo" required>
 
-<label>Service Number</label>
-<input id="serviceNo" required>
+      <label for="name">Employee Name</label>
+      <input id="name" required>
 
-<label>Employee Name</label>
-<input id="name" required>
+      <label for="designation">Designation</label>
+      <input id="designation" required>
 
-<label>Designation</label>
-<input id="designation" required>
+      <label for="bps">Basic Pay Scale</label>
+      <input id="bps" type="number" min="1" required>
 
-<label>Basic Pay Scale</label>
-<input id="bps" type="number" min="1" required>
+      <label for="district">District</label>
+      <input id="district" required>
 
-<label>District</label>
-<input id="district" required>
+      <label for="dob">Date of Birth</label>
+      <input id="dob" type="date">
 
-<label>Date of Birth</label>
-<input id="dob" type="date">
+      <label for="gender">Gender</label>
+      <select id="gender">
+        <option value="">Select Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
 
-<label>Gender</label>
-<select id="gender">
-<option value="">Select Gender</option>
-<option>Male</option>
-<option>Female</option>
-<option>Other</option>
-</select>
+      <label for="joiningDate">Date of Joining</label>
+      <input id="joiningDate" type="date">
 
-<label>Date of Joining</label>
-<input id="joiningDate" type="date">
+      <label for="employmentType">Employment Type</label>
+      <select id="employmentType">
+        <option>Regular</option>
+        <option>Contract</option>
+        <option>Intern</option>
+      </select>
 
-<label>Employment Type</label>
-<select id="employmentType">
-<option>Regular</option>
-<option>Contract</option>
-<option>Intern</option>
-</select>
+      <label for="mobile">Mobile Number (Demo only)</label>
+      <input id="mobile" type="tel">
 
-<label>Mobile Number (Demo only)</label>
-<input id="mobile" type="tel">
+      <label for="posting">Current Posting / Station</label>
+      <input id="posting" placeholder="e.g. Lahore Central Station">
 
-<label>Current Posting / Station</label>
-<input id="posting" placeholder="e.g. Lahore / Central Station">
+      <label for="status">Employment Status</label>
+      <select id="status">
+        <option>Active</option>
+        <option>On Leave</option>
+        <option>Retired</option>
+        <option>Transferred</option>
+      </select>
 
-<label>Employment Status</label>
-<select id="status">
-<option>Active</option>
-<option>On Leave</option>
-<option>Retired</option>
-<option>Transferred</option>
-</select>
+      <button type="submit" id="saveButton">Save Employee</button>
+      <button type="button" id="cancelButton" class="secondary" hidden>Cancel Edit</button>
+    </form>
+  </div>
 
-<button type="submit" id="saveButton">Save Employee</button>
-<button type="button" id="cancelButton" hidden>Cancel Edit</button>
-</form>
+  <div class="panel">
+    <h3>Employee Records</h3>
+    <p id="totalEmployees">Total Employees: 0</p>
+    <input id="searchBox" placeholder="Search employee, service number, district, or posting...">
+  </div>
+
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Service No.</th>
+          <th>Name</th>
+          <th>Designation</th>
+          <th>BPS</th>
+          <th>District</th>
+          <th>Posting</th>
+          <th>Joining Date</th>
+          <th>Employment Type</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="employeeTable"></tbody>
+    </table>
+  </div>
+
 </div>
 
-<div class="panel">
-<h3>Employee Records</h3>
-<p id="totalEmployees">Total Employees: 0</p>
-<input id="searchBox" placeholder="Search employee, service number or district...">
-</div>
+<!-- Employee Profile & Service History Modal -->
+<div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modalTitle" style="margin:0">Employee Profile</h3>
+      <button type="button" id="closeModalBtn" class="secondary">Close</button>
+    </div>
 
-<div class="table-box">
-<table>
-<thead>
-<tr>
-<th>Service No.</th>
-<th>Name</th>
-<th>Designation</th>
-<th>BPS</th>
-<th>District</th>
-<th>Joining Date</th>
-<th>Employment Type</th>
-<th>Status</th>
-<th>Actions</th>
-</tr>
-</thead>
-<tbody id="employeeTable"></tbody>
-</table>
-</div>
+    <div id="profileDetails" class="profile-grid"></div>
+
+    <h4>Service History</h4>
+    <ul id="historyList" class="history-list"></ul>
+
+    <form id="historyForm" class="history-form">
+      <div>
+        <label for="historyDate">Effective Date</label>
+        <input id="historyDate" type="date" required>
+      </div>
+      <div>
+        <label for="historyType">Event Type</label>
+        <select id="historyType">
+          <option>Posting</option>
+          <option>Transfer</option>
+          <option>Promotion</option>
+          <option>Leave / Attachment</option>
+        </select>
+      </div>
+      <div class="full">
+        <label for="historyNote">Station / Order Details</label>
+        <input id="historyNote" placeholder="e.g. Transferred to Lahore North Station" required>
+      </div>
+      <div class="full">
+        <button type="submit">Add Service Record</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <footer>Rescue 1122 HR Demo | Fictional records only</footer>
 
 <script>
-const storageKey="rescue1122_demo_employees";
+const storageKey = "rescue1122_demo_employees";
+const historyKey = "rescue1122_demo_service_history";
 
-const sample=[
-{serviceNo:"10001",name:"Ali Ahmed",designation:"Emergency Officer",bps:"17",district:"Lahore",dob:"1990-05-10",gender:"Male",joiningDate:"2015-01-10",employmentType:"Regular",mobile:"03000000001",posting:"Lahore Central",status:"Active"},
-{serviceNo:"10002",name:"Usman Tariq",designation:"Station Coordinator",bps:"14",district:"Rawalpindi",dob:"1992-07-15",gender:"Male",joiningDate:"2017-03-12",employmentType:"Regular",mobile:"03000000002",posting:"Rawalpindi",status:"Active"},
-{serviceNo:"10003",name:"Hassan Raza",designation:"Rescue Driver",bps:"11",district:"Multan",dob:"1994-02-20",gender:"Male",joiningDate:"2019-06-01",employmentType:"Regular",mobile:"03000000003",posting:"Multan",status:"Active"},
-{serviceNo:"10004",name:"Ahmed Bilal",designation:"EMT",bps:"11",district:"Faisalabad",dob:"1995-09-11",gender:"Male",joiningDate:"2020-08-15",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active"}
+const sample = [
+  {serviceNo:"10001",name:"Ali Ahmed",designation:"Emergency Officer",bps:"17",district:"Lahore",dob:"1990-05-10",gender:"Male",joiningDate:"2015-01-10",employmentType:"Regular",mobile:"03000000001",posting:"Lahore Central",status:"Active"},
+  {serviceNo:"10002",name:"Usman Tariq",designation:"Station Coordinator",bps:"14",district:"Rawalpindi",dob:"1992-07-15",gender:"Male",joiningDate:"2017-03-12",employmentType:"Regular",mobile:"03000000002",posting:"Rawalpindi",status:"Active"},
+  {serviceNo:"10003",name:"Hassan Raza",designation:"Rescue Driver",bps:"11",district:"Multan",dob:"1994-02-20",gender:"Male",joiningDate:"2019-06-01",employmentType:"Regular",mobile:"03000000003",posting:"Multan",status:"Active"},
+  {serviceNo:"10004",name:"Ahmed Bilal",designation:"EMT",bps:"11",district:"Faisalabad",dob:"1995-09-11",gender:"Male",joiningDate:"2020-08-15",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active"}
 ];
 
 let employees;
-try{
-const saved=localStorage.getItem(storageKey);
-employees=saved?JSON.parse(saved):sample;
-if(!Array.isArray(employees))employees=sample;
-}catch(e){employees=sample;}
-
-let editing=null;
-
-const fields=["serviceNo","name","designation","bps","district","dob","gender","joiningDate","employmentType","mobile","posting","status"];
-
-function getFormRecord(){
-const record={};
-fields.forEach(id=>{
-record[id]=document.getElementById(id).value.trim();
-});
-return record;
+try {
+  const saved = localStorage.getItem(storageKey);
+  employees = saved ? JSON.parse(saved) : sample;
+  if (!Array.isArray(employees)) employees = sample;
+} catch (e) {
+  employees = sample;
 }
 
-function fillForm(record){
-fields.forEach(id=>{
-document.getElementById(id).value=record[id]||"";
-});
+let serviceHistory;
+try {
+  const savedHistory = localStorage.getItem(historyKey);
+  serviceHistory = savedHistory ? JSON.parse(savedHistory) : {};
+  if (!serviceHistory || typeof serviceHistory !== "object") serviceHistory = {};
+} catch (e) {
+  serviceHistory = {};
 }
 
-function saveRecords(){
-localStorage.setItem(storageKey,JSON.stringify(employees));
+let editing = null;
+let activeProfileServiceNo = null;
+
+const fields = [
+  "serviceNo","name","designation","bps","district","dob",
+  "gender","joiningDate","employmentType","mobile","posting","status"
+];
+
+function getFormRecord() {
+  const record = {};
+  fields.forEach(id => {
+    record[id] = document.getElementById(id).value.trim();
+  });
+  return record;
 }
 
-function render(){
-const table=document.getElementById("employeeTable");
-const query=document.getElementById("searchBox").value.toLowerCase();
-table.replaceChildren();
-
-document.getElementById("totalEmployees").textContent=
-"Total Employees: "+employees.length;
-
-employees.filter(e=>Object.values(e).some(v=>
-String(v||"").toLowerCase().includes(query)
-)).forEach(e=>{
-const row=document.createElement("tr");
-[e.serviceNo,e.name,e.designation,e.bps,e.district,
-e.joiningDate,e.employmentType,e.status].forEach(value=>{
-const cell=document.createElement("td");
-cell.textContent=value||"-";
-row.appendChild(cell);
-});
-
-const actions=document.createElement("td");
-const edit=document.createElement("button");
-edit.textContent="Edit";
-edit.className="edit";
-edit.onclick=()=>editEmployee(e.serviceNo);
-
-const del=document.createElement("button");
-del.textContent="Delete";
-del.className="delete";
-del.onclick=()=>deleteEmployee(e.serviceNo);
-
-actions.append(edit,del);
-row.appendChild(actions);
-table.appendChild(row);
-});
+function fillForm(record) {
+  fields.forEach(id => {
+    document.getElementById(id).value = record[id] || "";
+  });
 }
 
-document.getElementById("employeeForm").onsubmit=function(event){
-event.preventDefault();
-const record=getFormRecord();
-
-const duplicate=employees.some(e=>
-e.serviceNo===record.serviceNo&&e.serviceNo!==editing
-);
-if(duplicate){alert("Service number already exists.");return;}
-
-if(editing!==null){
-const index=employees.findIndex(e=>e.serviceNo===editing);
-if(index<0)return;
-employees[index]=record;
-}else{
-employees.push(record);
+function saveRecords() {
+  localStorage.setItem(storageKey, JSON.stringify(employees));
 }
 
-saveRecords();
-this.reset();
-editing=null;
-document.getElementById("formTitle").textContent="Add New Employee";
-document.getElementById("saveButton").textContent="Save Employee";
-document.getElementById("cancelButton").hidden=true;
-render();
-alert("Employee record saved successfully.");
+function saveHistory() {
+  localStorage.setItem(historyKey, JSON.stringify(serviceHistory));
+}
+
+function appendHistory(serviceNo, entry) {
+  if (!Array.isArray(serviceHistory[serviceNo])) serviceHistory[serviceNo] = [];
+  serviceHistory[serviceNo].unshift(entry);
+  saveHistory();
+}
+
+function render() {
+  const table = document.getElementById("employeeTable");
+  const query = document.getElementById("searchBox").value.toLowerCase();
+  table.replaceChildren();
+
+  document.getElementById("totalEmployees").textContent = "Total Employees: " + employees.length;
+
+  employees
+    .filter(e => Object.values(e).some(v => String(v || "").toLowerCase().includes(query)))
+    .forEach(e => {
+      const row = document.createElement("tr");
+      [
+        e.serviceNo, e.name, e.designation, e.bps, e.district,
+        e.posting, e.joiningDate, e.employmentType, e.status
+      ].forEach(value => {
+        const cell = document.createElement("td");
+        cell.textContent = value || "-";
+        row.appendChild(cell);
+      });
+
+      const actions = document.createElement("td");
+
+      const view = document.createElement("button");
+      view.textContent = "View";
+      view.className = "view";
+      view.onclick = () => openProfile(e.serviceNo);
+
+      const edit = document.createElement("button");
+      edit.textContent = "Edit";
+      edit.className = "edit";
+      edit.onclick = () => editEmployee(e.serviceNo);
+
+      const del = document.createElement("button");
+      del.textContent = "Delete";
+      del.className = "delete";
+      del.onclick = () => deleteEmployee(e.serviceNo);
+
+      actions.append(view, edit, del);
+      row.appendChild(actions);
+      table.appendChild(row);
+    });
+}
+
+function openProfile(serviceNo) {
+  const emp = employees.find(e => e.serviceNo === serviceNo);
+  if (!emp) return;
+  activeProfileServiceNo = serviceNo;
+
+  document.getElementById("modalTitle").textContent = `${emp.name} (${emp.serviceNo})`;
+
+  const labels = [
+    ["Service No.", emp.serviceNo],
+    ["Designation", emp.designation],
+    ["BPS", emp.bps],
+    ["District", emp.district],
+    ["Current Posting", emp.posting],
+    ["Status", emp.status],
+    ["Employment Type", emp.employmentType],
+    ["Joining Date", emp.joiningDate],
+    ["Date of Birth", emp.dob],
+    ["Gender", emp.gender],
+    ["Mobile", emp.mobile]
+  ];
+
+  const details = document.getElementById("profileDetails");
+  details.replaceChildren();
+  labels.forEach(([label, val]) => {
+    const card = document.createElement("div");
+    card.className = "profile-item";
+    const l = document.createElement("div");
+    l.className = "profile-label";
+    l.textContent = label;
+    const v = document.createElement("div");
+    v.className = "profile-value";
+    v.textContent = val || "-";
+    card.append(l, v);
+    details.appendChild(card);
+  });
+
+  renderHistory(serviceNo);
+  document.getElementById("profileModal").classList.add("open");
+}
+
+function renderHistory(serviceNo) {
+  const list = document.getElementById("historyList");
+  list.replaceChildren();
+  const records = serviceHistory[serviceNo] || [];
+
+  if (!records.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "No service history entries logged yet.";
+    list.appendChild(empty);
+    return;
+  }
+
+  records.forEach(item => {
+    const li = document.createElement("li");
+    const meta = document.createElement("div");
+    meta.className = "history-meta";
+    meta.textContent = `${item.date || "-"} • ${item.type || "Update"}`;
+    const note = document.createElement("div");
+    note.textContent = item.note || "";
+    li.append(meta, note);
+    list.appendChild(li);
+  });
+}
+
+document.getElementById("historyForm").onsubmit = function(event) {
+  event.preventDefault();
+  if (!activeProfileServiceNo) return;
+
+  const entry = {
+    date: document.getElementById("historyDate").value,
+    type: document.getElementById("historyType").value,
+    note: document.getElementById("historyNote").value.trim()
+  };
+  if (!entry.note) return;
+
+  appendHistory(activeProfileServiceNo, entry);
+  this.reset();
+  renderHistory(activeProfileServiceNo);
 };
 
-function editEmployee(serviceNo){
-const employee=employees.find(e=>e.serviceNo===serviceNo);
-if(!employee)return;
-editing=serviceNo;
-fillForm(employee);
-document.getElementById("formTitle").textContent="Edit Employee";
-document.getElementById("saveButton").textContent="Update Employee";
-document.getElementById("cancelButton").hidden=false;
-window.scrollTo(0,0);
-}
-
-function deleteEmployee(serviceNo){
-if(!confirm("Delete this employee record?"))return;
-employees=employees.filter(e=>e.serviceNo!==serviceNo);
-saveRecords();
-render();
-}
-
-document.getElementById("cancelButton").onclick=function(){
-editing=null;
-document.getElementById("employeeForm").reset();
-document.getElementById("formTitle").textContent="Add New Employee";
-document.getElementById("saveButton").textContent="Save Employee";
-this.hidden=true;
+document.getElementById("closeModalBtn").onclick = () => {
+  document.getElementById("profileModal").classList.remove("open");
+  activeProfileServiceNo = null;
 };
 
-document.getElementById("searchBox").oninput=render;
+document.getElementById("profileModal").onclick = (event) => {
+  if (event.target.id === "profileModal") {
+    event.currentTarget.classList.remove("open");
+    activeProfileServiceNo = null;
+  }
+};
 
-if(!localStorage.getItem(storageKey))saveRecords();
+document.getElementById("employeeForm").onsubmit = function(event) {
+  event.preventDefault();
+  const record = getFormRecord();
+  const duplicate = employees.some(e => e.serviceNo === record.serviceNo && e.serviceNo !== editing);
+  if (duplicate) {
+    alert("Service number already exists.");
+    return;
+  }
+
+  if (editing !== null) {
+    const index = employees.findIndex(e => e.serviceNo === editing);
+    if (index < 0) return;
+    const prev = employees[index];
+    employees[index] = record;
+
+    if (prev.posting && record.posting && prev.posting !== record.posting) {
+      appendHistory(record.serviceNo, {
+        date: new Date().toISOString().slice(0, 10),
+        type: "Transfer",
+        note: `Posting updated from ${prev.posting} to ${record.posting}`
+      });
+    }
+  } else {
+    employees.push(record);
+    if (record.posting) {
+      appendHistory(record.serviceNo, {
+        date: record.joiningDate || new Date().toISOString().slice(0, 10),
+        type: "Posting",
+        note: `Initial posting at ${record.posting}`
+      });
+    }
+  }
+
+  saveRecords();
+  this.reset();
+  editing = null;
+  document.getElementById("formTitle").textContent = "Add New Employee";
+  document.getElementById("saveButton").textContent = "Save Employee";
+  document.getElementById("cancelButton").hidden = true;
+  render();
+  alert("Employee record saved successfully.");
+};
+
+function editEmployee(serviceNo) {
+  const employee = employees.find(e => e.serviceNo === serviceNo);
+  if (!employee) return;
+  editing = serviceNo;
+  fillForm(employee);
+  document.getElementById("formTitle").textContent = "Edit Employee";
+  document.getElementById("saveButton").textContent = "Update Employee";
+  document.getElementById("cancelButton").hidden = false;
+  window.scrollTo(0, 0);
+}
+
+function deleteEmployee(serviceNo) {
+  if (!confirm("Delete this employee record?")) return;
+  employees = employees.filter(e => e.serviceNo !== serviceNo);
+  saveRecords();
+  render();
+}
+
+document.getElementById("cancelButton").onclick = function() {
+  editing = null;
+  document.getElementById("employeeForm").reset();
+  document.getElementById("formTitle").textContent = "Add New Employee";
+  document.getElementById("saveButton").textContent = "Save Employee";
+  this.hidden = true;
+};
+
+document.getElementById("searchBox").oninput = render;
+
+if (!localStorage.getItem(storageKey)) saveRecords();
 render();
 </script>
 </body>
