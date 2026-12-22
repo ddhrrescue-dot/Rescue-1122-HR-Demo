@@ -207,6 +207,7 @@ footer{text-align:center;padding:20px;color:#666}
       <p id="totalEmployees" style="margin:0 8px 0 0">Total Employees: 0</p>
       <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
       <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
+      <button type="button" id="resetSampleBtn" class="delete">Reset to Demo Sample</button>
       <button type="button" id="clearFiltersBtn" class="secondary">Clear Filters</button>
       <input id="importJsonFile" type="file" accept="application/json,.json" hidden>
     </div>
@@ -469,6 +470,10 @@ const sample = [
   {serviceNo:"10004",name:"Ahmed Bilal",designation:"EMT",bps:"11",district:"Faisalabad",dob:"1995-09-11",gender:"Male",bloodGroup:"AB+",height:"5'7\"",medicalFitness:"Pending Review",joiningDate:"2020-08-15",promotionDate:"",retirementDate:"",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",deathDate:"",deathNotes:"",photoUrl:""}
 ];
 
+function cloneSample() {
+  return sample.map(item => ({ ...item }));
+}
+
 function loadJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -480,8 +485,8 @@ function loadJson(key, fallback) {
   }
 }
 
-let employees = loadJson(storageKey, sample);
-if (!Array.isArray(employees)) employees = sample;
+let employees = loadJson(storageKey, cloneSample());
+if (!Array.isArray(employees)) employees = cloneSample();
 
 let serviceHistory = loadJson(historyKey, {});
 if (!serviceHistory || typeof serviceHistory !== "object") serviceHistory = {};
@@ -538,6 +543,50 @@ function saveHistory() {
 function saveExtras() {
   localStorage.setItem(extrasKey, JSON.stringify(profileExtras));
 }
+
+function clearFilters() {
+  document.getElementById("searchBox").value = "";
+  ["filterEducation", "filterHeight", "filterJoining", "filterPromotion"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
+}
+
+function resetFormState() {
+  editing = null;
+  uploadedPhotoData = "";
+  document.getElementById("employeeForm").reset();
+  document.getElementById("formTitle").textContent = "Add New Employee";
+  document.getElementById("saveButton").textContent = "Save Employee";
+  document.getElementById("cancelButton").hidden = true;
+}
+
+document.getElementById("resetSampleBtn").onclick = () => {
+  if (!confirm("Reset all employee records, service history, and profile extras back to the default fictional demo sample?")) {
+    return;
+  }
+  employees = cloneSample();
+  serviceHistory = {};
+  profileExtras = {};
+  employees.forEach(emp => {
+    if (emp.posting) {
+      serviceHistory[emp.serviceNo] = [{
+        date: emp.joiningDate || new Date().toISOString().slice(0, 10),
+        type: "Posting",
+        note: `Initial posting at ${emp.posting}`
+      }];
+    }
+  });
+  saveRecords();
+  saveHistory();
+  saveExtras();
+  resetFormState();
+  clearFilters();
+  document.getElementById("profileModal").classList.remove("open");
+  activeProfileServiceNo = null;
+  populateFilterOptions();
+  render();
+  alert("Demo sample records restored.");
+};
 
 document.getElementById("exportJsonBtn").onclick = () => {
   const payload = {
@@ -1102,12 +1151,7 @@ document.getElementById("employeeForm").onsubmit = function(event) {
   }
 
   saveRecords();
-  this.reset();
-  uploadedPhotoData = "";
-  editing = null;
-  document.getElementById("formTitle").textContent = "Add New Employee";
-  document.getElementById("saveButton").textContent = "Save Employee";
-  document.getElementById("cancelButton").hidden = true;
+  resetFormState();
   populateFilterOptions();
   render();
   alert("Employee record saved successfully.");
@@ -1136,24 +1180,14 @@ function deleteEmployee(serviceNo) {
   render();
 }
 
-document.getElementById("cancelButton").onclick = function() {
-  editing = null;
-  uploadedPhotoData = "";
-  document.getElementById("employeeForm").reset();
-  document.getElementById("formTitle").textContent = "Add New Employee";
-  document.getElementById("saveButton").textContent = "Save Employee";
-  this.hidden = true;
-};
+document.getElementById("cancelButton").onclick = resetFormState;
 
 document.getElementById("searchBox").oninput = render;
 ["filterEducation", "filterHeight", "filterJoining", "filterPromotion"].forEach(id => {
   document.getElementById(id).onchange = render;
 });
 document.getElementById("clearFiltersBtn").onclick = () => {
-  document.getElementById("searchBox").value = "";
-  ["filterEducation", "filterHeight", "filterJoining", "filterPromotion"].forEach(id => {
-    document.getElementById(id).value = "";
-  });
+  clearFilters();
   render();
 };
 
