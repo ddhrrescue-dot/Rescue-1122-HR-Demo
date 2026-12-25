@@ -61,7 +61,14 @@ footer{text-align:center;padding:20px;color:#666}
 .check-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed #dce5e0}
 .check-row input[type="checkbox"]{width:auto;margin:0}
 .mini-del{padding:4px 8px;font-size:12px;background:#b42318}
-.print-only-heading{display:none}
+
+/* Summary Banner (shown on print, compact preview inside modal) */
+.summary-banner{display:none;align-items:center;gap:12px;border-bottom:2px solid #075b36;padding-bottom:8px;margin-bottom:10px}
+.summary-logo-wrap{width:56px;height:56px;border-radius:8px;border:1px solid #c5dacd;background:#f6f9f7;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.summary-logo-wrap img{width:100%;height:100%;object-fit:contain}
+.summary-logo-fallback{font-weight:bold;color:#075b36;font-size:13px;letter-spacing:.04em}
+.summary-dept-title{margin:0;color:#075b36;font-size:15px;font-weight:bold}
+.summary-meta{font-size:11px;color:#526059;margin-top:2px}
 @media (max-width:600px){.entry-form{grid-template-columns:1fr}}
 
 /* 1-Page Print Summary */
@@ -84,7 +91,7 @@ footer{text-align:center;padding:20px;color:#666}
   .modal-backdrop.open{position:static;background:none;padding:0;display:block}
   .modal{max-height:none;overflow:visible;box-shadow:none;width:100%;max-width:100%;padding:0;border-radius:0}
   .modal-header{margin-bottom:5px;padding-bottom:4px}
-  .print-only-heading{display:block;font-size:9.5px;color:#526059;margin-bottom:5px}
+  .summary-banner{display:flex}
   .tab-panel,.tab-panel[hidden]{display:block !important}
   h4{margin:8px 0 4px;font-size:10.5px}
   .profile-top{padding:6px;margin-bottom:5px}
@@ -102,7 +109,7 @@ footer{text-align:center;padding:20px;color:#666}
 
 <header>
   <h2>RESCUE 1122</h2>
-  <h3>HR Management System</h3>
+  <h3>Emergency Services Department (HR Wing)</h3>
   <p>Human Resource Wing | Punjab</p>
 </header>
 
@@ -275,7 +282,16 @@ footer{text-align:center;padding:20px;color:#666}
       </div>
     </div>
 
-    <div id="printMeta" class="print-only-heading">Rescue 1122 HR Management System • 1-Page Employee Summary (Demo)</div>
+    <div id="summaryBanner" class="summary-banner">
+      <div class="summary-logo-wrap">
+        <img id="rescueLogoImg" src="rescue-logo.png" alt="Rescue 1122 Logo" onerror="this.style.display='none';document.getElementById('rescueLogoFallback').style.display='inline';">
+        <span id="rescueLogoFallback" class="summary-logo-fallback" style="display:none">1122</span>
+      </div>
+      <div>
+        <p class="summary-dept-title">Emergency Services Department (HR Wing)</p>
+        <div id="printMeta" class="summary-meta">1-Page Employee Summary (Demo)</div>
+      </div>
+    </div>
 
     <div class="tab-bar">
       <button type="button" class="tab-btn active" data-tab="overview">Overview</button>
@@ -796,6 +812,8 @@ function openProfile(serviceNo) {
   const latestGrade = extra.performanceHistory[0]?.grade || "-";
 
   document.getElementById("modalTitle").textContent = `${emp.name} (${emp.serviceNo})`;
+  document.getElementById("printMeta").textContent =
+    `Employee Summary: ${emp.name} (${emp.serviceNo}) • BPS-${emp.bps} • ${emp.district}`;
 
   const top = document.getElementById("profileTop");
   top.replaceChildren();
@@ -1000,7 +1018,7 @@ document.getElementById("printSummaryBtn").onclick = () => {
   if (!activeProfileServiceNo) return;
   const emp = employees.find(e => e.serviceNo === activeProfileServiceNo);
   document.getElementById("printMeta").textContent =
-    `Rescue 1122 HR Summary • ${emp ? emp.name + " (" + emp.serviceNo + ")" : ""} • Printed ${new Date().toISOString().slice(0, 10)}`;
+    `Employee Summary: ${emp ? emp.name + " (" + emp.serviceNo + ")" : ""} • Printed ${new Date().toISOString().slice(0, 10)}`;
   window.print();
 };
 
