@@ -7,9 +7,16 @@
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;margin:0;background:#f1f5f2;color:#24352b}
-header{background:#075b36;color:#fff;text-align:center;padding:22px 12px}
-header h2{color:#fff;margin:0}
-header h3{color:#fff;margin:6px 0 0}
+header{background:#075b36;color:#fff;padding:14px 18px}
+.header-inner{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.header-title{flex:1;text-align:center;margin:0;font-size:24px;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.logo-slot{width:64px;height:64px;border-radius:8px;background:#fff;border:2px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
+.logo-slot img{width:100%;height:100%;object-fit:contain;padding:3px}
+.logo-fallback{font-size:11px;font-weight:bold;color:#075b36;text-align:center;line-height:1.15;padding:4px}
+@media (max-width:720px){
+  .header-title{font-size:16px;white-space:normal}
+  .logo-slot{width:50px;height:50px}
+}
 .container{max-width:1160px;margin:auto;padding:16px}
 .panel{background:#fff;padding:16px;border-radius:9px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 h3{color:#075b36;margin-top:0}
@@ -64,9 +71,11 @@ footer{text-align:center;padding:20px;color:#666}
 .mini-del{padding:4px 8px;font-size:12px;background:#b42318}
 
 /* Summary Banner (shown on print) */
-.summary-banner{display:none;border-bottom:2px solid #075b36;padding-bottom:8px;margin-bottom:10px}
-.summary-dept-title{margin:0;color:#075b36;font-size:15px;font-weight:bold}
-.summary-meta{font-size:11px;color:#526059;margin-top:2px}
+.summary-banner{display:none;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #075b36;padding-bottom:8px;margin-bottom:10px}
+.summary-banner .logo-slot{width:48px;height:48px;border-color:#c5dacd}
+.summary-center{flex:1;text-align:center}
+.summary-dept-title{margin:0;color:#075b36;font-size:14px;font-weight:bold;white-space:nowrap}
+.summary-meta{font-size:10.5px;color:#526059;margin-top:2px}
 @media (max-width:600px){.entry-form{grid-template-columns:1fr}}
 
 /* 1-Page Print Summary */
@@ -89,7 +98,7 @@ footer{text-align:center;padding:20px;color:#666}
   .modal-backdrop.open{position:static;background:none;padding:0;display:block}
   .modal{max-height:none;overflow:visible;box-shadow:none;width:100%;max-width:100%;padding:0;border-radius:0}
   .modal-header{margin-bottom:5px;padding-bottom:4px}
-  .summary-banner{display:block}
+  .summary-banner{display:flex}
   .tab-panel,.tab-panel[hidden]{display:block !important}
   h4{margin:8px 0 4px;font-size:10.5px}
   .profile-top{padding:6px;margin-bottom:5px}
@@ -106,8 +115,17 @@ footer{text-align:center;padding:20px;color:#666}
 <body>
 
 <header>
-  <h2>Punjab</h2>
-  <h3>Emergency Services Department</h3>
+  <div class="header-inner">
+    <div class="logo-slot" title="Rescue Logo">
+      <img src="rescue-logo.png" alt="Rescue Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <span class="logo-fallback" style="display:none">RESCUE<br>1122</span>
+    </div>
+    <h1 class="header-title">Punjab Emergency Services Department</h1>
+    <div class="logo-slot" title="Government of Punjab Logo">
+      <img src="punjab-logo.png" alt="Government of Punjab Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+      <span class="logo-fallback" style="display:none">GOVT OF<br>PUNJAB</span>
+    </div>
+  </div>
 </header>
 
 <div class="container">
@@ -280,8 +298,18 @@ footer{text-align:center;padding:20px;color:#666}
     </div>
 
     <div id="summaryBanner" class="summary-banner">
-      <p class="summary-dept-title">Punjab — Emergency Services Department (HR Wing)</p>
-      <div id="printMeta" class="summary-meta">1-Page Employee Summary (Demo)</div>
+      <div class="logo-slot" title="Rescue Logo">
+        <img src="rescue-logo.png" alt="Rescue Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <span class="logo-fallback" style="display:none">RESCUE<br>1122</span>
+      </div>
+      <div class="summary-center">
+        <p class="summary-dept-title">Punjab Emergency Services Department</p>
+        <div id="printMeta" class="summary-meta">1-Page Employee Summary (Demo)</div>
+      </div>
+      <div class="logo-slot" title="Government of Punjab Logo">
+        <img src="punjab-logo.png" alt="Government of Punjab Logo" onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+        <span class="logo-fallback" style="display:none">GOVT OF<br>PUNJAB</span>
+      </div>
     </div>
 
     <div class="tab-bar">
