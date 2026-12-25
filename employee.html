@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rescue 1122 HR Management</title>
+<title>Punjab Emergency Services Department HR Management</title>
 <style>
 *{box-sizing:border-box}
 body{font-family:Arial,sans-serif;margin:0;background:#f1f5f2;color:#24352b}
 header{background:#075b36;color:#fff;text-align:center;padding:22px 12px}
-header h3{color:#fff;margin:6px 0}
+header h2{color:#fff;margin:0}
+header h3{color:#fff;margin:6px 0 0}
 .container{max-width:1160px;margin:auto;padding:16px}
 .panel{background:#fff;padding:16px;border-radius:9px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 h3{color:#075b36;margin-top:0}
@@ -62,11 +63,8 @@ footer{text-align:center;padding:20px;color:#666}
 .check-row input[type="checkbox"]{width:auto;margin:0}
 .mini-del{padding:4px 8px;font-size:12px;background:#b42318}
 
-/* Summary Banner (shown on print, compact preview inside modal) */
-.summary-banner{display:none;align-items:center;gap:12px;border-bottom:2px solid #075b36;padding-bottom:8px;margin-bottom:10px}
-.summary-logo-wrap{width:56px;height:56px;border-radius:8px;border:1px solid #c5dacd;background:#f6f9f7;display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0}
-.summary-logo-wrap img{width:100%;height:100%;object-fit:contain}
-.summary-logo-fallback{font-weight:bold;color:#075b36;font-size:13px;letter-spacing:.04em}
+/* Summary Banner (shown on print) */
+.summary-banner{display:none;border-bottom:2px solid #075b36;padding-bottom:8px;margin-bottom:10px}
 .summary-dept-title{margin:0;color:#075b36;font-size:15px;font-weight:bold}
 .summary-meta{font-size:11px;color:#526059;margin-top:2px}
 @media (max-width:600px){.entry-form{grid-template-columns:1fr}}
@@ -91,7 +89,7 @@ footer{text-align:center;padding:20px;color:#666}
   .modal-backdrop.open{position:static;background:none;padding:0;display:block}
   .modal{max-height:none;overflow:visible;box-shadow:none;width:100%;max-width:100%;padding:0;border-radius:0}
   .modal-header{margin-bottom:5px;padding-bottom:4px}
-  .summary-banner{display:flex}
+  .summary-banner{display:block}
   .tab-panel,.tab-panel[hidden]{display:block !important}
   h4{margin:8px 0 4px;font-size:10.5px}
   .profile-top{padding:6px;margin-bottom:5px}
@@ -108,9 +106,8 @@ footer{text-align:center;padding:20px;color:#666}
 <body>
 
 <header>
-  <h2>RESCUE 1122</h2>
-  <h3>Emergency Services Department (HR Wing)</h3>
-  <p>Human Resource Wing | Punjab</p>
+  <h2>Punjab</h2>
+  <h3>Emergency Services Department</h3>
 </header>
 
 <div class="container">
@@ -283,14 +280,8 @@ footer{text-align:center;padding:20px;color:#666}
     </div>
 
     <div id="summaryBanner" class="summary-banner">
-      <div class="summary-logo-wrap">
-        <img id="rescueLogoImg" src="rescue-logo.png" alt="Rescue 1122 Logo" onerror="this.style.display='none';document.getElementById('rescueLogoFallback').style.display='inline';">
-        <span id="rescueLogoFallback" class="summary-logo-fallback" style="display:none">1122</span>
-      </div>
-      <div>
-        <p class="summary-dept-title">Emergency Services Department (HR Wing)</p>
-        <div id="printMeta" class="summary-meta">1-Page Employee Summary (Demo)</div>
-      </div>
+      <p class="summary-dept-title">Punjab — Emergency Services Department (HR Wing)</p>
+      <div id="printMeta" class="summary-meta">1-Page Employee Summary (Demo)</div>
     </div>
 
     <div class="tab-bar">
@@ -465,7 +456,7 @@ footer{text-align:center;padding:20px;color:#666}
   </div>
 </div>
 
-<footer>Rescue 1122 HR Demo | Fictional records only</footer>
+<footer>HR Demo | Fictional records only</footer>
 
 <script>
 const storageKey = "rescue1122_demo_employees";
