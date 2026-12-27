@@ -130,10 +130,11 @@ tr:hover td{background:rgba(255,90,31,.05)}
 .att-Absent{background:rgba(239,68,68,.2);color:#fca5a5}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
-/* Profile Modal */
+/* Profile & Attendance Log Modals */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
 .modal-backdrop.open{display:flex}
 .modal{background:#110d0b;color:var(--text);width:100%;max-width:860px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:20px;border:1px solid var(--border-strong);box-shadow:var(--glow)}
+.modal.wide{max-width:980px;z-index:1020}
 .modal-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:12px}
 .modal-actions{display:flex;gap:6px;flex-wrap:wrap}
 .tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px;border-bottom:1px solid var(--border);padding-bottom:10px}
@@ -148,9 +149,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .history-list li{background:#17110e;border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .history-list li.discipline-item{border-left-color:#ef4444}
 .history-list li.perf-item{border-left-color:#3b82f6}
-.history-list li.att-Present{border-left-color:#22c55e}
-.history-list li.att-Leave{border-left-color:#f59e0b}
-.history-list li.att-Absent{border-left-color:#ef4444}
 .history-meta{font-size:12px;color:var(--muted)}
 .grade-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;margin-left:6px;background:rgba(255,90,31,.2);color:#ffb480}
 .grade-A{background:rgba(34,197,94,.2);color:#86efac}
@@ -162,6 +160,9 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .check-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
 .check-row input[type="checkbox"]{width:auto;margin:0}
 .mini-del{padding:4px 9px;font-size:12px;background:#b42318}
+.log-controls{display:grid;grid-template-columns:1fr 180px auto;gap:8px;margin-bottom:12px;align-items:center}
+.log-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
+.log-table-wrap table{min-width:520px}
 
 /* Summary Banner (shown on print) */
 .summary-banner{display:none;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #075b36;padding-bottom:8px;margin-bottom:10px}
@@ -169,6 +170,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .summary-center{flex:1;text-align:center}
 .summary-dept-title{margin:0;color:#075b36;font-size:14px;font-weight:700;white-space:nowrap}
 .summary-meta{font-size:10.5px;color:#526059;margin-top:2px}
+.print-att-totals{display:none;margin-top:8px}
 
 @media (max-width:1040px){.analytics-grid{grid-template-columns:1fr}}
 @media (max-width:920px){
@@ -177,7 +179,9 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .header-title{font-size:16px;white-space:normal}
   .logo-slot{width:46px;height:46px}
 }
-@media (max-width:600px){.entry-form{grid-template-columns:1fr}}
+@media (max-width:640px){
+  .entry-form,.log-controls{grid-template-columns:1fr}
+}
 
 /* 1-Page Print Summary */
 @media print {
@@ -187,10 +191,12 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .main-area > header,
   .main-area > .container,
   .main-area > footer,
+  #attendanceLogModal,
   .modal-actions,
   .tab-bar,
   .entry-form,
   .mini-del,
+  #openFullLogBtn,
   #saveLeaveBtn,
   #saveExtrasTabBtn,
   #saveEduBtn,
@@ -202,6 +208,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .modal-header{margin-bottom:5px;padding-bottom:4px;border-color:#ccc}
   .modal-header h3{color:#111}
   .summary-banner{display:flex}
+  .print-att-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
   .tab-panel,.tab-panel[hidden]{display:block !important}
   h4{margin:8px 0 4px;font-size:10.5px;color:#075b36}
   .profile-top,.profile-item,.history-list li{background:#f7f9f8 !important;color:#111 !important;border-color:#d5ddd8 !important}
@@ -232,7 +239,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     </div>
 
     <div class="nav-group-label">Workspace</div>
-    <button type="button" class="nav-btn active" data-nav="analytics">Attendance Analytics</button>
+    <button type="button" class="nav-btn active" data-nav="analytics">Attendance Record</button>
     <button type="button" class="nav-btn" data-nav="form">Add / Edit Employee</button>
     <button type="button" class="nav-btn" data-nav="records">Employee Records</button>
     <button type="button" class="nav-btn" data-nav="filters">Smart Filters</button>
@@ -244,7 +251,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
     <div class="sidebar-promo">
       <h4>1-Page Summary</h4>
-      <p>Open any employee's <strong>View</strong> modal to log attendance or print an A4 dossier.</p>
+      <p>Open any employee's <strong>View</strong> modal to see totals, open the full daily log, or print an A4 dossier.</p>
       <button type="button" id="sideOpenFirstBtn" style="width:100%;margin:0">Preview First Profile</button>
     </div>
   </aside>
@@ -267,8 +274,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     <div class="container">
       <div class="hero-strip">
         <div>
-          <h2>Attendance &amp; Leave Intelligence</h2>
-          <p>Monitor Present, On Leave, and Absent trends monthly, quarterly, or annually—per employee or department-wide.</p>
+          <h2>Attendance &amp; Leave Record</h2>
+          <p>Monitor Present, On Leave, and Absent totals monthly, quarterly, or annually—per employee or department-wide.</p>
         </div>
         <div class="hero-chips">
           <span class="chip" id="heroCountChip">0 Records</span>
@@ -280,19 +287,19 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <!-- KPI Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div class="kpi-top"><span>Present Days</span><span class="kpi-badge badge-ok" id="kpiPresentPct">0%</span></div>
+          <div class="kpi-top"><span>Total Present Days</span><span class="kpi-badge badge-ok" id="kpiPresentPct">0%</span></div>
           <div class="kpi-val" id="kpiPresent">0</div>
-          <div class="kpi-sub" id="kpiPresentSub">Selected period</div>
+          <div class="kpi-sub">Selected period</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-top"><span>On Leave</span><span class="kpi-badge badge-warn" id="kpiLeavePct">0%</span></div>
+          <div class="kpi-top"><span>Total On Leave</span><span class="kpi-badge badge-warn" id="kpiLeavePct">0%</span></div>
           <div class="kpi-val" id="kpiLeave">0</div>
-          <div class="kpi-sub" id="kpiLeaveSub">Approved / casual / earned</div>
+          <div class="kpi-sub">Approved / casual / earned</div>
         </div>
         <div class="kpi-card">
-          <div class="kpi-top"><span>Absent</span><span class="kpi-badge badge-bad" id="kpiAbsentPct">0%</span></div>
+          <div class="kpi-top"><span>Total Absent</span><span class="kpi-badge badge-bad" id="kpiAbsentPct">0%</span></div>
           <div class="kpi-val" id="kpiAbsent">0</div>
-          <div class="kpi-sub" id="kpiAbsentSub">Unplanned / unexcused</div>
+          <div class="kpi-sub">Unplanned / unexcused</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span>Attendance Rate</span><span class="kpi-badge badge-ember" id="kpiScopeLabel">All Staff</span></div>
@@ -305,7 +312,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <div class="panel" id="section-analytics">
         <div class="analytics-toolbar">
           <div>
-            <h3 style="margin:0">Attendance &amp; Leave Dashboard</h3>
+            <h3 style="margin:0">Attendance &amp; Leave Record</h3>
             <div style="font-size:12.5px;color:var(--muted)" id="analyticsSubtitle">Monthly breakdown for all employees</div>
           </div>
 
@@ -322,6 +329,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <option value="2026">2026</option>
               <option value="2025">2025</option>
             </select>
+            <button type="button" id="openDashboardLogBtn" class="secondary">Complete Attendance Log</button>
           </div>
         </div>
 
@@ -438,7 +446,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <th>BPS</th>
               <th>District</th>
               <th>Posting</th>
-              <th>Attendance (2026)</th>
+              <th>Attendance Totals</th>
               <th>Type</th>
               <th>Status</th>
               <th>Actions</th>
@@ -494,6 +502,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <h4>Overview</h4>
       <div id="profileTop" class="profile-top"></div>
       <div id="profileDetails" class="profile-grid"></div>
+      <div id="printAttTotals" class="print-att-totals"></div>
     </div>
 
     <div id="tab-family" class="tab-panel" hidden>
@@ -561,15 +570,20 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     </div>
 
     <div id="tab-leave" class="tab-panel" hidden>
-      <h4>Attendance &amp; Leave Summary</h4>
+      <h4>Attendance &amp; Leave Totals</h4>
+      <div class="profile-grid" id="profileAttTotals"></div>
+
       <div class="profile-grid">
         <div class="profile-item"><label class="profile-label" for="leaveBalance">Leave Balance (Demo)</label><input id="leaveBalance"></div>
         <div class="profile-item"><label class="profile-label" for="attendanceNote">Attendance Note</label><input id="attendanceNote"></div>
       </div>
-      <button type="button" id="saveLeaveBtn">Save Attendance &amp; Leave</button>
-      <span id="leaveSavedMsg" style="margin-left:8px;color:#86efac;font-size:13px;"></span>
+      <div class="toolbar">
+        <button type="button" id="saveLeaveBtn">Save Attendance &amp; Leave</button>
+        <button type="button" id="openFullLogBtn" class="secondary">Open Complete Attendance Log</button>
+        <span id="leaveSavedMsg" style="color:#86efac;font-size:13px;"></span>
+      </div>
 
-      <h4>Log Attendance Entry (Present / On Leave / Absent)</h4>
+      <h4>Add Attendance Entry (Present / On Leave / Absent)</h4>
       <form id="attendanceForm" class="entry-form">
         <div><label for="attDate">Date</label><input id="attDate" type="date" required></div>
         <div>
@@ -583,14 +597,52 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <div class="full"><label for="attNote">Remarks / Leave Type</label><input id="attNote" placeholder="e.g. Shift duty / Casual leave / Medical leave"></div>
         <div class="full"><button type="submit">Add Attendance Log</button></div>
       </form>
-
-      <h4>Logged Attendance Entries</h4>
-      <ul id="attendanceList" class="history-list"></ul>
     </div>
 
     <div id="tab-checklist" class="tab-panel" hidden>
       <h4>Checklist</h4>
       <div id="checklistItems"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Complete Daily Attendance Log Modal -->
+<div id="attendanceLogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
+  <div class="modal wide">
+    <div class="modal-header">
+      <div>
+        <h3 id="logModalTitle" style="margin:0">Complete Attendance Log</h3>
+        <div id="logModalSub" style="font-size:12.5px;color:var(--muted);margin-top:2px"></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="closeLogModalBtn" class="secondary">Close</button>
+      </div>
+    </div>
+
+    <div class="log-controls">
+      <input id="logSearch" placeholder="Filter by date or remarks...">
+      <select id="logStatusFilter">
+        <option value="ALL">All Statuses</option>
+        <option value="Present">Present</option>
+        <option value="Leave">On Leave</option>
+        <option value="Absent">Absent</option>
+      </select>
+      <div id="logCountLabel" style="font-size:12.5px;color:var(--muted);white-space:nowrap">0 entries</div>
+    </div>
+
+    <div class="log-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Employee</th>
+            <th>Status</th>
+            <th>Remarks</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="fullAttendanceTable"></tbody>
+      </table>
     </div>
   </div>
 </div>
@@ -631,7 +683,7 @@ function buildDefaultAttendance(){
         const shift = (mIdx + sIdx + yrIdx) % 3;
         const p = profiles[svc].present + (shift === 0 ? 1 : 0);
         const l = profiles[svc].leave + (shift === 1 ? 1 : 0);
-        const a = Math.max(0, profiles[svc].absent - (shift === 2 ? 0 : 0));
+        const a = profiles[svc].absent;
         for(let i=0;i<p;i++) logs[svc].push({date:`${yr}-${m}-${String((i%25)+1).padStart(2,"0")}`,status:"Present",note:"Duty roster"});
         for(let i=0;i<l;i++) logs[svc].push({date:`${yr}-${m}-${String(26+(i%2)).padStart(2,"0")}`,status:"Leave",note:"Approved leave"});
         for(let i=0;i<a;i++) logs[svc].push({date:`${yr}-${m}-28`,status:"Absent",note:"Unplanned absence"});
@@ -658,6 +710,7 @@ if(!attendanceLogs || typeof attendanceLogs !== "object") attendanceLogs = build
 
 let editing = null, activeProfileServiceNo = null, uploadedPhotoData = "";
 let analyticsPeriod = "monthly";
+let logScopeServiceNo = "ALL";
 
 const fields = ["serviceNo","name","designation","bps","district","dob","gender","bloodGroup","height","medicalFitness","joiningDate","promotionDate","retirementDate","employmentType","mobile","posting","status","deathDate","deathNotes","photoUrl"];
 
@@ -703,6 +756,7 @@ function resetToSample(){
   });
   saveRecords(); saveHistory(); saveExtras(); saveAttendance(); resetFormState(); clearFilters();
   document.getElementById("profileModal").classList.remove("open");
+  document.getElementById("attendanceLogModal").classList.remove("open");
   activeProfileServiceNo = null; populateEmployeeSelect(); populateFilterOptions(); render();
 }
 document.getElementById("resetSampleBtn").onclick = resetToSample;
@@ -777,7 +831,7 @@ function getEmployeeCounts(serviceNo, year){
   const list = attendanceLogs[serviceNo] || [];
   let present=0, leave=0, absent=0;
   list.forEach(item => {
-    if(!item.date || !item.date.startsWith(year + "-")) return;
+    if(year && (!item.date || !item.date.startsWith(year + "-"))) return;
     if(item.status === "Present") present++;
     else if(item.status === "Leave") leave++;
     else if(item.status === "Absent") absent++;
@@ -825,7 +879,6 @@ function renderAnalytics(){
   document.getElementById("analyticsSubtitle").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} breakdown for ${scopeText} • ${year}`;
   document.getElementById("meterPeriodTag").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} • ${year}`;
 
-  // SVG Stacked Bar Chart
   const maxVal = Math.max(1, ...series.map(s => s.total));
   const w = 620, h = 230, padL = 36, padB = 30, padT = 14;
   const plotW = w - padL - 10, plotH = h - padT - padB;
@@ -853,7 +906,6 @@ function renderAnalytics(){
   svg += `</svg>`;
   document.getElementById("activityChartWrap").innerHTML = svg;
 
-  // Radial Gauge
   const rPct = Math.max(0, Math.min(100, parseFloat(rate)));
   const circ = Math.PI * 76;
   const dash = (rPct / 100) * circ;
@@ -870,7 +922,6 @@ function renderAnalytics(){
       <div class="gauge-metric"><strong>${totals.absent}</strong><span>Absent</span></div>
     </div>`;
 
-  // Allocation Bars
   const rows = [
     ["Present", totals.present, "#22c55e"],
     ["On Leave", totals.leave, "#f59e0b"],
@@ -895,6 +946,84 @@ document.querySelectorAll(".period-btn").forEach(btn => {
 });
 document.getElementById("analyticsEmployee").onchange = renderAnalytics;
 document.getElementById("analyticsYear").onchange = renderAnalytics;
+
+function openCompleteLog(scopeServiceNo){
+  logScopeServiceNo = scopeServiceNo || "ALL";
+  const emp = employees.find(e => e.serviceNo === logScopeServiceNo);
+  document.getElementById("logModalTitle").textContent = emp
+    ? `Complete Attendance Log — ${emp.name} (${emp.serviceNo})`
+    : "Complete Attendance Log — All Employees";
+  document.getElementById("logModalSub").textContent = "Daily Present, On Leave, and Absent entries";
+  document.getElementById("logSearch").value = "";
+  document.getElementById("logStatusFilter").value = "ALL";
+  renderFullAttendanceLog();
+  document.getElementById("attendanceLogModal").classList.add("open");
+}
+
+function renderFullAttendanceLog(){
+  const q = document.getElementById("logSearch").value.trim().toLowerCase();
+  const statusFilter = document.getElementById("logStatusFilter").value;
+  const tbody = document.getElementById("fullAttendanceTable");
+  tbody.replaceChildren();
+
+  const scopes = logScopeServiceNo === "ALL" ? employees.map(e => e.serviceNo) : [logScopeServiceNo];
+  const rows = [];
+  scopes.forEach(svc => {
+    const emp = employees.find(e => e.serviceNo === svc);
+    const empLabel = emp ? `${emp.name} (${svc})` : svc;
+    (attendanceLogs[svc] || []).forEach((item, idx) => {
+      rows.push({svc, idx, empLabel, date: item.date || "-", status: item.status || "Present", note: item.note || ""});
+    });
+  });
+
+  rows.sort((a,b) => (b.date || "").localeCompare(a.date || "") || a.empLabel.localeCompare(b.empLabel));
+
+  const filtered = rows.filter(r => {
+    if(statusFilter !== "ALL" && r.status !== statusFilter) return false;
+    if(q && !`${r.date} ${r.empLabel} ${r.status} ${r.note}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById("logCountLabel").textContent = `${filtered.length} entries`;
+
+  if(!filtered.length){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td"); td.colSpan = 5; td.textContent = "No daily attendance entries match.";
+    tr.appendChild(td); tbody.appendChild(tr); return;
+  }
+
+  filtered.slice(0, 300).forEach(r => {
+    const tr = document.createElement("tr");
+    const tdDate = document.createElement("td"); tdDate.textContent = r.date;
+    const tdEmp = document.createElement("td"); tdEmp.textContent = r.empLabel;
+    const tdStatus = document.createElement("td"); tdStatus.innerHTML = `<span class="att-pill att-${r.status}">${r.status}</span>`;
+    const tdNote = document.createElement("td"); tdNote.textContent = r.note || "-";
+    const tdAct = document.createElement("td");
+    const del = document.createElement("button"); del.type = "button"; del.className = "mini-del"; del.textContent = "Remove";
+    del.onclick = () => {
+      const arr = attendanceLogs[r.svc] || [];
+      const targetIdx = arr.findIndex(x => x.date === r.date && x.status === r.status && (x.note || "") === r.note);
+      if(targetIdx >= 0) arr.splice(targetIdx, 1);
+      saveAttendance(); renderFullAttendanceLog(); render();
+      if(activeProfileServiceNo === r.svc) renderProfileAttendanceTotals(r.svc);
+    };
+    tdAct.appendChild(del);
+    tr.append(tdDate, tdEmp, tdStatus, tdNote, tdAct);
+    tbody.appendChild(tr);
+  });
+}
+
+document.getElementById("openDashboardLogBtn").onclick = () => {
+  const scope = document.getElementById("analyticsEmployee").value || "ALL";
+  openCompleteLog(scope);
+};
+document.getElementById("openFullLogBtn").onclick = () => {
+  if(activeProfileServiceNo) openCompleteLog(activeProfileServiceNo);
+};
+document.getElementById("closeLogModalBtn").onclick = () => document.getElementById("attendanceLogModal").classList.remove("open");
+document.getElementById("attendanceLogModal").onclick = e => { if(e.target.id === "attendanceLogModal") e.currentTarget.classList.remove("open"); };
+document.getElementById("logSearch").oninput = renderFullAttendanceLog;
+document.getElementById("logStatusFilter").onchange = renderFullAttendanceLog;
 
 function getExtras(serviceNo){
   if(!profileExtras[serviceNo]){
@@ -976,6 +1105,27 @@ function render(){
 }
 function getInitials(name){ return String(name||"HR").split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase() || "HR"; }
 
+function renderProfileAttendanceTotals(serviceNo){
+  const year = document.getElementById("analyticsYear").value || "2026";
+  const c = getEmployeeCounts(serviceNo, year);
+  const items = [
+    ["Total Present Days ("+year+")", String(c.present)],
+    ["Total On Leave ("+year+")", String(c.leave)],
+    ["Total Absent ("+year+")", String(c.absent)]
+  ];
+  const renderCards = targetId => {
+    const box = document.getElementById(targetId);
+    box.replaceChildren();
+    items.forEach(([label, val]) => {
+      const card = document.createElement("div"); card.className = "profile-item";
+      card.innerHTML = `<div class="profile-label">${label}</div><div class="profile-value">${val}</div>`;
+      box.appendChild(card);
+    });
+  };
+  renderCards("profileAttTotals");
+  renderCards("printAttTotals");
+}
+
 function openProfile(serviceNo){
   const emp = employees.find(e => e.serviceNo === serviceNo);
   if(!emp) return;
@@ -1004,26 +1154,9 @@ function openProfile(serviceNo){
     card.append(l,v); details.appendChild(card);
   });
 
-  renderHistory(serviceNo); renderPerformance(serviceNo); renderDiscipline(serviceNo); renderAttendanceList(serviceNo); renderExtrasTabs(serviceNo);
+  renderProfileAttendanceTotals(serviceNo);
+  renderHistory(serviceNo); renderPerformance(serviceNo); renderDiscipline(serviceNo); renderExtrasTabs(serviceNo);
   setActiveTab("overview"); document.getElementById("profileModal").classList.add("open");
-}
-
-function renderAttendanceList(serviceNo){
-  const list = document.getElementById("attendanceList"); list.replaceChildren();
-  const entries = (attendanceLogs[serviceNo] || []).slice().sort((a,b) => (b.date||"").localeCompare(a.date||"")).slice(0,24);
-  if(!entries.length){ const li = document.createElement("li"); li.textContent = "No attendance logs recorded yet."; list.appendChild(li); return; }
-  entries.forEach(item => {
-    const li = document.createElement("li"); li.className = "att-" + (item.status || "Present");
-    li.innerHTML = `<div><div class="history-meta">${item.date||"-"} • <span class="att-pill att-${item.status}">${item.status}</span></div><div>${item.note||""}</div></div>`;
-    const del = document.createElement("button"); del.type = "button"; del.className = "mini-del"; del.textContent = "Remove";
-    del.onclick = () => {
-      const arr = attendanceLogs[serviceNo] || [];
-      const idx = arr.findIndex(x => x.date === item.date && x.status === item.status && x.note === item.note);
-      if(idx >= 0) arr.splice(idx,1);
-      saveAttendance(); renderAttendanceList(serviceNo); render();
-    };
-    li.appendChild(del); list.appendChild(li);
-  });
 }
 
 function renderHistory(serviceNo){
@@ -1078,6 +1211,7 @@ document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => setActi
 document.getElementById("printSummaryBtn").onclick = () => {
   if(!activeProfileServiceNo) return;
   const emp = employees.find(e => e.serviceNo === activeProfileServiceNo);
+  renderProfileAttendanceTotals(activeProfileServiceNo);
   document.getElementById("printMeta").textContent = `Employee Summary: ${emp ? emp.name+" ("+emp.serviceNo+")" : ""} • Printed ${new Date().toISOString().slice(0,10)}`;
   window.print();
 };
@@ -1104,7 +1238,8 @@ document.getElementById("attendanceForm").onsubmit = function(e){
   const note = document.getElementById("attNote").value.trim();
   attendanceLogs[activeProfileServiceNo] = attendanceLogs[activeProfileServiceNo] || [];
   attendanceLogs[activeProfileServiceNo].push({date,status,note});
-  saveAttendance(); this.reset(); renderAttendanceList(activeProfileServiceNo); render();
+  saveAttendance(); this.reset(); renderProfileAttendanceTotals(activeProfileServiceNo); render();
+  if(document.getElementById("attendanceLogModal").classList.contains("open")) renderFullAttendanceLog();
 };
 document.getElementById("performanceForm").onsubmit = function(e){
   e.preventDefault(); if(!activeProfileServiceNo) return;
