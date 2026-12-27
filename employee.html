@@ -18,6 +18,7 @@
   --ok:#22c55e;
   --warn:#f59e0b;
   --bad:#ef4444;
+  --off:#38bdf8;
   --glow:0 0 0 1px rgba(255,112,38,.18),0 14px 36px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,180,120,.14);
 }
 *{box-sizing:border-box}
@@ -56,7 +57,7 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .chip{padding:7px 12px;border-radius:999px;background:#18120f;border:1px solid var(--border);color:#f3dfd2;font-size:12.5px}
 
 /* KPI Strip */
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
 .kpi-card{position:relative;background:linear-gradient(180deg,rgba(255,90,31,.1),rgba(17,13,11,.96) 55%);border:1px solid var(--border);border-radius:15px;padding:14px 16px;box-shadow:var(--glow)}
 .kpi-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
 .kpi-val{font-size:28px;font-weight:800;margin:8px 0 4px;color:#fff}
@@ -65,6 +66,7 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .badge-ok{background:rgba(34,197,94,.18);color:#86efac}
 .badge-warn{background:rgba(245,158,11,.18);color:#fcd34d}
 .badge-bad{background:rgba(239,68,68,.18);color:#fca5a5}
+.badge-off{background:rgba(56,189,248,.18);color:#7dd3fc}
 .badge-ember{background:rgba(255,90,31,.22);color:#ffb480}
 
 /* Analytics Grid */
@@ -78,7 +80,7 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .analytics-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
 .analytics-stack{display:flex;flex-direction:column;gap:14px}
 .sub-card{background:#15100d;border:1px solid var(--border);border-radius:14px;padding:15px}
-.sub-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.sub-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .sub-card-title{margin:0;font-size:14.5px;font-weight:700;color:#fff}
 .legend-row{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
 .legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
@@ -89,8 +91,8 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
 
 .gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0}
-.gauge-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:8px;text-align:center}
-.gauge-metric{background:#100c0a;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 6px}
+.gauge-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin-top:8px;text-align:center}
+.gauge-metric{background:#100c0a;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 4px}
 .gauge-metric strong{display:block;font-size:13px;color:#fff}
 .gauge-metric span{font-size:10.5px;color:var(--muted)}
 
@@ -128,13 +130,14 @@ tr:hover td{background:rgba(255,90,31,.05)}
 .att-Present{background:rgba(34,197,94,.18);color:#86efac}
 .att-Leave{background:rgba(245,158,11,.2);color:#fcd34d}
 .att-Absent{background:rgba(239,68,68,.2);color:#fca5a5}
+.att-Off{background:rgba(56,189,248,.18);color:#7dd3fc}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
 /* Profile & Attendance Log Modals */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
 .modal-backdrop.open{display:flex}
 .modal{background:#110d0b;color:var(--text);width:100%;max-width:860px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:20px;border:1px solid var(--border-strong);box-shadow:var(--glow)}
-.modal.wide{max-width:980px;z-index:1020}
+.modal.wide{max-width:1020px;z-index:1020}
 .modal-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:12px}
 .modal-actions{display:flex;gap:6px;flex-wrap:wrap}
 .tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px;border-bottom:1px solid var(--border);padding-bottom:10px}
@@ -160,9 +163,9 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .check-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(255,255,255,.1)}
 .check-row input[type="checkbox"]{width:auto;margin:0}
 .mini-del{padding:4px 9px;font-size:12px;background:#b42318}
-.log-controls{display:grid;grid-template-columns:1fr 180px auto;gap:8px;margin-bottom:12px;align-items:center}
+.log-controls{display:grid;grid-template-columns:1.2fr 160px 160px 160px auto auto;gap:8px;margin-bottom:12px;align-items:end}
 .log-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px}
-.log-table-wrap table{min-width:520px}
+.log-table-wrap table{min-width:560px}
 
 /* Summary Banner (shown on print) */
 .summary-banner{display:none;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #075b36;padding-bottom:8px;margin-bottom:10px}
@@ -179,7 +182,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .header-title{font-size:16px;white-space:normal}
   .logo-slot{width:46px;height:46px}
 }
-@media (max-width:640px){
+@media (max-width:860px){
   .entry-form,.log-controls{grid-template-columns:1fr}
 }
 
@@ -208,7 +211,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .modal-header{margin-bottom:5px;padding-bottom:4px;border-color:#ccc}
   .modal-header h3{color:#111}
   .summary-banner{display:flex}
-  .print-att-totals{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .print-att-totals{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
   .tab-panel,.tab-panel[hidden]{display:block !important}
   h4{margin:8px 0 4px;font-size:10.5px;color:#075b36}
   .profile-top,.profile-item,.history-list li{background:#f7f9f8 !important;color:#111 !important;border-color:#d5ddd8 !important}
@@ -275,7 +278,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <div class="hero-strip">
         <div>
           <h2>Attendance &amp; Leave Record</h2>
-          <p>Monitor Present, On Leave, and Absent totals monthly, quarterly, or annually—per employee or department-wide.</p>
+          <p>Monitor Present, On Leave, Absent, and Days Off monthly, quarterly, or annually—per employee or department-wide.</p>
         </div>
         <div class="hero-chips">
           <span class="chip" id="heroCountChip">0 Records</span>
@@ -300,6 +303,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <div class="kpi-top"><span>Total Absent</span><span class="kpi-badge badge-bad" id="kpiAbsentPct">0%</span></div>
           <div class="kpi-val" id="kpiAbsent">0</div>
           <div class="kpi-sub">Unplanned / unexcused</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Total Days Off</span><span class="kpi-badge badge-off" id="kpiOffPct">0%</span></div>
+          <div class="kpi-val" id="kpiOff">0</div>
+          <div class="kpi-sub">Weekly / compensatory rest</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-top"><span>Attendance Rate</span><span class="kpi-badge badge-ember" id="kpiScopeLabel">All Staff</span></div>
@@ -336,11 +344,12 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <div class="analytics-grid">
           <div class="sub-card">
             <div class="sub-card-head">
-              <h4 class="sub-card-title">Attendance Activity (Present / On Leave / Absent)</h4>
+              <h4 class="sub-card-title">Attendance Activity (Present / On Leave / Absent / Days Off)</h4>
               <div class="legend-row">
                 <span><i class="legend-dot" style="background:#22c55e"></i>Present</span>
                 <span><i class="legend-dot" style="background:#f59e0b"></i>On Leave</span>
                 <span><i class="legend-dot" style="background:#ef4444"></i>Absent</span>
+                <span><i class="legend-dot" style="background:#38bdf8"></i>Days Off</span>
               </div>
             </div>
             <div id="activityChartWrap"></div>
@@ -583,7 +592,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <span id="leaveSavedMsg" style="color:#86efac;font-size:13px;"></span>
       </div>
 
-      <h4>Add Attendance Entry (Present / On Leave / Absent)</h4>
+      <h4>Add Attendance Entry (Present / On Leave / Absent / Days Off)</h4>
       <form id="attendanceForm" class="entry-form">
         <div><label for="attDate">Date</label><input id="attDate" type="date" required></div>
         <div>
@@ -592,9 +601,10 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
             <option value="Present">Present</option>
             <option value="Leave">On Leave</option>
             <option value="Absent">Absent</option>
+            <option value="Off">Days Off</option>
           </select>
         </div>
-        <div class="full"><label for="attNote">Remarks / Leave Type</label><input id="attNote" placeholder="e.g. Shift duty / Casual leave / Medical leave"></div>
+        <div class="full"><label for="attNote">Remarks / Leave or Off Type</label><input id="attNote" placeholder="e.g. Shift duty / Casual leave / Weekly rest / Compensatory off"></div>
         <div class="full"><button type="submit">Add Attendance Log</button></div>
       </form>
     </div>
@@ -620,14 +630,30 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     </div>
 
     <div class="log-controls">
-      <input id="logSearch" placeholder="Filter by date or remarks...">
-      <select id="logStatusFilter">
-        <option value="ALL">All Statuses</option>
-        <option value="Present">Present</option>
-        <option value="Leave">On Leave</option>
-        <option value="Absent">Absent</option>
-      </select>
-      <div id="logCountLabel" style="font-size:12.5px;color:var(--muted);white-space:nowrap">0 entries</div>
+      <div>
+        <label for="logSearch">Keyword</label>
+        <input id="logSearch" placeholder="Filter by employee or remarks...">
+      </div>
+      <div>
+        <label for="logFromDate">From Date</label>
+        <input id="logFromDate" type="date">
+      </div>
+      <div>
+        <label for="logToDate">To Date</label>
+        <input id="logToDate" type="date">
+      </div>
+      <div>
+        <label for="logStatusFilter">Status</label>
+        <select id="logStatusFilter">
+          <option value="ALL">All Statuses</option>
+          <option value="Present">Present</option>
+          <option value="Leave">On Leave</option>
+          <option value="Absent">Absent</option>
+          <option value="Off">Days Off</option>
+        </select>
+      </div>
+      <button type="button" id="clearLogDatesBtn" class="secondary">Clear Dates</button>
+      <div id="logCountLabel" style="font-size:12.5px;color:var(--muted);white-space:nowrap;padding-bottom:8px">0 entries</div>
     </div>
 
     <div class="log-table-wrap">
@@ -653,6 +679,13 @@ const historyKey = "rescue1122_demo_service_history";
 const extrasKey = "rescue1122_demo_profile_extras";
 const attendanceKey = "rescue1122_demo_attendance_logs";
 
+const STATUS_LABELS = {
+  Present: "Present",
+  Leave: "On Leave",
+  Absent: "Absent",
+  Off: "Days Off"
+};
+
 const CHECKLIST_LABELS = [
   "Service file & CNIC copy verified (demo)",
   "Uniform & safety gear issued",
@@ -671,10 +704,10 @@ function buildDefaultAttendance(){
   const months = ["01","02","03","04","05","06","07","08","09","10","11","12"];
   const logs = {};
   const profiles = {
-    "10001": {present:22,leave:2,absent:1},
-    "10002": {present:21,leave:3,absent:1},
-    "10003": {present:20,leave:2,absent:3},
-    "10004": {present:19,leave:4,absent:2}
+    "10001": {present:18,leave:2,absent:1,off:4},
+    "10002": {present:17,leave:3,absent:1,off:4},
+    "10003": {present:16,leave:2,absent:3,off:4},
+    "10004": {present:15,leave:4,absent:2,off:4}
   };
   ["2025","2026"].forEach((yr, yrIdx) => {
     Object.keys(profiles).forEach((svc, sIdx) => {
@@ -684,9 +717,11 @@ function buildDefaultAttendance(){
         const p = profiles[svc].present + (shift === 0 ? 1 : 0);
         const l = profiles[svc].leave + (shift === 1 ? 1 : 0);
         const a = profiles[svc].absent;
-        for(let i=0;i<p;i++) logs[svc].push({date:`${yr}-${m}-${String((i%25)+1).padStart(2,"0")}`,status:"Present",note:"Duty roster"});
-        for(let i=0;i<l;i++) logs[svc].push({date:`${yr}-${m}-${String(26+(i%2)).padStart(2,"0")}`,status:"Leave",note:"Approved leave"});
-        for(let i=0;i<a;i++) logs[svc].push({date:`${yr}-${m}-28`,status:"Absent",note:"Unplanned absence"});
+        const o = profiles[svc].off;
+        for(let i=0;i<p;i++) logs[svc].push({date:`${yr}-${m}-${String((i%20)+1).padStart(2,"0")}`,status:"Present",note:"Duty roster"});
+        for(let i=0;i<l;i++) logs[svc].push({date:`${yr}-${m}-${String(21+(i%2)).padStart(2,"0")}`,status:"Leave",note:"Approved leave"});
+        for(let i=0;i<a;i++) logs[svc].push({date:`${yr}-${m}-${String(23+(i%2)).padStart(2,"0")}`,status:"Absent",note:"Unplanned absence"});
+        for(let i=0;i<o;i++) logs[svc].push({date:`${yr}-${m}-${String(25+i).padStart(2,"0")}`,status:"Off",note:"Scheduled day off"});
       });
     });
   });
@@ -829,14 +864,15 @@ function getBuckets(period){
 
 function getEmployeeCounts(serviceNo, year){
   const list = attendanceLogs[serviceNo] || [];
-  let present=0, leave=0, absent=0;
+  let present=0, leave=0, absent=0, off=0;
   list.forEach(item => {
     if(year && (!item.date || !item.date.startsWith(year + "-"))) return;
     if(item.status === "Present") present++;
     else if(item.status === "Leave") leave++;
     else if(item.status === "Absent") absent++;
+    else if(item.status === "Off") off++;
   });
-  return {present,leave,absent,total:present+leave+absent};
+  return {present,leave,absent,off,total:present+leave+absent+off};
 }
 
 function renderAnalytics(){
@@ -846,7 +882,7 @@ function renderAnalytics(){
   const targetNos = empScope === "ALL" ? employees.map(e => e.serviceNo) : [empScope];
 
   const series = buckets.map(b => {
-    let present=0, leave=0, absent=0;
+    let present=0, leave=0, absent=0, off=0;
     targetNos.forEach(svc => {
       (attendanceLogs[svc] || []).forEach(entry => {
         if(!entry.date || !entry.date.startsWith(year + "-")) return;
@@ -855,22 +891,33 @@ function renderAnalytics(){
         if(entry.status === "Present") present++;
         else if(entry.status === "Leave") leave++;
         else if(entry.status === "Absent") absent++;
+        else if(entry.status === "Off") off++;
       });
     });
-    return {label:b.label, present, leave, absent, total:present+leave+absent};
+    return {label:b.label, present, leave, absent, off, total:present+leave+absent+off};
   });
 
-  const totals = series.reduce((acc,s) => ({present:acc.present+s.present,leave:acc.leave+s.leave,absent:acc.absent+s.absent,total:acc.total+s.total}), {present:0,leave:0,absent:0,total:0});
+  const totals = series.reduce((acc,s) => ({
+    present:acc.present+s.present,
+    leave:acc.leave+s.leave,
+    absent:acc.absent+s.absent,
+    off:acc.off+s.off,
+    total:acc.total+s.total
+  }), {present:0,leave:0,absent:0,off:0,total:0});
+
   const pct = n => totals.total ? Math.round((n / totals.total) * 100) : 0;
-  const rate = totals.total ? ((totals.present / totals.total) * 100).toFixed(1) : "0.0";
+  const activeDenom = totals.present + totals.leave + totals.absent;
+  const rate = activeDenom ? ((totals.present / activeDenom) * 100).toFixed(1) : "0.0";
 
   document.getElementById("kpiPresent").textContent = totals.present;
   document.getElementById("kpiLeave").textContent = totals.leave;
   document.getElementById("kpiAbsent").textContent = totals.absent;
+  document.getElementById("kpiOff").textContent = totals.off;
   document.getElementById("kpiRate").textContent = rate + "%";
   document.getElementById("kpiPresentPct").textContent = pct(totals.present) + "%";
   document.getElementById("kpiLeavePct").textContent = pct(totals.leave) + "%";
   document.getElementById("kpiAbsentPct").textContent = pct(totals.absent) + "%";
+  document.getElementById("kpiOffPct").textContent = pct(totals.off) + "%";
   document.getElementById("kpiTotalLogs").textContent = `${totals.total} logged days (${year})`;
 
   const empObj = employees.find(e => e.serviceNo === empScope);
@@ -897,10 +944,12 @@ function renderAnalytics(){
     const pH = (s.present / maxVal) * plotH;
     const lH = (s.leave / maxVal) * plotH;
     const aH = (s.absent / maxVal) * plotH;
+    const oH = (s.off / maxVal) * plotH;
     let curY = padT + plotH;
     if(pH > 0){ curY -= pH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${pH}" rx="4" fill="#22c55e"><title>${s.label} Present: ${s.present}</title></rect>`; }
     if(lH > 0){ curY -= lH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${lH}" rx="3" fill="#f59e0b"><title>${s.label} On Leave: ${s.leave}</title></rect>`; }
     if(aH > 0){ curY -= aH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${aH}" rx="3" fill="#ef4444"><title>${s.label} Absent: ${s.absent}</title></rect>`; }
+    if(oH > 0){ curY -= oH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${oH}" rx="3" fill="#38bdf8"><title>${s.label} Days Off: ${s.off}</title></rect>`; }
     svg += `<text x="${x + barW/2}" y="${h-10}" text-anchor="middle" fill="#d6cbc3" font-size="10.5">${s.label}</text>`;
   });
   svg += `</svg>`;
@@ -914,18 +963,20 @@ function renderAnalytics(){
       <path d="M24 100 A76 76 0 0 1 176 100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14" stroke-linecap="round"/>
       <path d="M24 100 A76 76 0 0 1 176 100" fill="none" stroke="#ff5a1f" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${circ}"/>
       <text x="100" y="76" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">${rate}%</text>
-      <text x="100" y="96" text-anchor="middle" fill="#a69c95" font-size="11">present ratio</text>
+      <text x="100" y="96" text-anchor="middle" fill="#a69c95" font-size="11">duty attendance</text>
     </svg>
     <div class="gauge-metrics">
       <div class="gauge-metric"><strong>${totals.present}</strong><span>Present</span></div>
-      <div class="gauge-metric"><strong>${totals.leave}</strong><span>On Leave</span></div>
+      <div class="gauge-metric"><strong>${totals.leave}</strong><span>Leave</span></div>
       <div class="gauge-metric"><strong>${totals.absent}</strong><span>Absent</span></div>
+      <div class="gauge-metric"><strong>${totals.off}</strong><span>Days Off</span></div>
     </div>`;
 
   const rows = [
     ["Present", totals.present, "#22c55e"],
     ["On Leave", totals.leave, "#f59e0b"],
-    ["Absent", totals.absent, "#ef4444"]
+    ["Absent", totals.absent, "#ef4444"],
+    ["Days Off", totals.off, "#38bdf8"]
   ];
   document.getElementById("allocationBars").innerHTML = rows.map(([label, val, color]) => {
     const p = pct(val);
@@ -953,8 +1004,10 @@ function openCompleteLog(scopeServiceNo){
   document.getElementById("logModalTitle").textContent = emp
     ? `Complete Attendance Log — ${emp.name} (${emp.serviceNo})`
     : "Complete Attendance Log — All Employees";
-  document.getElementById("logModalSub").textContent = "Daily Present, On Leave, and Absent entries";
+  document.getElementById("logModalSub").textContent = "Search daily Present, On Leave, Absent, and Days Off records by date range";
   document.getElementById("logSearch").value = "";
+  document.getElementById("logFromDate").value = "";
+  document.getElementById("logToDate").value = "";
   document.getElementById("logStatusFilter").value = "ALL";
   renderFullAttendanceLog();
   document.getElementById("attendanceLogModal").classList.add("open");
@@ -962,6 +1015,8 @@ function openCompleteLog(scopeServiceNo){
 
 function renderFullAttendanceLog(){
   const q = document.getElementById("logSearch").value.trim().toLowerCase();
+  const fromDate = document.getElementById("logFromDate").value;
+  const toDate = document.getElementById("logToDate").value;
   const statusFilter = document.getElementById("logStatusFilter").value;
   const tbody = document.getElementById("fullAttendanceTable");
   tbody.replaceChildren();
@@ -971,8 +1026,8 @@ function renderFullAttendanceLog(){
   scopes.forEach(svc => {
     const emp = employees.find(e => e.serviceNo === svc);
     const empLabel = emp ? `${emp.name} (${svc})` : svc;
-    (attendanceLogs[svc] || []).forEach((item, idx) => {
-      rows.push({svc, idx, empLabel, date: item.date || "-", status: item.status || "Present", note: item.note || ""});
+    (attendanceLogs[svc] || []).forEach(item => {
+      rows.push({svc, empLabel, date: item.date || "", status: item.status || "Present", note: item.note || ""});
     });
   });
 
@@ -980,7 +1035,9 @@ function renderFullAttendanceLog(){
 
   const filtered = rows.filter(r => {
     if(statusFilter !== "ALL" && r.status !== statusFilter) return false;
-    if(q && !`${r.date} ${r.empLabel} ${r.status} ${r.note}`.toLowerCase().includes(q)) return false;
+    if(fromDate && (!r.date || r.date < fromDate)) return false;
+    if(toDate && (!r.date || r.date > toDate)) return false;
+    if(q && !`${r.date} ${r.empLabel} ${STATUS_LABELS[r.status] || r.status} ${r.note}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -994,15 +1051,15 @@ function renderFullAttendanceLog(){
 
   filtered.slice(0, 300).forEach(r => {
     const tr = document.createElement("tr");
-    const tdDate = document.createElement("td"); tdDate.textContent = r.date;
+    const tdDate = document.createElement("td"); tdDate.textContent = r.date || "-";
     const tdEmp = document.createElement("td"); tdEmp.textContent = r.empLabel;
-    const tdStatus = document.createElement("td"); tdStatus.innerHTML = `<span class="att-pill att-${r.status}">${r.status}</span>`;
+    const tdStatus = document.createElement("td"); tdStatus.innerHTML = `<span class="att-pill att-${r.status}">${STATUS_LABELS[r.status] || r.status}</span>`;
     const tdNote = document.createElement("td"); tdNote.textContent = r.note || "-";
     const tdAct = document.createElement("td");
     const del = document.createElement("button"); del.type = "button"; del.className = "mini-del"; del.textContent = "Remove";
     del.onclick = () => {
       const arr = attendanceLogs[r.svc] || [];
-      const targetIdx = arr.findIndex(x => x.date === r.date && x.status === r.status && (x.note || "") === r.note);
+      const targetIdx = arr.findIndex(x => (x.date || "") === r.date && x.status === r.status && (x.note || "") === r.note);
       if(targetIdx >= 0) arr.splice(targetIdx, 1);
       saveAttendance(); renderFullAttendanceLog(); render();
       if(activeProfileServiceNo === r.svc) renderProfileAttendanceTotals(r.svc);
@@ -1023,7 +1080,14 @@ document.getElementById("openFullLogBtn").onclick = () => {
 document.getElementById("closeLogModalBtn").onclick = () => document.getElementById("attendanceLogModal").classList.remove("open");
 document.getElementById("attendanceLogModal").onclick = e => { if(e.target.id === "attendanceLogModal") e.currentTarget.classList.remove("open"); };
 document.getElementById("logSearch").oninput = renderFullAttendanceLog;
+document.getElementById("logFromDate").onchange = renderFullAttendanceLog;
+document.getElementById("logToDate").onchange = renderFullAttendanceLog;
 document.getElementById("logStatusFilter").onchange = renderFullAttendanceLog;
+document.getElementById("clearLogDatesBtn").onclick = () => {
+  document.getElementById("logFromDate").value = "";
+  document.getElementById("logToDate").value = "";
+  renderFullAttendanceLog();
+};
 
 function getExtras(serviceNo){
   if(!profileExtras[serviceNo]){
@@ -1091,7 +1155,7 @@ function render(){
   filtered.forEach(e => {
     const row = document.createElement("tr");
     const c = getEmployeeCounts(e.serviceNo, year);
-    const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent}`;
+    const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent} • O:${c.off}`;
     [e.serviceNo,e.name,e.designation,e.bps,e.district,e.posting,attSummary,e.employmentType,e.status].forEach(val => {
       const td = document.createElement("td"); td.textContent = val || "-"; row.appendChild(td);
     });
@@ -1111,7 +1175,8 @@ function renderProfileAttendanceTotals(serviceNo){
   const items = [
     ["Total Present Days ("+year+")", String(c.present)],
     ["Total On Leave ("+year+")", String(c.leave)],
-    ["Total Absent ("+year+")", String(c.absent)]
+    ["Total Absent ("+year+")", String(c.absent)],
+    ["Total Days Off ("+year+")", String(c.off)]
   ];
   const renderCards = targetId => {
     const box = document.getElementById(targetId);
