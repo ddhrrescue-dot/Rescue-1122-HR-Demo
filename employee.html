@@ -92,24 +92,25 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .ms-option:hover{background:rgba(255,90,31,.14)}
 .ms-option input[type="checkbox"]{width:auto;accent-color:#ff5a1f;cursor:pointer}
 
-.analytics-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
-.analytics-stack{display:flex;flex-direction:column;gap:14px}
-.sub-card{background:#15100d;border:1px solid var(--border);border-radius:14px;padding:15px}
-.sub-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.sub-card-title{margin:0;font-size:14.5px;font-weight:700;color:#fff}
-.legend-row{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
-.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.analytics-grid{display:grid;grid-template-columns:1.35fr 0.9fr;gap:12px}
+.analytics-stack{display:flex;flex-direction:column;gap:12px}
+.sub-card{background:#15100d;border:1px solid var(--border);border-radius:14px;padding:12px 14px}
+.sub-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.sub-card-title{margin:0;font-size:13.5px;font-weight:700;color:#fff}
+.legend-row{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
 
-.bar-meter{margin-bottom:10px}
-.bar-meter-head{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
-.bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar-meter{margin-bottom:7px}
+.bar-meter:last-child{margin-bottom:0}
+.bar-meter-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px}
+.bar-track{height:7px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
 .bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
 
-.gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0}
-.gauge-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;margin-top:8px;text-align:center}
-.gauge-metric{background:#100c0a;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 4px}
-.gauge-metric strong{display:block;font-size:13px;color:#fff}
-.gauge-metric span{font-size:10.5px;color:var(--muted)}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px 0}
+.gauge-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%;margin-top:6px;text-align:center}
+.gauge-metric{background:#100c0a;border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:6px 4px}
+.gauge-metric strong{display:block;font-size:12.5px;color:#fff}
+.gauge-metric span{font-size:10px;color:var(--muted)}
 
 .panel{background:linear-gradient(180deg,rgba(255,106,36,.06),transparent 28%),var(--panel);padding:18px;border-radius:16px;margin-bottom:18px;border:1px solid var(--border);box-shadow:var(--glow)}
 h3{color:#fff;margin-top:0;font-size:17px}
@@ -610,6 +611,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <h3>Employee Records &amp; Filters</h3>
         <div class="toolbar">
           <p id="totalEmployees" style="margin:0 8px 0 0">Total Employees: 0</p>
+          <span id="recordsScopeHint" style="font-size:12px;color:var(--muted)"></span>
           <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
           <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
           <button type="button" id="resetSampleBtn" class="delete">Reset to Demo Sample</button>
@@ -885,6 +887,16 @@ const STATUS_LABELS = {
   Off: "Days Off"
 };
 
+const DESIGNATION_BUCKETS = {
+  "Director General": v => v.includes("director general") || v === "dg",
+  "Directors": v => v.includes("director") && !v.includes("director general"),
+  "District Emergency Officers": v => v.includes("district emergency officer") || v === "deo",
+  "Emergency Officers": v => v.includes("emergency officer") && !v.includes("district emergency officer"),
+  "EMTs": v => v.includes("emt"),
+  "FDRs": v => v.includes("fdr") || v.includes("fire rescuer"),
+  "Drivers": v => v.includes("driver")
+};
+
 const CHECKLIST_LABELS = [
   "Service file & CNIC copy verified (demo)",
   "Uniform & safety gear issued",
@@ -922,7 +934,6 @@ function normalizeUnitType(val, district, posting){
   if(hay.includes("hq") || hay.includes("headquarter")) return "HQ";
   return "District";
 }
-
 function normalizeUnitCode(code, unitType, district){
   const clean = String(code || "").trim().toUpperCase();
   if(clean) return clean;
@@ -931,7 +942,6 @@ function normalizeUnitCode(code, unitType, district){
   const prefix = String(district || "DST").replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase() || "DST";
   return `${prefix}-01`;
 }
-
 function inferCadre(emp){
   if(["Doctor","Engineer","Emergency","Admin"].includes(emp.cadre)) return emp.cadre;
   const d = (emp.designation || "").toLowerCase();
@@ -940,7 +950,6 @@ function inferCadre(emp){
   if(d.includes("admin") || d.includes("clerk") || d.includes("account")) return "Admin";
   return "Emergency";
 }
-
 function inferDiscipline(emp, cadre){
   if(emp.discipline) return emp.discipline;
   const d = (emp.designation || "").toLowerCase();
@@ -951,32 +960,38 @@ function inferDiscipline(emp, cadre){
   if(cadre === "Doctor") return "General Medicine";
   return "Operations";
 }
-
 function matchesDesignationBucket(designation, bucket){
   if(!bucket || bucket === "ALL") return true;
   const d = String(designation || "").toLowerCase().trim();
-  const map = {
-    "Director General": v => v.includes("director general") || v === "dg",
-    "Directors": v => v.includes("director") && !v.includes("director general"),
-    "District Emergency Officers": v => v.includes("district emergency officer") || v === "deo",
-    "Emergency Officers": v => v.includes("emergency officer") && !v.includes("district emergency officer"),
-    "EMTs": v => v.includes("emt"),
-    "FDRs": v => v.includes("fdr") || v.includes("fire rescuer"),
-    "Drivers": v => v.includes("driver")
-  };
-  const fn = map[bucket];
+  const fn = DESIGNATION_BUCKETS[bucket];
   return fn ? fn(d) : d.includes(bucket.toLowerCase());
 }
-
 function normalizeEmployees(list){
   return list.map(emp => {
     const unitType = normalizeUnitType(emp.unitType, emp.district, emp.posting);
     const unitCode = normalizeUnitCode(emp.unitCode, unitType, emp.district);
     const cadre = inferCadre(emp);
     const discipline = inferDiscipline(emp, cadre);
-    const cnic = String(emp.cnic || "").trim();
-    return { ...emp, cnic, cadre, discipline, unitType, unitCode };
+    return { ...emp, cnic: String(emp.cnic || "").trim(), cadre, discipline, unitType, unitCode };
   });
+}
+
+/* Deduplicate attendance entries per employee by date|status so counts never double */
+function dedupeAttendanceLogs(logsObj){
+  const clean = {};
+  Object.entries(logsObj || {}).forEach(([svc, arr]) => {
+    if(!Array.isArray(arr)) return;
+    const seen = new Set();
+    clean[svc] = [];
+    arr.forEach(item => {
+      if(!item || !item.date || !item.status) return;
+      const key = `${item.date}|${item.status}`;
+      if(seen.has(key)) return;
+      seen.add(key);
+      clean[svc].push({ date: item.date, status: item.status, note: item.note || "" });
+    });
+  });
+  return clean;
 }
 
 function buildDefaultAttendance(){
@@ -985,7 +1000,7 @@ function buildDefaultAttendance(){
   const svcs = sample.map(s => s.serviceNo);
   ["2025","2026"].forEach((yr, yrIdx) => {
     svcs.forEach((svc, sIdx) => {
-      logs[svc] = logs[svc] || [];
+      logs[svc] = [];
       months.forEach((m, mIdx) => {
         const shift = (mIdx + sIdx + yrIdx) % 3;
         const p = 17 + (shift === 0 ? 1 : 0);
@@ -999,7 +1014,7 @@ function buildDefaultAttendance(){
       });
     });
   });
-  return logs;
+  return dedupeAttendanceLogs(logs);
 }
 
 function cloneSample(){ return normalizeEmployees(sample.map(item => ({...item}))); }
@@ -1008,16 +1023,12 @@ function loadJson(key, fallback){
   catch(e){ return fallback; }
 }
 
-let employees = loadJson(storageKey, cloneSample());
-if(!Array.isArray(employees)) employees = cloneSample();
-employees = normalizeEmployees(employees);
-
+let employees = normalizeEmployees(Array.isArray(loadJson(storageKey, cloneSample())) ? loadJson(storageKey, cloneSample()) : cloneSample());
 let serviceHistory = loadJson(historyKey, {});
 if(!serviceHistory || typeof serviceHistory !== "object") serviceHistory = {};
 let profileExtras = loadJson(extrasKey, {});
 if(!profileExtras || typeof profileExtras !== "object") profileExtras = {};
-let attendanceLogs = loadJson(attendanceKey, buildDefaultAttendance());
-if(!attendanceLogs || typeof attendanceLogs !== "object") attendanceLogs = buildDefaultAttendance();
+let attendanceLogs = dedupeAttendanceLogs(loadJson(attendanceKey, buildDefaultAttendance()));
 
 let editing = null, activeProfileServiceNo = null, uploadedPhotoData = "";
 let analyticsPeriod = "monthly";
@@ -1025,9 +1036,7 @@ let logScopeServiceNos = null;
 
 const fields = ["serviceNo","cnic","name","designation","cadre","discipline","bps","unitType","unitCode","district","dob","gender","bloodGroup","height","medicalFitness","joiningDate","promotionDate","retirementDate","employmentType","mobile","posting","status","deathDate","deathNotes","photoUrl"];
 
-function getSelectedUnitTypes(){
-  return [...document.querySelectorAll(".unit-cb:checked")].map(cb => cb.value);
-}
+function getSelectedUnitTypes(){ return [...document.querySelectorAll(".unit-cb:checked")].map(cb => cb.value); }
 function setSelectedUnitTypes(values){
   const set = new Set(values);
   document.querySelectorAll(".unit-cb").forEach(cb => { cb.checked = set.has(cb.value); });
@@ -1048,10 +1057,10 @@ document.getElementById("unitScopeTrigger").onclick = e => {
   const open = unitDropdown.classList.toggle("open");
   e.currentTarget.setAttribute("aria-expanded", String(open));
 };
-document.getElementById("unitSelectAllBtn").onclick = () => { setSelectedUnitTypes(["District","HQ","Academy"]); renderAnalytics(); };
-document.getElementById("unitClearBtn").onclick = () => { setSelectedUnitTypes([]); renderAnalytics(); };
+document.getElementById("unitSelectAllBtn").onclick = () => { setSelectedUnitTypes(["District","HQ","Academy"]); render(); };
+document.getElementById("unitClearBtn").onclick = () => { setSelectedUnitTypes([]); render(); };
 document.querySelectorAll(".unit-cb").forEach(cb => {
-  cb.onchange = () => { updateUnitScopeSummary(); renderAnalytics(); };
+  cb.onchange = () => { updateUnitScopeSummary(); render(); };
 });
 document.addEventListener("click", e => {
   if(!unitDropdown.contains(e.target)){
@@ -1084,7 +1093,10 @@ document.getElementById("photoFile").onchange = function(){
 function saveRecords(){ localStorage.setItem(storageKey, JSON.stringify(employees)); }
 function saveHistory(){ localStorage.setItem(historyKey, JSON.stringify(serviceHistory)); }
 function saveExtras(){ localStorage.setItem(extrasKey, JSON.stringify(profileExtras)); }
-function saveAttendance(){ localStorage.setItem(attendanceKey, JSON.stringify(attendanceLogs)); }
+function saveAttendance(){
+  attendanceLogs = dedupeAttendanceLogs(attendanceLogs);
+  localStorage.setItem(attendanceKey, JSON.stringify(attendanceLogs));
+}
 
 function clearFilters(){
   document.getElementById("searchBox").value = "";
@@ -1111,7 +1123,7 @@ function resetAnalyticsScope(){
   document.getElementById("analyticsDiscipline").value = "ALL";
   document.getElementById("analyticsJoiningFrom").value = "";
   document.getElementById("analyticsJoiningTo").value = "";
-  renderAnalytics();
+  render();
 }
 
 function resetToSample(){
@@ -1129,7 +1141,7 @@ document.getElementById("resetSampleBtn").onclick = resetToSample;
 document.getElementById("sideResetBtn").onclick = resetToSample;
 
 function exportJson(){
-  const payload = {app:"rescue1122_hr_demo",exportedAt:new Date().toISOString(),employees,serviceHistory,profileExtras,attendanceLogs};
+  const payload = {app:"rescue1122_hr_demo",exportedAt:new Date().toISOString(),employees,serviceHistory,profileExtras,attendanceLogs:dedupeAttendanceLogs(attendanceLogs)};
   const blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -1154,7 +1166,7 @@ importInput.onchange = function(){
       employees = normalizeEmployees(parsed.employees);
       serviceHistory = (parsed.serviceHistory && typeof parsed.serviceHistory === "object") ? parsed.serviceHistory : {};
       profileExtras = (parsed.profileExtras && typeof parsed.profileExtras === "object") ? parsed.profileExtras : {};
-      attendanceLogs = (parsed.attendanceLogs && typeof parsed.attendanceLogs === "object") ? parsed.attendanceLogs : buildDefaultAttendance();
+      attendanceLogs = dedupeAttendanceLogs(parsed.attendanceLogs || buildDefaultAttendance());
       saveRecords(); saveHistory(); saveExtras(); saveAttendance(); populateFilterOptions(); render();
     }catch(e){ alert("Could not read JSON file."); }
     finally{ importInput.value = ""; }
@@ -1188,29 +1200,64 @@ function getAnalyticsOpts(){
   };
 }
 
-function matchesAnalyticsCriteria(e, opts){
-  if(!opts.unitTypes.length) return false;
-  if(!opts.unitTypes.includes(e.unitType)) return false;
-  if(opts.district !== "ALL" && (e.district || "").toLowerCase() !== opts.district.toLowerCase()) return false;
-  if(!matchesDesignationBucket(e.designation, opts.designation)) return false;
-  if(opts.gender !== "ALL" && (e.gender || "") !== opts.gender) return false;
-  if(opts.cadre !== "ALL" && e.cadre !== opts.cadre) return false;
-  if(opts.discipline !== "ALL" && (e.discipline || "").toLowerCase() !== opts.discipline.toLowerCase()) return false;
-  if(opts.joiningFrom && (!e.joiningDate || e.joiningDate < opts.joiningFrom)) return false;
-  if(opts.joiningTo && (!e.joiningDate || e.joiningDate > opts.joiningTo)) return false;
-  if(opts.codeOrCnic){
-    const q = opts.codeOrCnic.toLowerCase();
-    const qDigits = digitsOnly(q);
-    const svcMatch = (e.serviceNo || "").toLowerCase().includes(q);
-    const cnicMatch = (e.cnic || "").toLowerCase().includes(q) || (qDigits.length >= 4 && digitsOnly(e.cnic).includes(qDigits));
-    if(!svcMatch && !cnicMatch) return false;
+function getTableOpts(){
+  return {
+    search: document.getElementById("searchBox").value.trim().toLowerCase(),
+    designation: document.getElementById("filterDesignation").value.trim().toLowerCase(),
+    joiningFrom: document.getElementById("filterJoiningFrom").value,
+    joiningTo: document.getElementById("filterJoiningTo").value,
+    education: document.getElementById("filterEducation").value,
+    height: document.getElementById("filterHeight").value,
+    joining: document.getElementById("filterJoining").value,
+    promotion: document.getElementById("filterPromotion").value
+  };
+}
+
+/* Single shared filter predicate (no duplicated criteria checks) */
+function matchesEmployeeFilters(e, opts, tableOpts){
+  if(opts){
+    if(!opts.unitTypes.length || !opts.unitTypes.includes(e.unitType)) return false;
+    if(opts.district !== "ALL" && (e.district || "").toLowerCase() !== opts.district.toLowerCase()) return false;
+    if(!matchesDesignationBucket(e.designation, opts.designation)) return false;
+    if(opts.gender !== "ALL" && (e.gender || "") !== opts.gender) return false;
+    if(opts.cadre !== "ALL" && e.cadre !== opts.cadre) return false;
+    if(opts.discipline !== "ALL" && (e.discipline || "").toLowerCase() !== opts.discipline.toLowerCase()) return false;
+    if(opts.joiningFrom && (!e.joiningDate || e.joiningDate < opts.joiningFrom)) return false;
+    if(opts.joiningTo && (!e.joiningDate || e.joiningDate > opts.joiningTo)) return false;
+    if(opts.codeOrCnic){
+      const q = opts.codeOrCnic.toLowerCase();
+      const qDigits = digitsOnly(q);
+      const svcMatch = (e.serviceNo || "").toLowerCase().includes(q);
+      const cnicMatch = (e.cnic || "").toLowerCase().includes(q) || (qDigits.length >= 4 && digitsOnly(e.cnic).includes(qDigits));
+      if(!svcMatch && !cnicMatch) return false;
+    }
+  }
+  if(tableOpts){
+    const ex = getExtras(e.serviceNo);
+    if(tableOpts.search){
+      const hay = Object.values(e).concat(ex.educationInfo||"",ex.coursesDone||"",e.medicalFitness||"",e.retirementDate||"",e.deathDate||"",e.deathNotes||"");
+      if(!hay.some(v => String(v||"").toLowerCase().includes(tableOpts.search))) return false;
+    }
+    if(tableOpts.designation){
+      const desigLower = (e.designation || "").toLowerCase();
+      const bucketMatch = Object.keys(DESIGNATION_BUCKETS).some(b =>
+        (tableOpts.designation.includes(b.toLowerCase()) || b.toLowerCase().includes(tableOpts.designation)) && matchesDesignationBucket(e.designation, b)
+      );
+      if(!desigLower.includes(tableOpts.designation) && !bucketMatch) return false;
+    }
+    if(tableOpts.joiningFrom && (!e.joiningDate || e.joiningDate < tableOpts.joiningFrom)) return false;
+    if(tableOpts.joiningTo && (!e.joiningDate || e.joiningDate > tableOpts.joiningTo)) return false;
+    if(tableOpts.education && (ex.educationInfo||"").trim() !== tableOpts.education) return false;
+    if(tableOpts.height && (e.height||"").trim() !== tableOpts.height) return false;
+    if(tableOpts.joining && (e.joiningDate||"").trim() !== tableOpts.joining) return false;
+    if(tableOpts.promotion && (e.promotionDate||"").trim() !== tableOpts.promotion) return false;
   }
   return true;
 }
 
 function getScopedEmployees(){
   const opts = getAnalyticsOpts();
-  return employees.filter(e => matchesAnalyticsCriteria(e, opts));
+  return employees.filter(e => matchesEmployeeFilters(e, opts, null));
 }
 
 function getBuckets(period){
@@ -1224,7 +1271,7 @@ function getBuckets(period){
 }
 
 function getEmployeeCounts(serviceNo, year){
-  const list = attendanceLogs[serviceNo] || [];
+  const list = dedupeAttendanceLogs({ [serviceNo]: attendanceLogs[serviceNo] || [] })[serviceNo] || [];
   let present=0, leave=0, absent=0, off=0;
   list.forEach(item => {
     if(year && (!item.date || !item.date.startsWith(year + "-"))) return;
@@ -1241,15 +1288,18 @@ function renderAnalytics(){
   const year = document.getElementById("analyticsYear").value || "2026";
   const buckets = getBuckets(analyticsPeriod);
   const scopedEmps = getScopedEmployees();
-  const targetNos = scopedEmps.map(e => e.serviceNo);
 
   const series = buckets.map(b => {
     let present=0, leave=0, absent=0, off=0;
-    targetNos.forEach(svc => {
-      (attendanceLogs[svc] || []).forEach(entry => {
+    scopedEmps.forEach(emp => {
+      const seen = new Set();
+      (attendanceLogs[emp.serviceNo] || []).forEach(entry => {
         if(!entry.date || !entry.date.startsWith(year + "-")) return;
         const m = parseInt(entry.date.slice(5,7), 10);
         if(!b.months.includes(m)) return;
+        const key = `${entry.date}|${entry.status}`;
+        if(seen.has(key)) return;
+        seen.add(key);
         if(entry.status === "Present") present++;
         else if(entry.status === "Leave") leave++;
         else if(entry.status === "Absent") absent++;
@@ -1299,12 +1349,12 @@ function renderAnalytics(){
   document.getElementById("meterPeriodTag").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} • ${year}`;
 
   const maxVal = Math.max(1, ...series.map(s => s.total));
-  const w = 620, h = 230, padL = 36, padB = 30, padT = 14;
+  const w = 620, h = 190, padL = 36, padB = 26, padT = 10;
   const plotW = w - padL - 10, plotH = h - padT - padB;
   const step = plotW / series.length;
-  const barW = Math.min(36, Math.max(14, step * 0.56));
+  const barW = Math.min(34, Math.max(14, step * 0.56));
 
-  let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">`;
+  let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-height:215px;height:auto;display:block">`;
   for(let g=0;g<=4;g++){
     const y = padT + (plotH * g / 4);
     const val = Math.round(maxVal * (1 - g / 4));
@@ -1322,7 +1372,7 @@ function renderAnalytics(){
     if(lH > 0){ curY -= lH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${lH}" rx="3" fill="#f59e0b"><title>${s.label} On Leave: ${s.leave}</title></rect>`; }
     if(aH > 0){ curY -= aH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${aH}" rx="3" fill="#ef4444"><title>${s.label} Absent: ${s.absent}</title></rect>`; }
     if(oH > 0){ curY -= oH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${oH}" rx="3" fill="#38bdf8"><title>${s.label} Days Off: ${s.off}</title></rect>`; }
-    svg += `<text x="${x + barW/2}" y="${h-10}" text-anchor="middle" fill="#d6cbc3" font-size="10.5">${s.label}</text>`;
+    svg += `<text x="${x + barW/2}" y="${h-8}" text-anchor="middle" fill="#d6cbc3" font-size="10.5">${s.label}</text>`;
   });
   svg += `</svg>`;
   document.getElementById("activityChartWrap").innerHTML = svg;
@@ -1331,11 +1381,11 @@ function renderAnalytics(){
   const circ = Math.PI * 76;
   const dash = (rPct / 100) * circ;
   document.getElementById("gaugeWrap").innerHTML = `
-    <svg viewBox="0 0 200 116" style="width:100%;max-width:240px;height:auto">
-      <path d="M24 100 A76 76 0 0 1 176 100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14" stroke-linecap="round"/>
-      <path d="M24 100 A76 76 0 0 1 176 100" fill="none" stroke="#ff5a1f" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${circ}"/>
-      <text x="100" y="76" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">${rate}%</text>
-      <text x="100" y="96" text-anchor="middle" fill="#a69c95" font-size="11">duty attendance</text>
+    <svg viewBox="0 0 200 108" style="width:100%;max-width:190px;height:auto">
+      <path d="M24 96 A76 76 0 0 1 176 96" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13" stroke-linecap="round"/>
+      <path d="M24 96 A76 76 0 0 1 176 96" fill="none" stroke="#ff5a1f" stroke-width="13" stroke-linecap="round" stroke-dasharray="${dash} ${circ}"/>
+      <text x="100" y="72" text-anchor="middle" fill="#fff" font-size="22" font-weight="800">${rate}%</text>
+      <text x="100" y="92" text-anchor="middle" fill="#a69c95" font-size="10.5">duty attendance</text>
     </svg>
     <div class="gauge-metrics">
       <div class="gauge-metric"><strong>${totals.present}</strong><span>Present</span></div>
@@ -1368,10 +1418,10 @@ document.querySelectorAll(".period-btn").forEach(btn => {
   };
 });
 ["analyticsDistrict","analyticsDesignation","analyticsGender","analyticsCadre","analyticsDiscipline"].forEach(id => {
-  document.getElementById(id).onchange = renderAnalytics;
+  document.getElementById(id).onchange = render;
 });
 ["analyticsCodeOrCnic","analyticsJoiningFrom","analyticsJoiningTo"].forEach(id => {
-  document.getElementById(id).oninput = renderAnalytics;
+  document.getElementById(id).oninput = render;
 });
 document.getElementById("analyticsYear").onchange = render;
 document.getElementById("resetAnalyticsFiltersBtn").onclick = resetAnalyticsScope;
@@ -1518,57 +1568,39 @@ function populateFilterOptions(){
 }
 function render(){
   const table = document.getElementById("employeeTable");
-  const q = document.getElementById("searchBox").value.toLowerCase();
-  const fDesig = document.getElementById("filterDesignation").value.trim().toLowerCase();
-  const fJFrom = document.getElementById("filterJoiningFrom").value;
-  const fJTo = document.getElementById("filterJoiningTo").value;
-  const fEdu = document.getElementById("filterEducation").value;
-  const fH = document.getElementById("filterHeight").value;
-  const fJ = document.getElementById("filterJoining").value;
-  const fP = document.getElementById("filterPromotion").value;
+  const opts = getAnalyticsOpts();
+  const tableOpts = getTableOpts();
   const year = document.getElementById("analyticsYear").value || "2026";
   table.replaceChildren();
 
-  const filtered = employees.filter(e => {
-    const ex = getExtras(e.serviceNo);
-    const hay = Object.values(e).concat(ex.educationInfo||"",ex.coursesDone||"",e.medicalFitness||"",e.retirementDate||"",e.deathDate||"",e.deathNotes||"");
-    if(!hay.some(v => String(v||"").toLowerCase().includes(q))) return false;
-    if(fDesig){
-      const desigLower = (e.designation || "").toLowerCase();
-      const bucketMatch = ["director general","directors","district emergency officers","emergency officers","emts","fdrs","drivers"].some(b => {
-        if(!fDesig.includes(b) && !b.includes(fDesig)) return false;
-        const bucketMap = {"director general":"Director General","directors":"Directors","district emergency officers":"District Emergency Officers","emergency officers":"Emergency Officers","emts":"EMTs","fdrs":"FDRs","drivers":"Drivers"};
-        return matchesDesignationBucket(e.designation, bucketMap[b]);
-      });
-      if(!desigLower.includes(fDesig) && !bucketMatch) return false;
-    }
-    if(fJFrom && (!e.joiningDate || e.joiningDate < fJFrom)) return false;
-    if(fJTo && (!e.joiningDate || e.joiningDate > fJTo)) return false;
-    if(fEdu && (ex.educationInfo||"").trim() !== fEdu) return false;
-    if(fH && (e.height||"").trim() !== fH) return false;
-    if(fJ && (e.joiningDate||"").trim() !== fJ) return false;
-    if(fP && (e.promotionDate||"").trim() !== fP) return false;
-    return true;
-  });
+  const filtered = employees.filter(e => matchesEmployeeFilters(e, opts, tableOpts));
 
+  const hasScope = opts.unitTypes.length < 3 || opts.codeOrCnic || opts.district !== "ALL" || opts.designation !== "ALL" || opts.gender !== "ALL" || opts.cadre !== "ALL" || opts.discipline !== "ALL" || opts.joiningFrom || opts.joiningTo;
   document.getElementById("totalEmployees").textContent = `Total Employees: ${employees.length} (Showing: ${filtered.length})`;
+  document.getElementById("recordsScopeHint").textContent = hasScope ? "Synced with Attendance & Leave scope" : "Showing all units";
   document.getElementById("heroCountChip").textContent = `${employees.length} Records`;
 
-  filtered.forEach(e => {
-    const row = document.createElement("tr");
-    const c = getEmployeeCounts(e.serviceNo, year);
-    const desigSummary = `${e.designation || "-"} • ${e.cadre}`;
-    const unitSummary = `${e.unitType} • ${e.unitCode}`;
-    const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent} • O:${c.off}`;
-    [e.serviceNo,e.cnic||"-",e.name,desigSummary,e.joiningDate||"-",e.bps,unitSummary,e.district,attSummary,e.status].forEach(val => {
-      const td = document.createElement("td"); td.textContent = val || "-"; row.appendChild(td);
+  if(!filtered.length){
+    const tr = document.createElement("tr");
+    const td = document.createElement("td"); td.colSpan = 11; td.textContent = "No employees match the active scope or search filters.";
+    tr.appendChild(td); table.appendChild(tr);
+  } else {
+    filtered.forEach(e => {
+      const row = document.createElement("tr");
+      const c = getEmployeeCounts(e.serviceNo, year);
+      const desigSummary = `${e.designation || "-"} • ${e.cadre}`;
+      const unitSummary = `${e.unitType} • ${e.unitCode}`;
+      const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent} • O:${c.off}`;
+      [e.serviceNo,e.cnic||"-",e.name,desigSummary,e.joiningDate||"-",e.bps,unitSummary,e.district,attSummary,e.status].forEach(val => {
+        const td = document.createElement("td"); td.textContent = val || "-"; row.appendChild(td);
+      });
+      const actions = document.createElement("td");
+      const view = document.createElement("button"); view.textContent = "View"; view.className = "view"; view.onclick = () => openProfile(e.serviceNo);
+      const edit = document.createElement("button"); edit.textContent = "Edit"; edit.className = "edit"; edit.onclick = () => editEmployee(e.serviceNo);
+      const del = document.createElement("button"); del.textContent = "Delete"; del.className = "delete"; del.onclick = () => deleteEmployee(e.serviceNo);
+      actions.append(view,edit,del); row.appendChild(actions); table.appendChild(row);
     });
-    const actions = document.createElement("td");
-    const view = document.createElement("button"); view.textContent = "View"; view.className = "view"; view.onclick = () => openProfile(e.serviceNo);
-    const edit = document.createElement("button"); edit.textContent = "Edit"; edit.className = "edit"; edit.onclick = () => editEmployee(e.serviceNo);
-    const del = document.createElement("button"); del.textContent = "Delete"; del.className = "delete"; del.onclick = () => deleteEmployee(e.serviceNo);
-    actions.append(view,edit,del); row.appendChild(actions); table.appendChild(row);
-  });
+  }
   renderAnalytics();
 }
 function getInitials(name){ return String(name||"HR").split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase() || "HR"; }
@@ -1706,7 +1738,9 @@ document.getElementById("attendanceForm").onsubmit = function(e){
   const status = document.getElementById("attStatus").value;
   const note = document.getElementById("attNote").value.trim();
   attendanceLogs[activeProfileServiceNo] = attendanceLogs[activeProfileServiceNo] || [];
-  attendanceLogs[activeProfileServiceNo].push({date,status,note});
+  const idx = attendanceLogs[activeProfileServiceNo].findIndex(x => x.date === date && x.status === status);
+  if(idx >= 0) attendanceLogs[activeProfileServiceNo][idx] = {date,status,note};
+  else attendanceLogs[activeProfileServiceNo].push({date,status,note});
   saveAttendance(); this.reset(); renderProfileAttendanceTotals(activeProfileServiceNo); render();
   if(document.getElementById("attendanceLogModal").classList.contains("open")) renderFullAttendanceLog();
 };
