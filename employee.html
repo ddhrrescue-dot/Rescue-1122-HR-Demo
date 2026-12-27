@@ -70,15 +70,16 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .badge-ember{background:rgba(255,90,31,.22);color:#ffb480}
 
 /* Analytics Grid */
-.analytics-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+.analytics-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
 .period-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .period-btn{background:#18120f;color:#e7d9cf;border:1px solid var(--border);padding:7px 13px;border-radius:999px;font-size:12.5px;margin:0}
 .period-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
-.analytics-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;margin-bottom:14px}
+.analytics-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;margin-bottom:12px}
 .analytics-field{display:flex;flex-direction:column;position:relative}
 .analytics-field label{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
 .analytics-controls select,.analytics-controls input{width:100%;padding:8px 10px;font-size:13px}
-.analytics-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.analytics-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;padding-top:4px;border-top:1px dashed rgba(255,255,255,.1)}
+.analytics-breakdown-footer{font-size:12.5px;color:#ffd0b0;font-weight:600}
 
 /* Multi-select ticked dropdown */
 .ms-wrap{position:relative}
@@ -158,7 +159,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 /* Profile & Attendance Log Modals */
 .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:1000}
 .modal-backdrop.open{display:flex}
-.modal{background:#110d0b;color:var(--text);width:100%;max-width:860px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:20px;border:1px solid var(--border-strong);box-shadow:var(--glow)}
+.modal{background:#110d0b;color:var(--text);width:100%;max-width:920px;max-height:90vh;overflow-y:auto;border-radius:18px;padding:20px;border:1px solid var(--border-strong);box-shadow:var(--glow)}
 .modal.wide{max-width:1080px;z-index:1020}
 .modal-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:12px}
 .modal-actions{display:flex;gap:6px;flex-wrap:wrap}
@@ -170,6 +171,12 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .profile-item{background:#17110e;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,.08)}
 .profile-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .profile-value{font-size:14.5px;font-weight:600;margin-top:4px;white-space:pre-line;color:#fff}
+.dossier-section{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
+.dossier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.dossier-card{background:#17110e;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
+.dossier-card h5{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:#ffb480}
+.dossier-card ul{margin:0;padding-left:16px;font-size:12.5px;color:#e7d9cf}
+.dossier-card li{margin-bottom:4px}
 .history-list{list-style:none;padding:0;margin:0 0 14px}
 .history-list li{background:#17110e;border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .history-list li.discipline-item{border-left-color:#ef4444}
@@ -249,10 +256,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .modal-header h3{color:#111}
   .summary-banner{display:flex !important}
   .print-att-totals{display:grid !important;grid-template-columns:repeat(4,1fr);gap:6px}
-  .tab-panel,.tab-panel[hidden]{display:block !important}
+  .tab-panel,.tab-panel[hidden]{display:none !important}
+  #tab-overview[hidden]{display:block !important}
   h4{margin:7px 0 3px;font-size:10px;color:#075b36;page-break-after:avoid;break-after:avoid}
-  .profile-top,.profile-item,.history-list li{background:#f7f9f8 !important;color:#111 !important;border-color:#d5ddd8 !important}
-  .profile-item{break-inside:avoid}
+  .profile-top,.profile-item,.dossier-card,.history-list li{background:#f7f9f8 !important;color:#111 !important;border-color:#d5ddd8 !important}
+  .profile-item,.dossier-card{break-inside:avoid}
   .profile-value{color:#111 !important;font-size:9.5px}
   .profile-top{padding:5px;margin-bottom:4px}
   .avatar-box{width:50px;height:50px;font-size:14px}
@@ -260,7 +268,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .profile-item{padding:4px 6px}
   .history-list li{padding:3px 6px;margin-bottom:2px;break-inside:avoid}
   .check-row{padding:2px 0;break-inside:avoid}
-  input,select,textarea{border:1px solid #ccc;padding:3px 5px;margin:2px 0 3px;font-size:9px;background:#fff;color:#111}
 }
 </style>
 </head>
@@ -303,7 +310,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
     <div class="sidebar-promo">
       <h4>1-Page Summary</h4>
-      <p>Click any employee's name or <strong>View</strong> to open their full profile, daily log, or A4 summary.</p>
+      <p>Click any found employee's name to open their complete track record and 1-page summary.</p>
       <button type="button" id="sideOpenFirstBtn" style="width:100%;margin:0">Preview First Profile</button>
     </div>
   </aside>
@@ -368,10 +375,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <!-- Attendance Charts Panel -->
       <div class="panel" id="section-analytics">
         <div class="analytics-toolbar">
-          <div>
-            <h3 style="margin:0">Attendance &amp; Leave Record</h3>
-            <div style="font-size:12.5px;color:var(--muted)" id="analyticsSubtitle">Monthly breakdown for all units</div>
-          </div>
+          <h3 style="margin:0">Attendance &amp; Leave Record</h3>
 
           <div class="period-tabs" role="tablist" aria-label="Attendance timeframe">
             <button type="button" class="period-btn active" data-period="monthly">Monthly</button>
@@ -480,9 +484,9 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           </div>
         </div>
 
-        <div class="analytics-actions" style="margin-bottom:14px">
+        <div class="analytics-actions">
+          <div class="analytics-breakdown-footer" id="analyticsBreakdownFooter">Monthly breakdown for all units</div>
           <button type="button" id="resetAnalyticsFiltersBtn" class="secondary">Reset Scope (All Units)</button>
-          <button type="button" id="openDashboardLogBtn" class="secondary">Complete Attendance Log</button>
         </div>
 
         <div class="analytics-grid">
@@ -692,10 +696,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     </div>
 
     <div id="tab-overview" class="tab-panel">
-      <h4>Overview</h4>
+      <h4>Overview &amp; Complete Track Record</h4>
       <div id="profileTop" class="profile-top"></div>
       <div id="profileDetails" class="profile-grid"></div>
       <div id="printAttTotals" class="print-att-totals"></div>
+      <div id="completeTrackRecord" class="dossier-section"></div>
     </div>
 
     <div id="tab-family" class="tab-panel" hidden>
@@ -772,7 +777,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       </div>
       <div class="toolbar">
         <button type="button" id="saveLeaveBtn">Save Attendance &amp; Leave</button>
-        <button type="button" id="openFullLogBtn" class="secondary">Open Complete Attendance Log</button>
+        <button type="button" id="openFullLogBtn" class="secondary">Open Employee Daily Log</button>
         <span id="leaveSavedMsg" style="color:#86efac;font-size:13px;"></span>
       </div>
 
@@ -800,12 +805,12 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   </div>
 </div>
 
-<!-- Complete Daily Attendance Log Modal -->
+<!-- Employee Daily Attendance Log Modal (opened from inside an employee's profile) -->
 <div id="attendanceLogModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="logModalTitle">
   <div class="modal wide">
     <div class="modal-header">
       <div>
-        <h3 id="logModalTitle" style="margin:0">Complete Attendance Log</h3>
+        <h3 id="logModalTitle" style="margin:0">Employee Attendance Log</h3>
         <div id="logModalSub" style="font-size:12.5px;color:var(--muted);margin-top:2px"></div>
       </div>
       <div class="modal-actions">
@@ -815,8 +820,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
     <div class="log-controls">
       <div>
-        <label for="logSearch">Keyword / Code / CNIC / Designation</label>
-        <input id="logSearch" placeholder="Filter by employee, CNIC, designation, or remarks...">
+        <label for="logSearch">Keyword / Remarks</label>
+        <input id="logSearch" placeholder="Filter by date, status, or remarks...">
       </div>
       <div>
         <label for="logFromDate">From Date</label>
@@ -904,7 +909,7 @@ const sample = [
   {serviceNo:"10002",cnic:"35202-2222222-3",name:"Dr. Ayesha Tariq",designation:"Director",cadre:"Doctor",discipline:"General Medicine",bps:"20",unitType:"Academy",unitCode:"ACA-DIR",district:"Lahore",dob:"1980-07-15",gender:"Female",bloodGroup:"B+",height:"5'5\"",medicalFitness:"Fit for Duty",joiningDate:"2010-03-12",promotionDate:"2022-01-15",retirementDate:"2040-07-15",employmentType:"Regular",mobile:"03000000002",posting:"Rescue Academy",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
   {serviceNo:"10003",cnic:"35202-3333333-5",name:"Engr. Hassan Raza",designation:"District Emergency Officer",cadre:"Engineer",discipline:"Electrical",bps:"18",unitType:"District",unitCode:"LHR-DEO",district:"Lahore",dob:"1987-02-20",gender:"Male",bloodGroup:"A+",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2014-06-01",promotionDate:"2023-05-01",retirementDate:"2047-02-20",employmentType:"Regular",mobile:"03000000003",posting:"Lahore District Office",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
   {serviceNo:"10004",cnic:"33100-4444444-7",name:"Engr. Sana Bilal",designation:"Emergency Officer",cadre:"Engineer",discipline:"Mechanical",bps:"17",unitType:"District",unitCode:"FSD-02",district:"Faisalabad",dob:"1992-09-11",gender:"Female",bloodGroup:"AB+",height:"5'6\"",medicalFitness:"Fit for Duty",joiningDate:"2017-08-15",promotionDate:"",retirementDate:"2052-09-11",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
-  {serviceNo:"10005",cnic:"36302-5555555-9",name:"Bilal Hussain",designation:"EMT",cadre:"Emergency",discipline:"Operations",bps:"11",unitType:"District",unitCode:"MUL-01",district:"Multan",dob:"1997-04-02",gender:"Male",bloodGroup:"O-",height:"5'9\"",medicalFitness:"Fit for Duty",joiningDate:"2021-02-01",promotionDate:"",retirementDate:"2057-04-02",employmentType:"Regular",mobile:"03000000005",posting:"Multan Station 1",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10005",cnic:"36302-5555555-9",name:"Bilal Hussain",designation:"EMT",cadre:"Emergency",discipline:"Operations",bps:"11",unitType:"District",unitCode:"LHR-01",district:"Lahore",dob:"1997-04-02",gender:"Male",bloodGroup:"O-",height:"5'9\"",medicalFitness:"Fit for Duty",joiningDate:"2021-02-01",promotionDate:"",retirementDate:"2057-04-02",employmentType:"Regular",mobile:"03000000005",posting:"Lahore Station 1",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
   {serviceNo:"10006",cnic:"37405-6666666-1",name:"Kamran Ali",designation:"FDR",cadre:"Emergency",discipline:"Operations",bps:"11",unitType:"District",unitCode:"RWP-03",district:"Rawalpindi",dob:"1996-11-18",gender:"Male",bloodGroup:"B-",height:"5'11\"",medicalFitness:"Fit for Duty",joiningDate:"2020-10-12",promotionDate:"",retirementDate:"2056-11-18",employmentType:"Regular",mobile:"03000000006",posting:"Rawalpindi Fire Wing",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
   {serviceNo:"10007",cnic:"34101-7777777-3",name:"Nadeem Akhtar",designation:"Driver",cadre:"Emergency",discipline:"Mechanical",bps:"7",unitType:"District",unitCode:"GRW-01",district:"Gujranwala",dob:"1993-01-25",gender:"Male",bloodGroup:"A-",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2018-05-20",promotionDate:"",retirementDate:"2053-01-25",employmentType:"Regular",mobile:"03000000007",posting:"Gujranwala Fleet",status:"Active",deathDate:"",deathNotes:"",photoUrl:""}
 ];
@@ -1336,10 +1341,10 @@ function renderAnalytics(){
   if(opts.cadre !== "ALL") scopeParts.push(opts.cadre + "s");
   if(opts.discipline !== "ALL") scopeParts.push(opts.discipline);
   if(opts.joiningFrom || opts.joiningTo) scopeParts.push(`Joined:${opts.joiningFrom||"any"}..${opts.joiningTo||"now"}`);
-  const scopeLabel = scopeParts.length ? scopeParts.join(" • ") : "All Units";
+  const scopeLabel = scopeParts.length ? scopeParts.join(" • ") : "all units";
 
   document.getElementById("kpiScopeLabel").textContent = opts.designation !== "ALL" ? opts.designation : (opts.unitTypes.length === 1 ? opts.unitTypes[0] : (opts.unitTypes.length === 0 ? "None" : "Combined"));
-  document.getElementById("analyticsSubtitle").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} breakdown for ${scopeLabel} • ${year} (${scopedEmps.length} staff)`;
+  document.getElementById("analyticsBreakdownFooter").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} breakdown for ${scopeLabel} • ${year} (${scopedEmps.length} staff)`;
   document.getElementById("meterPeriodTag").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} • ${year}`;
 
   const maxVal = Math.max(1, ...series.map(s => s.total));
@@ -1426,13 +1431,12 @@ function openCompleteLog(explicitServiceNos){
     ? employees.filter(e => logScopeServiceNos.includes(e.serviceNo))
     : getScopedEmployees();
 
-  const opts = getAnalyticsOpts();
   const titleSuffix = scoped.length === 1
     ? `${scoped[0].name} (${scoped[0].serviceNo})`
-    : [opts.unitTypes.length < 3 ? opts.unitTypes.join(" + ") : "All Units", opts.designation !== "ALL" ? opts.designation : "", opts.district !== "ALL" ? opts.district : ""].filter(Boolean).join(" • ") || "All Units";
+    : "Employee Records";
 
-  document.getElementById("logModalTitle").textContent = `Complete Attendance Log — ${titleSuffix}`;
-  document.getElementById("logModalSub").textContent = "Search daily Present, On Leave, Absent, and Days Off records by date range, CNIC, or designation";
+  document.getElementById("logModalTitle").textContent = `Employee Attendance Log — ${titleSuffix}`;
+  document.getElementById("logModalSub").textContent = "Daily Present, On Leave, Absent, and Days Off entries for the selected employee";
   document.getElementById("logSearch").value = "";
   document.getElementById("logFromDate").value = "";
   document.getElementById("logToDate").value = "";
@@ -1505,7 +1509,6 @@ function renderFullAttendanceLog(){
   });
 }
 
-document.getElementById("openDashboardLogBtn").onclick = () => openCompleteLog(null);
 document.getElementById("openFullLogBtn").onclick = () => {
   if(activeProfileServiceNo) openCompleteLog([activeProfileServiceNo]);
 };
@@ -1605,7 +1608,7 @@ function render(){
       nameBtn.type = "button";
       nameBtn.className = "name-link";
       nameBtn.textContent = e.name || "-";
-      nameBtn.title = "Open complete 1-page employee summary";
+      nameBtn.title = "Open complete 1-page track record";
       nameBtn.onclick = () => openEmployeeSummary(e.serviceNo);
       tdName.appendChild(nameBtn);
       row.appendChild(tdName);
@@ -1624,6 +1627,55 @@ function render(){
   renderAnalytics();
 }
 function getInitials(name){ return String(name||"HR").split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase() || "HR"; }
+
+function renderCompleteTrackRecord(serviceNo){
+  const ex = getExtras(serviceNo);
+  const hist = serviceHistory[serviceNo] || [];
+  const listItems = arr => arr.length ? arr.join("") : "<li>None recorded</li>";
+  const esc = s => String(s || "-").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+  const histHtml = hist.slice(0,5).map(h => `<li><strong>${esc(h.date)}</strong> (${esc(h.type)}): ${esc(h.note)}</li>`);
+  const perfHtml = ex.performanceHistory.slice(0,5).map(p => `<li><strong>${esc(p.period)}</strong> — Grade ${esc(p.grade)}: ${esc(p.note)}</li>`);
+  const discHtml = ex.disciplineHistory.slice(0,5).map(d => `<li><strong>${esc(d.date)}</strong> (${esc(d.type)}): ${esc(d.note)}</li>`);
+  const chkHtml = CHECKLIST_LABELS.map((lbl,i) => `<li>${ex.checklist[i] ? "✓" : "☐"} ${esc(lbl)}</li>`);
+
+  document.getElementById("completeTrackRecord").innerHTML = `
+    <div class="dossier-grid">
+      <div class="dossier-card">
+        <h5>Addresses &amp; Family</h5>
+        <ul>
+          <li>Current: ${esc(ex.currentAddress)}</li>
+          <li>Permanent: ${esc(ex.permanentAddress)}</li>
+          <li>Family: ${esc(ex.familyDetails)}</li>
+          <li>Children: ${esc(ex.childrenDetails)}</li>
+        </ul>
+      </div>
+      <div class="dossier-card">
+        <h5>Education &amp; Courses</h5>
+        <ul>
+          <li>Education: ${esc(ex.educationInfo)}</li>
+          <li>Courses: ${esc(ex.coursesDone)}</li>
+          <li>Leave Balance: ${esc(ex.leaveBalance)}</li>
+        </ul>
+      </div>
+      <div class="dossier-card">
+        <h5>Service History</h5>
+        <ul>${listItems(histHtml)}</ul>
+      </div>
+      <div class="dossier-card">
+        <h5>Performance (A–D)</h5>
+        <ul>${listItems(perfHtml)}</ul>
+      </div>
+      <div class="dossier-card">
+        <h5>Discipline History</h5>
+        <ul>${listItems(discHtml)}</ul>
+      </div>
+      <div class="dossier-card">
+        <h5>Checklist</h5>
+        <ul>${chkHtml.join("")}</ul>
+      </div>
+    </div>`;
+}
 
 function renderProfileAttendanceTotals(serviceNo){
   const year = document.getElementById("analyticsYear").value || "2026";
@@ -1676,6 +1728,7 @@ function openProfile(serviceNo){
   });
 
   renderProfileAttendanceTotals(serviceNo);
+  renderCompleteTrackRecord(serviceNo);
   renderHistory(serviceNo); renderPerformance(serviceNo); renderDiscipline(serviceNo); renderExtrasTabs(serviceNo);
   setActiveTab("overview"); document.getElementById("profileModal").classList.add("open");
 }
@@ -1734,7 +1787,7 @@ function renderExtrasTabs(serviceNo){
   CHECKLIST_LABELS.forEach((label,idx) => {
     const row = document.createElement("label"); row.className = "check-row";
     const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = Boolean(ex.checklist[idx]);
-    cb.onchange = () => { ex.checklist[idx] = cb.checked; saveExtras(); };
+    cb.onchange = () => { ex.checklist[idx] = cb.checked; saveExtras(); renderCompleteTrackRecord(serviceNo); };
     const span = document.createElement("span"); span.textContent = label;
     row.append(cb,span); box.appendChild(row);
   });
@@ -1745,6 +1798,7 @@ document.getElementById("printSummaryBtn").onclick = () => {
   if(!activeProfileServiceNo) return;
   const emp = employees.find(e => e.serviceNo === activeProfileServiceNo);
   renderProfileAttendanceTotals(activeProfileServiceNo);
+  renderCompleteTrackRecord(activeProfileServiceNo);
   document.getElementById("printMeta").textContent = `Employee Summary: ${emp ? emp.name+" ("+emp.serviceNo+")" : ""} • Printed ${new Date().toISOString().slice(0,10)}`;
   window.print();
 };
@@ -1755,14 +1809,16 @@ document.getElementById("saveExtrasTabBtn").onclick = () => {
   ex.permanentAddress = document.getElementById("permanentAddress").value.trim();
   ex.familyDetails = document.getElementById("familyDetails").value.trim();
   ex.childrenDetails = document.getElementById("childrenDetails").value.trim();
-  saveExtras(); document.getElementById("extrasSavedMsg").textContent = "Saved";
+  saveExtras(); renderCompleteTrackRecord(activeProfileServiceNo);
+  document.getElementById("extrasSavedMsg").textContent = "Saved";
 };
 document.getElementById("saveEduBtn").onclick = () => {
   if(!activeProfileServiceNo) return;
   const ex = getExtras(activeProfileServiceNo);
   ex.educationInfo = document.getElementById("educationInfo").value.trim();
   ex.coursesDone = document.getElementById("coursesDone").value.trim();
-  saveExtras(); populateFilterOptions(); render(); document.getElementById("eduSavedMsg").textContent = "Saved";
+  saveExtras(); populateFilterOptions(); render(); renderCompleteTrackRecord(activeProfileServiceNo);
+  document.getElementById("eduSavedMsg").textContent = "Saved";
 };
 document.getElementById("attendanceForm").onsubmit = function(e){
   e.preventDefault(); if(!activeProfileServiceNo) return;
@@ -1786,19 +1842,20 @@ document.getElementById("disciplineForm").onsubmit = function(e){
   e.preventDefault(); if(!activeProfileServiceNo) return;
   const ex = getExtras(activeProfileServiceNo);
   ex.disciplineHistory.unshift({date:document.getElementById("discDate").value,type:document.getElementById("discType").value,note:document.getElementById("discNote").value.trim()});
-  saveExtras(); this.reset(); renderDiscipline(activeProfileServiceNo);
+  saveExtras(); this.reset(); renderDiscipline(activeProfileServiceNo); renderCompleteTrackRecord(activeProfileServiceNo);
 };
 document.getElementById("saveLeaveBtn").onclick = () => {
   if(!activeProfileServiceNo) return;
   const ex = getExtras(activeProfileServiceNo);
   ex.leaveBalance = document.getElementById("leaveBalance").value.trim();
   ex.attendanceNote = document.getElementById("attendanceNote").value.trim();
-  saveExtras(); document.getElementById("leaveSavedMsg").textContent = "Saved";
+  saveExtras(); renderCompleteTrackRecord(activeProfileServiceNo);
+  document.getElementById("leaveSavedMsg").textContent = "Saved";
 };
 document.getElementById("historyForm").onsubmit = function(e){
   e.preventDefault(); if(!activeProfileServiceNo) return;
   appendHistory(activeProfileServiceNo,{date:document.getElementById("historyDate").value,type:document.getElementById("historyType").value,note:document.getElementById("historyNote").value.trim()});
-  this.reset(); renderHistory(activeProfileServiceNo);
+  this.reset(); renderHistory(activeProfileServiceNo); renderCompleteTrackRecord(activeProfileServiceNo);
 };
 document.getElementById("closeModalBtn").onclick = () => { document.getElementById("profileModal").classList.remove("open"); activeProfileServiceNo = null; };
 document.getElementById("profileModal").onclick = e => { if(e.target.id === "profileModal"){ e.currentTarget.classList.remove("open"); activeProfileServiceNo = null; } };
