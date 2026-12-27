@@ -413,13 +413,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           </div>
 
           <div class="analytics-field">
-            <label for="analyticsUnitCode">Specific Unit Code</label>
-            <select id="analyticsUnitCode" aria-label="Filter by specific unit code">
-              <option value="ALL">All Codes</option>
-            </select>
-          </div>
-
-          <div class="analytics-field">
             <label for="analyticsDesignation">Designation</label>
             <select id="analyticsDesignation" aria-label="Filter by designation">
               <option value="ALL">All Designations</option>
@@ -1118,7 +1111,6 @@ function resetFormState(){
 function resetAnalyticsScope(){
   setSelectedUnitTypes(["District","HQ","Academy"]);
   document.getElementById("analyticsDistrict").value = "ALL";
-  document.getElementById("analyticsUnitCode").value = "ALL";
   document.getElementById("analyticsDesignation").value = "ALL";
   document.getElementById("analyticsGender").value = "ALL";
   document.getElementById("analyticsCadre").value = "ALL";
@@ -1195,7 +1187,6 @@ function getAnalyticsOpts(){
   return {
     unitTypes: getSelectedUnitTypes(),
     district: document.getElementById("analyticsDistrict").value || "ALL",
-    unitCode: document.getElementById("analyticsUnitCode").value || "ALL",
     designation: document.getElementById("analyticsDesignation").value || "ALL",
     gender: document.getElementById("analyticsGender").value || "ALL",
     cadre: document.getElementById("analyticsCadre").value || "ALL",
@@ -1211,7 +1202,6 @@ function matchesAnalyticsCriteria(e, opts){
   if(!opts.unitTypes.length) return false;
   if(!opts.unitTypes.includes(e.unitType)) return false;
   if(opts.district !== "ALL" && (e.district || "").toLowerCase() !== opts.district.toLowerCase()) return false;
-  if(opts.unitCode !== "ALL" && e.unitCode !== opts.unitCode) return false;
   if(!matchesDesignationBucket(e.designation, opts.designation)) return false;
   if(opts.gender !== "ALL" && (e.gender || "") !== opts.gender) return false;
   if(opts.cadre !== "ALL" && e.cadre !== opts.cadre) return false;
@@ -1230,21 +1220,10 @@ function matchesAnalyticsCriteria(e, opts){
 
 function syncAnalyticsSelectors(){
   const opts = getAnalyticsOpts();
-  const codeSel = document.getElementById("analyticsUnitCode");
   const empSel = document.getElementById("analyticsEmployee");
-  const prevCode = codeSel.value || "ALL";
   const prevEmp = empSel.value || "ALL";
 
-  const baseMatched = employees.filter(e => matchesAnalyticsCriteria(e, { ...opts, unitCode: "ALL" }));
-  const codes = [...new Set(baseMatched.map(e => e.unitCode).filter(Boolean))].sort();
-
-  codeSel.replaceChildren();
-  const allCodesOpt = document.createElement("option"); allCodesOpt.value = "ALL"; allCodesOpt.textContent = "All Codes"; codeSel.appendChild(allCodesOpt);
-  codes.forEach(c => { const o = document.createElement("option"); o.value = c; o.textContent = c; codeSel.appendChild(o); });
-  codeSel.value = codes.includes(prevCode) ? prevCode : "ALL";
-
-  const activeCode = codeSel.value;
-  const empMatched = baseMatched.filter(e => activeCode === "ALL" || e.unitCode === activeCode);
+  const empMatched = employees.filter(e => matchesAnalyticsCriteria(e, opts));
 
   empSel.replaceChildren();
   const allEmpOpt = document.createElement("option"); allEmpOpt.value = "ALL"; allEmpOpt.textContent = "All Employees"; empSel.appendChild(allEmpOpt);
@@ -1337,7 +1316,6 @@ function renderAnalytics(){
   if(opts.unitTypes.length === 0) scopeParts.push("No Units Selected");
   else if(opts.unitTypes.length < 3) scopeParts.push(opts.unitTypes.join(" + "));
   if(opts.district !== "ALL") scopeParts.push(opts.district);
-  if(opts.unitCode !== "ALL") scopeParts.push(opts.unitCode);
   if(opts.designation !== "ALL") scopeParts.push(opts.designation);
   if(opts.gender !== "ALL") scopeParts.push(opts.gender);
   if(opts.cadre !== "ALL") scopeParts.push(opts.cadre + "s");
@@ -1420,7 +1398,7 @@ document.querySelectorAll(".period-btn").forEach(btn => {
     renderAnalytics();
   };
 });
-["analyticsDistrict","analyticsUnitCode","analyticsDesignation","analyticsGender","analyticsCadre","analyticsDiscipline"].forEach(id => {
+["analyticsDistrict","analyticsDesignation","analyticsGender","analyticsCadre","analyticsDiscipline"].forEach(id => {
   document.getElementById(id).onchange = () => { syncAnalyticsSelectors(); renderAnalytics(); };
 });
 ["analyticsCodeOrCnic","analyticsJoiningFrom","analyticsJoiningTo"].forEach(id => {
