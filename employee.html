@@ -15,6 +15,9 @@
   --muted:#a69c95;
   --accent:#ff5a1f;
   --accent-2:#ff9436;
+  --ok:#22c55e;
+  --warn:#f59e0b;
+  --bad:#ef4444;
   --glow:0 0 0 1px rgba(255,112,38,.18),0 14px 36px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,180,120,.14);
 }
 *{box-sizing:border-box}
@@ -39,18 +42,57 @@ html,body{margin:0;background:radial-gradient(circle at 72% 8%,rgba(255,90,31,.1
 
 .main-area{min-width:0;display:flex;flex-direction:column}
 header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);border-bottom:1px solid var(--border);padding:12px 20px;position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
-.header-inner{max-width:1240px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.header-inner{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .header-title{flex:1;text-align:center;margin:0;font-size:21px;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
 .logo-slot{width:54px;height:54px;border-radius:12px;background:#fff;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 0 18px rgba(255,90,31,.18)}
 .logo-slot img{width:100%;height:100%;object-fit:contain;padding:3px}
 .logo-fallback{font-size:10px;font-weight:800;color:#075b36;text-align:center;line-height:1.15;padding:3px}
 
-.container{max-width:1240px;width:100%;margin:auto;padding:20px}
+.container{max-width:1280px;width:100%;margin:auto;padding:20px}
 .hero-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(255,90,31,.18),rgba(17,13,11,.94) 55%);border:1px solid var(--border-strong);box-shadow:var(--glow);margin-bottom:18px}
-.hero-strip h2{margin:0;font-size:24px;font-weight:700}
+.hero-strip h2{margin:0;font-size:23px;font-weight:700}
 .hero-strip p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
 .hero-chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{padding:7px 12px;border-radius:999px;background:#18120f;border:1px solid var(--border);color:#f3dfd2;font-size:12.5px}
+
+/* KPI Strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.kpi-card{position:relative;background:linear-gradient(180deg,rgba(255,90,31,.1),rgba(17,13,11,.96) 55%);border:1px solid var(--border);border-radius:15px;padding:14px 16px;box-shadow:var(--glow)}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+.kpi-val{font-size:28px;font-weight:800;margin:8px 0 4px;color:#fff}
+.kpi-sub{font-size:12px;color:#d6cbc3}
+.kpi-badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.badge-ok{background:rgba(34,197,94,.18);color:#86efac}
+.badge-warn{background:rgba(245,158,11,.18);color:#fcd34d}
+.badge-bad{background:rgba(239,68,68,.18);color:#fca5a5}
+.badge-ember{background:rgba(255,90,31,.22);color:#ffb480}
+
+/* Analytics Grid */
+.analytics-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.period-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.period-btn{background:#18120f;color:#e7d9cf;border:1px solid var(--border);padding:7px 13px;border-radius:999px;font-size:12.5px;margin:0}
+.period-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
+.analytics-controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.analytics-controls select{width:auto;min-width:165px;padding:7px 10px;font-size:13px}
+
+.analytics-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+.analytics-stack{display:flex;flex-direction:column;gap:14px}
+.sub-card{background:#15100d;border:1px solid var(--border);border-radius:14px;padding:15px}
+.sub-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.sub-card-title{margin:0;font-size:14.5px;font-weight:700;color:#fff}
+.legend-row{display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.legend-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+
+.bar-meter{margin-bottom:10px}
+.bar-meter-head{display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:4px}
+.bar-track{height:8px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;transition:width .25s ease}
+
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 0}
+.gauge-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:8px;text-align:center}
+.gauge-metric{background:#100c0a;border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 6px}
+.gauge-metric strong{display:block;font-size:13px;color:#fff}
+.gauge-metric span{font-size:10.5px;color:var(--muted)}
 
 .panel{background:linear-gradient(180deg,rgba(255,106,36,.06),transparent 28%),var(--panel);padding:18px;border-radius:16px;margin-bottom:18px;border:1px solid var(--border);box-shadow:var(--glow)}
 h3{color:#fff;margin-top:0;font-size:17px}
@@ -82,6 +124,10 @@ table{border-collapse:collapse;width:100%;min-width:980px}
 th,td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;font-size:13.5px}
 th{background:#19120f;color:#ffb480;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 tr:hover td{background:rgba(255,90,31,.05)}
+.att-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+.att-Present{background:rgba(34,197,94,.18);color:#86efac}
+.att-Leave{background:rgba(245,158,11,.2);color:#fcd34d}
+.att-Absent{background:rgba(239,68,68,.2);color:#fca5a5}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
 /* Profile Modal */
@@ -102,6 +148,9 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .history-list li{background:#17110e;border-left:4px solid var(--accent);padding:10px 12px;border-radius:8px;margin-bottom:8px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .history-list li.discipline-item{border-left-color:#ef4444}
 .history-list li.perf-item{border-left-color:#3b82f6}
+.history-list li.att-Present{border-left-color:#22c55e}
+.history-list li.att-Leave{border-left-color:#f59e0b}
+.history-list li.att-Absent{border-left-color:#ef4444}
 .history-meta{font-size:12px;color:var(--muted)}
 .grade-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700;margin-left:6px;background:rgba(255,90,31,.2);color:#ffb480}
 .grade-A{background:rgba(34,197,94,.2);color:#86efac}
@@ -121,6 +170,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .summary-dept-title{margin:0;color:#075b36;font-size:14px;font-weight:700;white-space:nowrap}
 .summary-meta{font-size:10.5px;color:#526059;margin-top:2px}
 
+@media (max-width:1040px){.analytics-grid{grid-template-columns:1fr}}
 @media (max-width:920px){
   .app-shell{grid-template-columns:1fr}
   .sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--border)}
@@ -182,7 +232,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     </div>
 
     <div class="nav-group-label">Workspace</div>
-    <button type="button" class="nav-btn active" data-nav="form">Add / Edit Employee</button>
+    <button type="button" class="nav-btn active" data-nav="analytics">Attendance Analytics</button>
+    <button type="button" class="nav-btn" data-nav="form">Add / Edit Employee</button>
     <button type="button" class="nav-btn" data-nav="records">Employee Records</button>
     <button type="button" class="nav-btn" data-nav="filters">Smart Filters</button>
 
@@ -193,7 +244,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
     <div class="sidebar-promo">
       <h4>1-Page Summary</h4>
-      <p>Open any employee's <strong>View</strong> modal to print a clean A4 HR dossier.</p>
+      <p>Open any employee's <strong>View</strong> modal to log attendance or print an A4 dossier.</p>
       <button type="button" id="sideOpenFirstBtn" style="width:100%;margin:0">Preview First Profile</button>
     </div>
   </aside>
@@ -216,8 +267,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     <div class="container">
       <div class="hero-strip">
         <div>
-          <h2>Ready to Manage Personnel Records?</h2>
-          <p>Search rosters, compare matching attributes, log lifecycle events, and export backups locally.</p>
+          <h2>Attendance &amp; Leave Intelligence</h2>
+          <p>Monitor Present, On Leave, and Absent trends monthly, quarterly, or annually—per employee or department-wide.</p>
         </div>
         <div class="hero-chips">
           <span class="chip" id="heroCountChip">0 Records</span>
@@ -226,115 +277,127 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
       </div>
 
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Present Days</span><span class="kpi-badge badge-ok" id="kpiPresentPct">0%</span></div>
+          <div class="kpi-val" id="kpiPresent">0</div>
+          <div class="kpi-sub" id="kpiPresentSub">Selected period</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>On Leave</span><span class="kpi-badge badge-warn" id="kpiLeavePct">0%</span></div>
+          <div class="kpi-val" id="kpiLeave">0</div>
+          <div class="kpi-sub" id="kpiLeaveSub">Approved / casual / earned</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Absent</span><span class="kpi-badge badge-bad" id="kpiAbsentPct">0%</span></div>
+          <div class="kpi-val" id="kpiAbsent">0</div>
+          <div class="kpi-sub" id="kpiAbsentSub">Unplanned / unexcused</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-top"><span>Attendance Rate</span><span class="kpi-badge badge-ember" id="kpiScopeLabel">All Staff</span></div>
+          <div class="kpi-val" id="kpiRate">0%</div>
+          <div class="kpi-sub" id="kpiTotalLogs">0 logged days</div>
+        </div>
+      </div>
+
+      <!-- Attendance Charts Panel -->
+      <div class="panel" id="section-analytics">
+        <div class="analytics-toolbar">
+          <div>
+            <h3 style="margin:0">Attendance &amp; Leave Dashboard</h3>
+            <div style="font-size:12.5px;color:var(--muted)" id="analyticsSubtitle">Monthly breakdown for all employees</div>
+          </div>
+
+          <div class="analytics-controls">
+            <div class="period-tabs" role="tablist" aria-label="Attendance timeframe">
+              <button type="button" class="period-btn active" data-period="monthly">Monthly</button>
+              <button type="button" class="period-btn" data-period="quarterly">Quarterly</button>
+              <button type="button" class="period-btn" data-period="annually">Annually</button>
+            </div>
+            <select id="analyticsEmployee" aria-label="Select employee">
+              <option value="ALL">All Employees</option>
+            </select>
+            <select id="analyticsYear" aria-label="Select year">
+              <option value="2026">2026</option>
+              <option value="2025">2025</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="analytics-grid">
+          <div class="sub-card">
+            <div class="sub-card-head">
+              <h4 class="sub-card-title">Attendance Activity (Present / On Leave / Absent)</h4>
+              <div class="legend-row">
+                <span><i class="legend-dot" style="background:#22c55e"></i>Present</span>
+                <span><i class="legend-dot" style="background:#f59e0b"></i>On Leave</span>
+                <span><i class="legend-dot" style="background:#ef4444"></i>Absent</span>
+              </div>
+            </div>
+            <div id="activityChartWrap"></div>
+          </div>
+
+          <div class="analytics-stack">
+            <div class="sub-card">
+              <div class="sub-card-head">
+                <h4 class="sub-card-title">Attendance Rate Meter</h4>
+                <span style="font-size:11.5px;color:var(--muted)" id="meterPeriodTag">Monthly</span>
+              </div>
+              <div class="gauge-wrap" id="gaugeWrap"></div>
+            </div>
+
+            <div class="sub-card">
+              <div class="sub-card-head">
+                <h4 class="sub-card-title">Status Allocation</h4>
+                <span style="font-size:11.5px;color:var(--muted)">Share of logged days</span>
+              </div>
+              <div id="allocationBars"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Add / Edit Form -->
       <div class="panel" id="section-form">
         <h3 id="formTitle">Add New Employee</h3>
 
         <form id="employeeForm" class="form-grid">
-          <div>
-            <label for="serviceNo">Service Number</label>
-            <input id="serviceNo" required>
-          </div>
-          <div>
-            <label for="name">Employee Name</label>
-            <input id="name" required>
-          </div>
-          <div>
-            <label for="designation">Designation</label>
-            <input id="designation" required>
-          </div>
-          <div>
-            <label for="bps">Basic Pay Scale</label>
-            <input id="bps" type="number" min="1" required>
-          </div>
-          <div>
-            <label for="district">District</label>
-            <input id="district" required>
-          </div>
-          <div>
-            <label for="dob">Date of Birth</label>
-            <input id="dob" type="date">
-          </div>
+          <div><label for="serviceNo">Service Number</label><input id="serviceNo" required></div>
+          <div><label for="name">Employee Name</label><input id="name" required></div>
+          <div><label for="designation">Designation</label><input id="designation" required></div>
+          <div><label for="bps">Basic Pay Scale</label><input id="bps" type="number" min="1" required></div>
+          <div><label for="district">District</label><input id="district" required></div>
+          <div><label for="dob">Date of Birth</label><input id="dob" type="date"></div>
           <div>
             <label for="gender">Gender</label>
-            <select id="gender">
-              <option value="">Select Gender</option>
-              <option>Male</option>
-              <option>Female</option>
-              <option>Other</option>
-            </select>
+            <select id="gender"><option value="">Select Gender</option><option>Male</option><option>Female</option><option>Other</option></select>
           </div>
           <div>
             <label for="bloodGroup">Blood Group</label>
             <select id="bloodGroup">
-              <option value="">Select Blood Group</option>
-              <option>A+</option><option>A-</option>
-              <option>B+</option><option>B-</option>
-              <option>O+</option><option>O-</option>
-              <option>AB+</option><option>AB-</option>
+              <option value="">Select Blood Group</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
             </select>
           </div>
-          <div>
-            <label for="height">Height (e.g. 5'9" or 175 cm)</label>
-            <input id="height" placeholder="e.g. 5'9&quot; / 175 cm">
-          </div>
-          <div>
-            <label for="medicalFitness">Medical Fitness (Demo only)</label>
-            <input id="medicalFitness" placeholder="e.g. Fit for Duty / Category B">
-          </div>
-          <div>
-            <label for="joiningDate">Date of Joining</label>
-            <input id="joiningDate" type="date">
-          </div>
-          <div>
-            <label for="promotionDate">Last Promotion Date</label>
-            <input id="promotionDate" type="date">
-          </div>
-          <div>
-            <label for="retirementDate">Retirement Date (if applicable)</label>
-            <input id="retirementDate" type="date">
-          </div>
+          <div><label for="height">Height (e.g. 5'9" or 175 cm)</label><input id="height" placeholder="e.g. 5'9&quot; / 175 cm"></div>
+          <div><label for="medicalFitness">Medical Fitness (Demo only)</label><input id="medicalFitness" placeholder="e.g. Fit for Duty / Category B"></div>
+          <div><label for="joiningDate">Date of Joining</label><input id="joiningDate" type="date"></div>
+          <div><label for="promotionDate">Last Promotion Date</label><input id="promotionDate" type="date"></div>
+          <div><label for="retirementDate">Retirement Date (if applicable)</label><input id="retirementDate" type="date"></div>
           <div>
             <label for="employmentType">Employment Type</label>
-            <select id="employmentType">
-              <option>Regular</option>
-              <option>Contract</option>
-              <option>Intern</option>
-            </select>
+            <select id="employmentType"><option>Regular</option><option>Contract</option><option>Intern</option></select>
           </div>
-          <div>
-            <label for="mobile">Mobile Number (Demo only)</label>
-            <input id="mobile" type="tel">
-          </div>
-          <div>
-            <label for="posting">Current Posting / Station</label>
-            <input id="posting" placeholder="e.g. Lahore Central Station">
-          </div>
+          <div><label for="mobile">Mobile Number (Demo only)</label><input id="mobile" type="tel"></div>
+          <div><label for="posting">Current Posting / Station</label><input id="posting" placeholder="e.g. Lahore Central Station"></div>
           <div>
             <label for="status">Employment Status</label>
-            <select id="status">
-              <option>Active</option>
-              <option>On Leave</option>
-              <option>Transferred</option>
-              <option>Retired</option>
-              <option>In-Service Death</option>
-            </select>
+            <select id="status"><option>Active</option><option>On Leave</option><option>Transferred</option><option>Retired</option><option>In-Service Death</option></select>
           </div>
-          <div>
-            <label for="deathDate">In-Service Death Date (if applicable)</label>
-            <input id="deathDate" type="date">
-          </div>
-          <div class="full">
-            <label for="deathNotes">In-Service Death / Survivor Notes (Demo only)</label>
-            <textarea id="deathNotes" rows="2" placeholder="Duty incident ref, pension/survivor status"></textarea>
-          </div>
-          <div>
-            <label for="photoUrl">Picture URL (Demo only)</label>
-            <input id="photoUrl" placeholder="https://... (optional)">
-          </div>
-          <div>
-            <label for="photoFile">Or Upload Small Photo (Demo only)</label>
-            <input id="photoFile" type="file" accept="image/*">
-          </div>
+          <div><label for="deathDate">In-Service Death Date (if applicable)</label><input id="deathDate" type="date"></div>
+          <div class="full"><label for="deathNotes">In-Service Death / Survivor Notes (Demo only)</label><textarea id="deathNotes" rows="2"></textarea></div>
+          <div><label for="photoUrl">Picture URL (Demo only)</label><input id="photoUrl" placeholder="https://... (optional)"></div>
+          <div><label for="photoFile">Or Upload Small Photo (Demo only)</label><input id="photoFile" type="file" accept="image/*"></div>
           <div class="full">
             <button type="submit" id="saveButton">Save Employee</button>
             <button type="button" id="cancelButton" class="secondary" hidden>Cancel Edit</button>
@@ -342,6 +405,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </form>
       </div>
 
+      <!-- Filters & Toolbar -->
       <div class="panel" id="section-filters">
         <h3>Employee Records &amp; Filters</h3>
         <div class="toolbar">
@@ -356,25 +420,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <input id="searchBox" placeholder="Search employee, service number, district, posting, or medical fitness...">
 
         <div class="filter-grid">
-          <div>
-            <label for="filterEducation">Same Education</label>
-            <select id="filterEducation"><option value="">All Education</option></select>
-          </div>
-          <div>
-            <label for="filterHeight">Same Height</label>
-            <select id="filterHeight"><option value="">All Heights</option></select>
-          </div>
-          <div>
-            <label for="filterJoining">Same Joining Date</label>
-            <select id="filterJoining"><option value="">All Joining Dates</option></select>
-          </div>
-          <div>
-            <label for="filterPromotion">Same Promotion Date</label>
-            <select id="filterPromotion"><option value="">All Promotion Dates</option></select>
-          </div>
+          <div><label for="filterEducation">Same Education</label><select id="filterEducation"><option value="">All Education</option></select></div>
+          <div><label for="filterHeight">Same Height</label><select id="filterHeight"><option value="">All Heights</option></select></div>
+          <div><label for="filterJoining">Same Joining Date</label><select id="filterJoining"><option value="">All Joining Dates</option></select></div>
+          <div><label for="filterPromotion">Same Promotion Date</label><select id="filterPromotion"><option value="">All Promotion Dates</option></select></div>
         </div>
       </div>
 
+      <!-- Table -->
       <div class="table-box" id="section-records">
         <table>
           <thead>
@@ -385,8 +438,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <th>BPS</th>
               <th>District</th>
               <th>Posting</th>
-              <th>Joining Date</th>
-              <th>Employment Type</th>
+              <th>Attendance (2026)</th>
+              <th>Type</th>
               <th>Status</th>
               <th>Actions</th>
             </tr>
@@ -400,7 +453,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   </div>
 </div>
 
-<!-- Employee Profile Modal with Tabs & 1-Page Print Summary -->
+<!-- Employee Profile Modal -->
 <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div class="modal-header">
@@ -462,10 +515,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <div><label for="historyDate">Effective Date</label><input id="historyDate" type="date" required></div>
         <div>
           <label for="historyType">Event Type</label>
-          <select id="historyType">
-            <option>Posting</option><option>Transfer</option><option>Promotion</option>
-            <option>Retirement</option><option>In-Service Death</option><option>Leave / Attachment</option>
-          </select>
+          <select id="historyType"><option>Posting</option><option>Transfer</option><option>Promotion</option><option>Retirement</option><option>In-Service Death</option><option>Leave / Attachment</option></select>
         </div>
         <div class="full"><label for="historyNote">Station / Order Details</label><input id="historyNote" required></div>
         <div class="full"><button type="submit">Add Service Record</button></div>
@@ -489,10 +539,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <div><label for="perfPeriod">Period / Year</label><input id="perfPeriod" required></div>
         <div>
           <label for="perfGrade">Grade</label>
-          <select id="perfGrade">
-            <option value="A">A — Outstanding</option><option value="B">B — Good / Satisfactory</option>
-            <option value="C">C — Average / Needs Improvement</option><option value="D">D — Unsatisfactory</option>
-          </select>
+          <select id="perfGrade"><option value="A">A — Outstanding</option><option value="B">B — Good / Satisfactory</option><option value="C">C — Average / Needs Improvement</option><option value="D">D — Unsatisfactory</option></select>
         </div>
         <div class="full"><label for="perfNote">Reviewer Remarks / Summary</label><input id="perfNote" required></div>
         <div class="full"><button type="submit">Add Performance Grade</button></div>
@@ -506,10 +553,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <div><label for="discDate">Date</label><input id="discDate" type="date" required></div>
         <div>
           <label for="discType">Action / Category</label>
-          <select id="discType">
-            <option>Warning</option><option>Show-Cause Notice</option><option>Inquiry</option>
-            <option>Penalty / Deduction</option><option>Cleared / Commendation</option>
-          </select>
+          <select id="discType"><option>Warning</option><option>Show-Cause Notice</option><option>Inquiry</option><option>Penalty / Deduction</option><option>Cleared / Commendation</option></select>
         </div>
         <div class="full"><label for="discNote">Details / Order Reference</label><input id="discNote" required></div>
         <div class="full"><button type="submit">Add Discipline Record</button></div>
@@ -517,13 +561,31 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     </div>
 
     <div id="tab-leave" class="tab-panel" hidden>
-      <h4>Attendance &amp; Leave</h4>
+      <h4>Attendance &amp; Leave Summary</h4>
       <div class="profile-grid">
         <div class="profile-item"><label class="profile-label" for="leaveBalance">Leave Balance (Demo)</label><input id="leaveBalance"></div>
         <div class="profile-item"><label class="profile-label" for="attendanceNote">Attendance Note</label><input id="attendanceNote"></div>
       </div>
       <button type="button" id="saveLeaveBtn">Save Attendance &amp; Leave</button>
       <span id="leaveSavedMsg" style="margin-left:8px;color:#86efac;font-size:13px;"></span>
+
+      <h4>Log Attendance Entry (Present / On Leave / Absent)</h4>
+      <form id="attendanceForm" class="entry-form">
+        <div><label for="attDate">Date</label><input id="attDate" type="date" required></div>
+        <div>
+          <label for="attStatus">Status</label>
+          <select id="attStatus">
+            <option value="Present">Present</option>
+            <option value="Leave">On Leave</option>
+            <option value="Absent">Absent</option>
+          </select>
+        </div>
+        <div class="full"><label for="attNote">Remarks / Leave Type</label><input id="attNote" placeholder="e.g. Shift duty / Casual leave / Medical leave"></div>
+        <div class="full"><button type="submit">Add Attendance Log</button></div>
+      </form>
+
+      <h4>Logged Attendance Entries</h4>
+      <ul id="attendanceList" class="history-list"></ul>
     </div>
 
     <div id="tab-checklist" class="tab-panel" hidden>
@@ -537,6 +599,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 const storageKey = "rescue1122_demo_employees";
 const historyKey = "rescue1122_demo_service_history";
 const extrasKey = "rescue1122_demo_profile_extras";
+const attendanceKey = "rescue1122_demo_attendance_logs";
 
 const CHECKLIST_LABELS = [
   "Service file & CNIC copy verified (demo)",
@@ -552,6 +615,32 @@ const sample = [
   {serviceNo:"10004",name:"Ahmed Bilal",designation:"EMT",bps:"11",district:"Faisalabad",dob:"1995-09-11",gender:"Male",bloodGroup:"AB+",height:"5'7\"",medicalFitness:"Pending Review",joiningDate:"2020-08-15",promotionDate:"",retirementDate:"",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",deathDate:"",deathNotes:"",photoUrl:""}
 ];
 
+function buildDefaultAttendance(){
+  const months = ["01","02","03","04","05","06","07","08","09","10","11","12"];
+  const logs = {};
+  const profiles = {
+    "10001": {present:22,leave:2,absent:1},
+    "10002": {present:21,leave:3,absent:1},
+    "10003": {present:20,leave:2,absent:3},
+    "10004": {present:19,leave:4,absent:2}
+  };
+  ["2025","2026"].forEach((yr, yrIdx) => {
+    Object.keys(profiles).forEach((svc, sIdx) => {
+      logs[svc] = logs[svc] || [];
+      months.forEach((m, mIdx) => {
+        const shift = (mIdx + sIdx + yrIdx) % 3;
+        const p = profiles[svc].present + (shift === 0 ? 1 : 0);
+        const l = profiles[svc].leave + (shift === 1 ? 1 : 0);
+        const a = Math.max(0, profiles[svc].absent - (shift === 2 ? 0 : 0));
+        for(let i=0;i<p;i++) logs[svc].push({date:`${yr}-${m}-${String((i%25)+1).padStart(2,"0")}`,status:"Present",note:"Duty roster"});
+        for(let i=0;i<l;i++) logs[svc].push({date:`${yr}-${m}-${String(26+(i%2)).padStart(2,"0")}`,status:"Leave",note:"Approved leave"});
+        for(let i=0;i<a;i++) logs[svc].push({date:`${yr}-${m}-28`,status:"Absent",note:"Unplanned absence"});
+      });
+    });
+  });
+  return logs;
+}
+
 function cloneSample(){ return sample.map(item => ({...item})); }
 function loadJson(key, fallback){
   try { const raw = localStorage.getItem(key); return raw ? (JSON.parse(raw) ?? fallback) : fallback; }
@@ -564,8 +653,12 @@ let serviceHistory = loadJson(historyKey, {});
 if(!serviceHistory || typeof serviceHistory !== "object") serviceHistory = {};
 let profileExtras = loadJson(extrasKey, {});
 if(!profileExtras || typeof profileExtras !== "object") profileExtras = {};
+let attendanceLogs = loadJson(attendanceKey, buildDefaultAttendance());
+if(!attendanceLogs || typeof attendanceLogs !== "object") attendanceLogs = buildDefaultAttendance();
 
 let editing = null, activeProfileServiceNo = null, uploadedPhotoData = "";
+let analyticsPeriod = "monthly";
+
 const fields = ["serviceNo","name","designation","bps","district","dob","gender","bloodGroup","height","medicalFitness","joiningDate","promotionDate","retirementDate","employmentType","mobile","posting","status","deathDate","deathNotes","photoUrl"];
 
 function getFormRecord(){
@@ -588,6 +681,8 @@ document.getElementById("photoFile").onchange = function(){
 function saveRecords(){ localStorage.setItem(storageKey, JSON.stringify(employees)); }
 function saveHistory(){ localStorage.setItem(historyKey, JSON.stringify(serviceHistory)); }
 function saveExtras(){ localStorage.setItem(extrasKey, JSON.stringify(profileExtras)); }
+function saveAttendance(){ localStorage.setItem(attendanceKey, JSON.stringify(attendanceLogs)); }
+
 function clearFilters(){
   document.getElementById("searchBox").value = "";
   ["filterEducation","filterHeight","filterJoining","filterPromotion"].forEach(id => document.getElementById(id).value = "");
@@ -601,20 +696,20 @@ function resetFormState(){
 }
 
 function resetToSample(){
-  if(!confirm("Reset all employee records, service history, and profile extras back to the default fictional demo sample?")) return;
-  employees = cloneSample(); serviceHistory = {}; profileExtras = {};
+  if(!confirm("Reset all employee records, service history, attendance logs, and profile extras back to the default demo sample?")) return;
+  employees = cloneSample(); serviceHistory = {}; profileExtras = {}; attendanceLogs = buildDefaultAttendance();
   employees.forEach(emp => {
     if(emp.posting) serviceHistory[emp.serviceNo] = [{date: emp.joiningDate || new Date().toISOString().slice(0,10), type:"Posting", note:`Initial posting at ${emp.posting}`}];
   });
-  saveRecords(); saveHistory(); saveExtras(); resetFormState(); clearFilters();
+  saveRecords(); saveHistory(); saveExtras(); saveAttendance(); resetFormState(); clearFilters();
   document.getElementById("profileModal").classList.remove("open");
-  activeProfileServiceNo = null; populateFilterOptions(); render();
+  activeProfileServiceNo = null; populateEmployeeSelect(); populateFilterOptions(); render();
 }
 document.getElementById("resetSampleBtn").onclick = resetToSample;
 document.getElementById("sideResetBtn").onclick = resetToSample;
 
 function exportJson(){
-  const payload = {app:"rescue1122_hr_demo",exportedAt:new Date().toISOString(),employees,serviceHistory,profileExtras};
+  const payload = {app:"rescue1122_hr_demo",exportedAt:new Date().toISOString(),employees,serviceHistory,profileExtras,attendanceLogs};
   const blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -639,7 +734,8 @@ importInput.onchange = function(){
       employees = parsed.employees;
       serviceHistory = (parsed.serviceHistory && typeof parsed.serviceHistory === "object") ? parsed.serviceHistory : {};
       profileExtras = (parsed.profileExtras && typeof parsed.profileExtras === "object") ? parsed.profileExtras : {};
-      saveRecords(); saveHistory(); saveExtras(); populateFilterOptions(); render();
+      attendanceLogs = (parsed.attendanceLogs && typeof parsed.attendanceLogs === "object") ? parsed.attendanceLogs : buildDefaultAttendance();
+      saveRecords(); saveHistory(); saveExtras(); saveAttendance(); populateEmployeeSelect(); populateFilterOptions(); render();
     }catch(e){ alert("Could not read JSON file."); }
     finally{ importInput.value = ""; }
   };
@@ -654,9 +750,151 @@ document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
     if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
   };
 });
-document.getElementById("sideOpenFirstBtn").onclick = () => {
-  if(employees[0]) openProfile(employees[0].serviceNo);
-};
+document.getElementById("sideOpenFirstBtn").onclick = () => { if(employees[0]) openProfile(employees[0].serviceNo); };
+
+function populateEmployeeSelect(){
+  const sel = document.getElementById("analyticsEmployee");
+  const cur = sel.value || "ALL";
+  sel.replaceChildren();
+  const allOpt = document.createElement("option"); allOpt.value = "ALL"; allOpt.textContent = "All Employees"; sel.appendChild(allOpt);
+  employees.forEach(e => {
+    const o = document.createElement("option"); o.value = e.serviceNo; o.textContent = `${e.name} (${e.serviceNo})`; sel.appendChild(o);
+  });
+  sel.value = [...sel.options].some(o => o.value === cur) ? cur : "ALL";
+}
+
+function getBuckets(period){
+  if(period === "quarterly") return [
+    {label:"Q1",months:[1,2,3]},{label:"Q2",months:[4,5,6]},{label:"Q3",months:[7,8,9]},{label:"Q4",months:[10,11,12]}
+  ];
+  if(period === "annually") return [
+    {label:"H1",months:[1,2,3,4,5,6]},{label:"H2",months:[7,8,9,10,11,12]}
+  ];
+  return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"].map((label,i) => ({label,months:[i+1]}));
+}
+
+function getEmployeeCounts(serviceNo, year){
+  const list = attendanceLogs[serviceNo] || [];
+  let present=0, leave=0, absent=0;
+  list.forEach(item => {
+    if(!item.date || !item.date.startsWith(year + "-")) return;
+    if(item.status === "Present") present++;
+    else if(item.status === "Leave") leave++;
+    else if(item.status === "Absent") absent++;
+  });
+  return {present,leave,absent,total:present+leave+absent};
+}
+
+function renderAnalytics(){
+  const empScope = document.getElementById("analyticsEmployee").value || "ALL";
+  const year = document.getElementById("analyticsYear").value || "2026";
+  const buckets = getBuckets(analyticsPeriod);
+  const targetNos = empScope === "ALL" ? employees.map(e => e.serviceNo) : [empScope];
+
+  const series = buckets.map(b => {
+    let present=0, leave=0, absent=0;
+    targetNos.forEach(svc => {
+      (attendanceLogs[svc] || []).forEach(entry => {
+        if(!entry.date || !entry.date.startsWith(year + "-")) return;
+        const m = parseInt(entry.date.slice(5,7), 10);
+        if(!b.months.includes(m)) return;
+        if(entry.status === "Present") present++;
+        else if(entry.status === "Leave") leave++;
+        else if(entry.status === "Absent") absent++;
+      });
+    });
+    return {label:b.label, present, leave, absent, total:present+leave+absent};
+  });
+
+  const totals = series.reduce((acc,s) => ({present:acc.present+s.present,leave:acc.leave+s.leave,absent:acc.absent+s.absent,total:acc.total+s.total}), {present:0,leave:0,absent:0,total:0});
+  const pct = n => totals.total ? Math.round((n / totals.total) * 100) : 0;
+  const rate = totals.total ? ((totals.present / totals.total) * 100).toFixed(1) : "0.0";
+
+  document.getElementById("kpiPresent").textContent = totals.present;
+  document.getElementById("kpiLeave").textContent = totals.leave;
+  document.getElementById("kpiAbsent").textContent = totals.absent;
+  document.getElementById("kpiRate").textContent = rate + "%";
+  document.getElementById("kpiPresentPct").textContent = pct(totals.present) + "%";
+  document.getElementById("kpiLeavePct").textContent = pct(totals.leave) + "%";
+  document.getElementById("kpiAbsentPct").textContent = pct(totals.absent) + "%";
+  document.getElementById("kpiTotalLogs").textContent = `${totals.total} logged days (${year})`;
+
+  const empObj = employees.find(e => e.serviceNo === empScope);
+  const scopeText = empObj ? `${empObj.name} (${empObj.serviceNo})` : "All Employees";
+  document.getElementById("kpiScopeLabel").textContent = empObj ? empObj.serviceNo : "All Staff";
+  document.getElementById("analyticsSubtitle").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} breakdown for ${scopeText} • ${year}`;
+  document.getElementById("meterPeriodTag").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} • ${year}`;
+
+  // SVG Stacked Bar Chart
+  const maxVal = Math.max(1, ...series.map(s => s.total));
+  const w = 620, h = 230, padL = 36, padB = 30, padT = 14;
+  const plotW = w - padL - 10, plotH = h - padT - padB;
+  const step = plotW / series.length;
+  const barW = Math.min(36, Math.max(14, step * 0.56));
+
+  let svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block">`;
+  for(let g=0;g<=4;g++){
+    const y = padT + (plotH * g / 4);
+    const val = Math.round(maxVal * (1 - g / 4));
+    svg += `<line x1="${padL}" y1="${y}" x2="${w-8}" y2="${y}" stroke="rgba(255,255,255,.08)" stroke-dasharray="3 3"/>`;
+    svg += `<text x="${padL-6}" y="${y+4}" text-anchor="end" fill="#a69c95" font-size="10">${val}</text>`;
+  }
+  series.forEach((s, i) => {
+    const x = padL + i * step + (step - barW) / 2;
+    const pH = (s.present / maxVal) * plotH;
+    const lH = (s.leave / maxVal) * plotH;
+    const aH = (s.absent / maxVal) * plotH;
+    let curY = padT + plotH;
+    if(pH > 0){ curY -= pH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${pH}" rx="4" fill="#22c55e"><title>${s.label} Present: ${s.present}</title></rect>`; }
+    if(lH > 0){ curY -= lH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${lH}" rx="3" fill="#f59e0b"><title>${s.label} On Leave: ${s.leave}</title></rect>`; }
+    if(aH > 0){ curY -= aH; svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${aH}" rx="3" fill="#ef4444"><title>${s.label} Absent: ${s.absent}</title></rect>`; }
+    svg += `<text x="${x + barW/2}" y="${h-10}" text-anchor="middle" fill="#d6cbc3" font-size="10.5">${s.label}</text>`;
+  });
+  svg += `</svg>`;
+  document.getElementById("activityChartWrap").innerHTML = svg;
+
+  // Radial Gauge
+  const rPct = Math.max(0, Math.min(100, parseFloat(rate)));
+  const circ = Math.PI * 76;
+  const dash = (rPct / 100) * circ;
+  document.getElementById("gaugeWrap").innerHTML = `
+    <svg viewBox="0 0 200 116" style="width:100%;max-width:240px;height:auto">
+      <path d="M24 100 A76 76 0 0 1 176 100" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M24 100 A76 76 0 0 1 176 100" fill="none" stroke="#ff5a1f" stroke-width="14" stroke-linecap="round" stroke-dasharray="${dash} ${circ}"/>
+      <text x="100" y="76" text-anchor="middle" fill="#fff" font-size="24" font-weight="800">${rate}%</text>
+      <text x="100" y="96" text-anchor="middle" fill="#a69c95" font-size="11">present ratio</text>
+    </svg>
+    <div class="gauge-metrics">
+      <div class="gauge-metric"><strong>${totals.present}</strong><span>Present</span></div>
+      <div class="gauge-metric"><strong>${totals.leave}</strong><span>On Leave</span></div>
+      <div class="gauge-metric"><strong>${totals.absent}</strong><span>Absent</span></div>
+    </div>`;
+
+  // Allocation Bars
+  const rows = [
+    ["Present", totals.present, "#22c55e"],
+    ["On Leave", totals.leave, "#f59e0b"],
+    ["Absent", totals.absent, "#ef4444"]
+  ];
+  document.getElementById("allocationBars").innerHTML = rows.map(([label, val, color]) => {
+    const p = pct(val);
+    return `<div class="bar-meter">
+      <div class="bar-meter-head"><span>${label}</span><span>${val} (${p}%)</span></div>
+      <div class="bar-track"><div class="bar-fill" style="width:${p}%;background:${color}"></div></div>
+    </div>`;
+  }).join("");
+}
+
+document.querySelectorAll(".period-btn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".period-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    analyticsPeriod = btn.dataset.period;
+    renderAnalytics();
+  };
+});
+document.getElementById("analyticsEmployee").onchange = renderAnalytics;
+document.getElementById("analyticsYear").onchange = renderAnalytics;
 
 function getExtras(serviceNo){
   if(!profileExtras[serviceNo]){
@@ -704,6 +942,7 @@ function render(){
   const fH = document.getElementById("filterHeight").value;
   const fJ = document.getElementById("filterJoining").value;
   const fP = document.getElementById("filterPromotion").value;
+  const year = document.getElementById("analyticsYear").value || "2026";
   table.replaceChildren();
 
   const filtered = employees.filter(e => {
@@ -722,7 +961,9 @@ function render(){
 
   filtered.forEach(e => {
     const row = document.createElement("tr");
-    [e.serviceNo,e.name,e.designation,e.bps,e.district,e.posting,e.joiningDate,e.employmentType,e.status].forEach(val => {
+    const c = getEmployeeCounts(e.serviceNo, year);
+    const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent}`;
+    [e.serviceNo,e.name,e.designation,e.bps,e.district,e.posting,attSummary,e.employmentType,e.status].forEach(val => {
       const td = document.createElement("td"); td.textContent = val || "-"; row.appendChild(td);
     });
     const actions = document.createElement("td");
@@ -731,6 +972,7 @@ function render(){
     const del = document.createElement("button"); del.textContent = "Delete"; del.className = "delete"; del.onclick = () => deleteEmployee(e.serviceNo);
     actions.append(view,edit,del); row.appendChild(actions); table.appendChild(row);
   });
+  renderAnalytics();
 }
 function getInitials(name){ return String(name||"HR").split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase() || "HR"; }
 
@@ -762,8 +1004,26 @@ function openProfile(serviceNo){
     card.append(l,v); details.appendChild(card);
   });
 
-  renderHistory(serviceNo); renderPerformance(serviceNo); renderDiscipline(serviceNo); renderExtrasTabs(serviceNo);
+  renderHistory(serviceNo); renderPerformance(serviceNo); renderDiscipline(serviceNo); renderAttendanceList(serviceNo); renderExtrasTabs(serviceNo);
   setActiveTab("overview"); document.getElementById("profileModal").classList.add("open");
+}
+
+function renderAttendanceList(serviceNo){
+  const list = document.getElementById("attendanceList"); list.replaceChildren();
+  const entries = (attendanceLogs[serviceNo] || []).slice().sort((a,b) => (b.date||"").localeCompare(a.date||"")).slice(0,24);
+  if(!entries.length){ const li = document.createElement("li"); li.textContent = "No attendance logs recorded yet."; list.appendChild(li); return; }
+  entries.forEach(item => {
+    const li = document.createElement("li"); li.className = "att-" + (item.status || "Present");
+    li.innerHTML = `<div><div class="history-meta">${item.date||"-"} • <span class="att-pill att-${item.status}">${item.status}</span></div><div>${item.note||""}</div></div>`;
+    const del = document.createElement("button"); del.type = "button"; del.className = "mini-del"; del.textContent = "Remove";
+    del.onclick = () => {
+      const arr = attendanceLogs[serviceNo] || [];
+      const idx = arr.findIndex(x => x.date === item.date && x.status === item.status && x.note === item.note);
+      if(idx >= 0) arr.splice(idx,1);
+      saveAttendance(); renderAttendanceList(serviceNo); render();
+    };
+    li.appendChild(del); list.appendChild(li);
+  });
 }
 
 function renderHistory(serviceNo){
@@ -801,8 +1061,7 @@ function renderDiscipline(serviceNo){
 function renderExtrasTabs(serviceNo){
   const ex = getExtras(serviceNo);
   ["currentAddress","permanentAddress","familyDetails","childrenDetails","educationInfo","coursesDone","leaveBalance","attendanceNote"].forEach(id => {
-    const key = id === "educationInfo" ? "educationInfo" : id;
-    document.getElementById(id).value = ex[key] || "";
+    document.getElementById(id).value = ex[id] || "";
   });
   ["extrasSavedMsg","eduSavedMsg","leaveSavedMsg"].forEach(id => document.getElementById(id).textContent = "");
   const box = document.getElementById("checklistItems"); box.replaceChildren();
@@ -837,6 +1096,15 @@ document.getElementById("saveEduBtn").onclick = () => {
   ex.educationInfo = document.getElementById("educationInfo").value.trim();
   ex.coursesDone = document.getElementById("coursesDone").value.trim();
   saveExtras(); populateFilterOptions(); render(); document.getElementById("eduSavedMsg").textContent = "Saved";
+};
+document.getElementById("attendanceForm").onsubmit = function(e){
+  e.preventDefault(); if(!activeProfileServiceNo) return;
+  const date = document.getElementById("attDate").value;
+  const status = document.getElementById("attStatus").value;
+  const note = document.getElementById("attNote").value.trim();
+  attendanceLogs[activeProfileServiceNo] = attendanceLogs[activeProfileServiceNo] || [];
+  attendanceLogs[activeProfileServiceNo].push({date,status,note});
+  saveAttendance(); this.reset(); renderAttendanceList(activeProfileServiceNo); render();
 };
 document.getElementById("performanceForm").onsubmit = function(e){
   e.preventDefault(); if(!activeProfileServiceNo) return;
@@ -879,9 +1147,10 @@ document.getElementById("employeeForm").onsubmit = function(e){
     if(record.status === "In-Service Death" && prev.status !== "In-Service Death") appendHistory(record.serviceNo,{date:record.deathDate||new Date().toISOString().slice(0,10),type:"In-Service Death",note:record.deathNotes||"In-service death recorded"});
   } else {
     employees.push(record);
+    attendanceLogs[record.serviceNo] = attendanceLogs[record.serviceNo] || [];
     if(record.posting) appendHistory(record.serviceNo,{date:record.joiningDate||new Date().toISOString().slice(0,10),type:"Posting",note:`Initial posting at ${record.posting}`});
   }
-  saveRecords(); resetFormState(); populateFilterOptions(); render(); alert("Employee record saved successfully.");
+  saveRecords(); saveAttendance(); resetFormState(); populateEmployeeSelect(); populateFilterOptions(); render(); alert("Employee record saved successfully.");
 };
 function editEmployee(serviceNo){
   const emp = employees.find(e => e.serviceNo === serviceNo); if(!emp) return;
@@ -894,8 +1163,8 @@ function editEmployee(serviceNo){
 function deleteEmployee(serviceNo){
   if(!confirm("Delete this employee record?")) return;
   employees = employees.filter(e => e.serviceNo !== serviceNo);
-  delete serviceHistory[serviceNo]; delete profileExtras[serviceNo];
-  saveRecords(); saveHistory(); saveExtras(); populateFilterOptions(); render();
+  delete serviceHistory[serviceNo]; delete profileExtras[serviceNo]; delete attendanceLogs[serviceNo];
+  saveRecords(); saveHistory(); saveExtras(); saveAttendance(); populateEmployeeSelect(); populateFilterOptions(); render();
 }
 document.getElementById("cancelButton").onclick = resetFormState;
 document.getElementById("searchBox").oninput = render;
@@ -903,7 +1172,8 @@ document.getElementById("searchBox").oninput = render;
 document.getElementById("clearFiltersBtn").onclick = () => { clearFilters(); render(); };
 
 if(!localStorage.getItem(storageKey)) saveRecords();
-populateFilterOptions(); render();
+if(!localStorage.getItem(attendanceKey)) saveAttendance();
+populateEmployeeSelect(); populateFilterOptions(); render();
 </script>
 </body>
 </html>
