@@ -129,6 +129,12 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,90,31,.28
 .delete{background:linear-gradient(135deg,#b42318,#871911)}
 .secondary{background:#1b1512;border-color:var(--border);color:#efe6df}
 
+.name-link{
+  background:none;border:none;padding:0;margin:0;color:#ffb480;font-weight:700;
+  text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;box-shadow:none;
+}
+.name-link:hover{color:#fff;transform:none;box-shadow:none}
+
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
 .filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0 4px}
 .filter-grid label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
@@ -224,33 +230,20 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   #leaveSavedMsg,
   #extrasSavedMsg,
   #eduSavedMsg{display:none !important}
+  #profileModal .tab-panel textarea,
+  #profileModal .tab-panel input,
+  #profileModal .tab-panel select,
+  #profileModal .tab-panel button{display:none !important}
   #profileModal.open{
-    display:block !important;
-    position:static !important;
-    inset:auto !important;
-    background:#fff !important;
-    backdrop-filter:none !important;
-    padding:0 !important;
-    margin:0 !important;
-    width:100% !important;
-    height:auto !important;
-    overflow:visible !important;
+    display:block !important;position:static !important;inset:auto !important;
+    background:#fff !important;backdrop-filter:none !important;padding:0 !important;
+    margin:0 !important;width:100% !important;height:auto !important;overflow:visible !important;
   }
   #profileModal .modal{
-    display:block !important;
-    position:static !important;
-    max-height:none !important;
-    height:auto !important;
-    overflow:visible !important;
-    box-shadow:none !important;
-    width:100% !important;
-    max-width:100% !important;
-    padding:0 !important;
-    margin:0 !important;
-    border-radius:0 !important;
-    background:#fff !important;
-    color:#111 !important;
-    border:0 !important;
+    display:block !important;position:static !important;max-height:none !important;
+    height:auto !important;overflow:visible !important;box-shadow:none !important;
+    width:100% !important;max-width:100% !important;padding:0 !important;margin:0 !important;
+    border-radius:0 !important;background:#fff !important;color:#111 !important;border:0 !important;
   }
   .modal-header{margin-bottom:5px;padding-bottom:4px;border-color:#ccc}
   .modal-header h3{color:#111}
@@ -259,6 +252,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .tab-panel,.tab-panel[hidden]{display:block !important}
   h4{margin:7px 0 3px;font-size:10px;color:#075b36;page-break-after:avoid;break-after:avoid}
   .profile-top,.profile-item,.history-list li{background:#f7f9f8 !important;color:#111 !important;border-color:#d5ddd8 !important}
+  .profile-item{break-inside:avoid}
   .profile-value{color:#111 !important;font-size:9.5px}
   .profile-top{padding:5px;margin-bottom:4px}
   .avatar-box{width:50px;height:50px;font-size:14px}
@@ -309,7 +303,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
     <div class="sidebar-promo">
       <h4>1-Page Summary</h4>
-      <p>Open any employee's <strong>View</strong> modal to see totals, open the full daily log, or print an A4 dossier.</p>
+      <p>Click any employee's name or <strong>View</strong> to open their full profile, daily log, or A4 summary.</p>
       <button type="button" id="sideOpenFirstBtn" style="width:100%;margin:0">Preview First Profile</button>
     </div>
   </aside>
@@ -333,7 +327,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <div class="hero-strip">
         <div>
           <h2>Attendance &amp; Leave Record</h2>
-          <p>Select any combination of Districts (41), HQs, and Academy, or filter by Code/CNIC, Gender, Cadre, Discipline, Designation, and Joining Date.</p>
+          <p>Filter by Code/CNIC first, select Districts (41), HQs, and Academy, or refine by Gender, Cadre, Discipline, Designation, and Joining Date.</p>
         </div>
         <div class="hero-chips">
           <span class="chip" id="heroCountChip">0 Records</span>
@@ -388,6 +382,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
         <div class="analytics-controls">
           <div class="analytics-field">
+            <label for="analyticsCodeOrCnic">Employee Code or CNIC</label>
+            <input id="analyticsCodeOrCnic" placeholder="e.g. 10001 or 35202-...">
+          </div>
+
+          <div class="analytics-field">
             <label for="unitScopeTrigger">Units</label>
             <div class="ms-wrap" id="unitScopeDropdown">
               <button type="button" class="ms-trigger" id="unitScopeTrigger" aria-expanded="false">
@@ -404,11 +403,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
                 <label class="ms-option"><input type="checkbox" class="unit-cb" value="Academy" checked> Academy</label>
               </div>
             </div>
-          </div>
-
-          <div class="analytics-field">
-            <label for="analyticsCodeOrCnic">Employee Code or CNIC</label>
-            <input id="analyticsCodeOrCnic" placeholder="e.g. 10001 or 35202-...">
           </div>
 
           <div class="analytics-field">
@@ -612,6 +606,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <div class="toolbar">
           <p id="totalEmployees" style="margin:0 8px 0 0">Total Employees: 0</p>
           <span id="recordsScopeHint" style="font-size:12px;color:var(--muted)"></span>
+          <button type="button" id="openMatchedSummaryBtn" class="view" hidden>Open 1-Page Summary</button>
           <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
           <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
           <button type="button" id="resetSampleBtn" class="delete">Reset to Demo Sample</button>
@@ -976,7 +971,6 @@ function normalizeEmployees(list){
   });
 }
 
-/* Deduplicate attendance entries per employee by date|status so counts never double */
 function dedupeAttendanceLogs(logsObj){
   const clean = {};
   Object.entries(logsObj || {}).forEach(([svc, arr]) => {
@@ -1033,6 +1027,7 @@ let attendanceLogs = dedupeAttendanceLogs(loadJson(attendanceKey, buildDefaultAt
 let editing = null, activeProfileServiceNo = null, uploadedPhotoData = "";
 let analyticsPeriod = "monthly";
 let logScopeServiceNos = null;
+let matchedSingleServiceNo = null;
 
 const fields = ["serviceNo","cnic","name","designation","cadre","discipline","bps","unitType","unitCode","district","dob","gender","bloodGroup","height","medicalFitness","joiningDate","promotionDate","retirementDate","employmentType","mobile","posting","status","deathDate","deathNotes","photoUrl"];
 
@@ -1182,7 +1177,7 @@ document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
     if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
   };
 });
-document.getElementById("sideOpenFirstBtn").onclick = () => { if(employees[0]) openProfile(employees[0].serviceNo); };
+document.getElementById("sideOpenFirstBtn").onclick = () => { if(employees[0]) openEmployeeSummary(employees[0].serviceNo); };
 
 function digitsOnly(v){ return String(v || "").replace(/\D/g, ""); }
 
@@ -1213,7 +1208,6 @@ function getTableOpts(){
   };
 }
 
-/* Single shared filter predicate (no duplicated criteria checks) */
 function matchesEmployeeFilters(e, opts, tableOpts){
   if(opts){
     if(!opts.unitTypes.length || !opts.unitTypes.includes(e.unitType)) return false;
@@ -1575,6 +1569,16 @@ function render(){
 
   const filtered = employees.filter(e => matchesEmployeeFilters(e, opts, tableOpts));
 
+  const summaryBtn = document.getElementById("openMatchedSummaryBtn");
+  if(filtered.length === 1){
+    matchedSingleServiceNo = filtered[0].serviceNo;
+    summaryBtn.hidden = false;
+    summaryBtn.textContent = `Open Summary: ${filtered[0].name}`;
+  } else {
+    matchedSingleServiceNo = null;
+    summaryBtn.hidden = true;
+  }
+
   const hasScope = opts.unitTypes.length < 3 || opts.codeOrCnic || opts.district !== "ALL" || opts.designation !== "ALL" || opts.gender !== "ALL" || opts.cadre !== "ALL" || opts.discipline !== "ALL" || opts.joiningFrom || opts.joiningTo;
   document.getElementById("totalEmployees").textContent = `Total Employees: ${employees.length} (Showing: ${filtered.length})`;
   document.getElementById("recordsScopeHint").textContent = hasScope ? "Synced with Attendance & Leave scope" : "Showing all units";
@@ -1591,11 +1595,27 @@ function render(){
       const desigSummary = `${e.designation || "-"} • ${e.cadre}`;
       const unitSummary = `${e.unitType} • ${e.unitCode}`;
       const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent} • O:${c.off}`;
-      [e.serviceNo,e.cnic||"-",e.name,desigSummary,e.joiningDate||"-",e.bps,unitSummary,e.district,attSummary,e.status].forEach(val => {
+
+      [e.serviceNo, e.cnic || "-"].forEach(val => {
+        const td = document.createElement("td"); td.textContent = val; row.appendChild(td);
+      });
+
+      const tdName = document.createElement("td");
+      const nameBtn = document.createElement("button");
+      nameBtn.type = "button";
+      nameBtn.className = "name-link";
+      nameBtn.textContent = e.name || "-";
+      nameBtn.title = "Open complete 1-page employee summary";
+      nameBtn.onclick = () => openEmployeeSummary(e.serviceNo);
+      tdName.appendChild(nameBtn);
+      row.appendChild(tdName);
+
+      [desigSummary, e.joiningDate || "-", e.bps, unitSummary, e.district, attSummary, e.status].forEach(val => {
         const td = document.createElement("td"); td.textContent = val || "-"; row.appendChild(td);
       });
+
       const actions = document.createElement("td");
-      const view = document.createElement("button"); view.textContent = "View"; view.className = "view"; view.onclick = () => openProfile(e.serviceNo);
+      const view = document.createElement("button"); view.textContent = "View"; view.className = "view"; view.onclick = () => openEmployeeSummary(e.serviceNo);
       const edit = document.createElement("button"); edit.textContent = "Edit"; edit.className = "edit"; edit.onclick = () => editEmployee(e.serviceNo);
       const del = document.createElement("button"); del.textContent = "Delete"; del.className = "delete"; del.onclick = () => deleteEmployee(e.serviceNo);
       actions.append(view,edit,del); row.appendChild(actions); table.appendChild(row);
@@ -1659,6 +1679,18 @@ function openProfile(serviceNo){
   renderHistory(serviceNo); renderPerformance(serviceNo); renderDiscipline(serviceNo); renderExtrasTabs(serviceNo);
   setActiveTab("overview"); document.getElementById("profileModal").classList.add("open");
 }
+
+function openEmployeeSummary(serviceNo, options = {}){
+  const { print = false } = options;
+  openProfile(serviceNo);
+  setActiveTab("overview");
+  if(print){
+    requestAnimationFrame(() => setTimeout(() => window.print(), 120));
+  }
+}
+document.getElementById("openMatchedSummaryBtn").onclick = () => {
+  if(matchedSingleServiceNo) openEmployeeSummary(matchedSingleServiceNo);
+};
 
 function renderHistory(serviceNo){
   const list = document.getElementById("historyList"); list.replaceChildren();
