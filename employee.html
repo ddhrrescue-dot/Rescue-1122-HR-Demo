@@ -332,7 +332,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <div class="hero-strip">
         <div>
           <h2>Attendance &amp; Leave Record</h2>
-          <p>Tick any combination of Districts (41), HQs, and Academy, or filter by Code/CNIC, Gender, Cadre, Discipline, Designation, and Joining Date.</p>
+          <p>Select any combination of Districts (41), HQs, and Academy, or filter by Code/CNIC, Gender, Cadre, Discipline, Designation, and Joining Date.</p>
         </div>
         <div class="hero-chips">
           <span class="chip" id="heroCountChip">0 Records</span>
@@ -387,7 +387,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
         <div class="analytics-controls">
           <div class="analytics-field">
-            <label for="unitScopeTrigger">Units (Tick Combined / Separate)</label>
+            <label for="unitScopeTrigger">Units</label>
             <div class="ms-wrap" id="unitScopeDropdown">
               <button type="button" class="ms-trigger" id="unitScopeTrigger" aria-expanded="false">
                 <span id="unitScopeSummary">All Units (Districts, HQs, Academy)</span>
@@ -403,6 +403,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
                 <label class="ms-option"><input type="checkbox" class="unit-cb" value="Academy" checked> Academy</label>
               </div>
             </div>
+          </div>
+
+          <div class="analytics-field">
+            <label for="analyticsCodeOrCnic">Employee Code or CNIC</label>
+            <input id="analyticsCodeOrCnic" placeholder="e.g. 10001 or 35202-...">
           </div>
 
           <div class="analytics-field">
@@ -462,11 +467,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           </div>
 
           <div class="analytics-field">
-            <label for="analyticsCodeOrCnic">Employee Code or CNIC</label>
-            <input id="analyticsCodeOrCnic" placeholder="e.g. 10001 or 35202-...">
-          </div>
-
-          <div class="analytics-field">
             <label for="analyticsJoiningFrom">Joining Date From</label>
             <input id="analyticsJoiningFrom" type="date">
           </div>
@@ -474,13 +474,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <div class="analytics-field">
             <label for="analyticsJoiningTo">Joining Date To</label>
             <input id="analyticsJoiningTo" type="date">
-          </div>
-
-          <div class="analytics-field">
-            <label for="analyticsEmployee">Employee</label>
-            <select id="analyticsEmployee" aria-label="Select employee">
-              <option value="ALL">All Employees</option>
-            </select>
           </div>
 
           <div class="analytics-field">
@@ -1055,10 +1048,10 @@ document.getElementById("unitScopeTrigger").onclick = e => {
   const open = unitDropdown.classList.toggle("open");
   e.currentTarget.setAttribute("aria-expanded", String(open));
 };
-document.getElementById("unitSelectAllBtn").onclick = () => { setSelectedUnitTypes(["District","HQ","Academy"]); syncAnalyticsSelectors(); renderAnalytics(); };
-document.getElementById("unitClearBtn").onclick = () => { setSelectedUnitTypes([]); syncAnalyticsSelectors(); renderAnalytics(); };
+document.getElementById("unitSelectAllBtn").onclick = () => { setSelectedUnitTypes(["District","HQ","Academy"]); renderAnalytics(); };
+document.getElementById("unitClearBtn").onclick = () => { setSelectedUnitTypes([]); renderAnalytics(); };
 document.querySelectorAll(".unit-cb").forEach(cb => {
-  cb.onchange = () => { updateUnitScopeSummary(); syncAnalyticsSelectors(); renderAnalytics(); };
+  cb.onchange = () => { updateUnitScopeSummary(); renderAnalytics(); };
 });
 document.addEventListener("click", e => {
   if(!unitDropdown.contains(e.target)){
@@ -1110,16 +1103,14 @@ function resetFormState(){
 
 function resetAnalyticsScope(){
   setSelectedUnitTypes(["District","HQ","Academy"]);
+  document.getElementById("analyticsCodeOrCnic").value = "";
   document.getElementById("analyticsDistrict").value = "ALL";
   document.getElementById("analyticsDesignation").value = "ALL";
   document.getElementById("analyticsGender").value = "ALL";
   document.getElementById("analyticsCadre").value = "ALL";
   document.getElementById("analyticsDiscipline").value = "ALL";
-  document.getElementById("analyticsCodeOrCnic").value = "";
   document.getElementById("analyticsJoiningFrom").value = "";
   document.getElementById("analyticsJoiningTo").value = "";
-  document.getElementById("analyticsEmployee").value = "ALL";
-  syncAnalyticsSelectors();
   renderAnalytics();
 }
 
@@ -1164,7 +1155,7 @@ importInput.onchange = function(){
       serviceHistory = (parsed.serviceHistory && typeof parsed.serviceHistory === "object") ? parsed.serviceHistory : {};
       profileExtras = (parsed.profileExtras && typeof parsed.profileExtras === "object") ? parsed.profileExtras : {};
       attendanceLogs = (parsed.attendanceLogs && typeof parsed.attendanceLogs === "object") ? parsed.attendanceLogs : buildDefaultAttendance();
-      saveRecords(); saveHistory(); saveExtras(); saveAttendance(); syncAnalyticsSelectors(); populateFilterOptions(); render();
+      saveRecords(); saveHistory(); saveExtras(); saveAttendance(); populateFilterOptions(); render();
     }catch(e){ alert("Could not read JSON file."); }
     finally{ importInput.value = ""; }
   };
@@ -1186,15 +1177,14 @@ function digitsOnly(v){ return String(v || "").replace(/\D/g, ""); }
 function getAnalyticsOpts(){
   return {
     unitTypes: getSelectedUnitTypes(),
+    codeOrCnic: document.getElementById("analyticsCodeOrCnic").value.trim(),
     district: document.getElementById("analyticsDistrict").value || "ALL",
     designation: document.getElementById("analyticsDesignation").value || "ALL",
     gender: document.getElementById("analyticsGender").value || "ALL",
     cadre: document.getElementById("analyticsCadre").value || "ALL",
     discipline: document.getElementById("analyticsDiscipline").value || "ALL",
-    codeOrCnic: document.getElementById("analyticsCodeOrCnic").value.trim(),
     joiningFrom: document.getElementById("analyticsJoiningFrom").value,
-    joiningTo: document.getElementById("analyticsJoiningTo").value,
-    empScope: document.getElementById("analyticsEmployee").value || "ALL"
+    joiningTo: document.getElementById("analyticsJoiningTo").value
   };
 }
 
@@ -1218,28 +1208,9 @@ function matchesAnalyticsCriteria(e, opts){
   return true;
 }
 
-function syncAnalyticsSelectors(){
-  const opts = getAnalyticsOpts();
-  const empSel = document.getElementById("analyticsEmployee");
-  const prevEmp = empSel.value || "ALL";
-
-  const empMatched = employees.filter(e => matchesAnalyticsCriteria(e, opts));
-
-  empSel.replaceChildren();
-  const allEmpOpt = document.createElement("option"); allEmpOpt.value = "ALL"; allEmpOpt.textContent = "All Employees"; empSel.appendChild(allEmpOpt);
-  empMatched.forEach(e => {
-    const o = document.createElement("option"); o.value = e.serviceNo; o.textContent = `${e.name} (${e.serviceNo})`; empSel.appendChild(o);
-  });
-  empSel.value = empMatched.some(e => e.serviceNo === prevEmp) ? prevEmp : "ALL";
-}
-
 function getScopedEmployees(){
   const opts = getAnalyticsOpts();
-  return employees.filter(e => {
-    if(!matchesAnalyticsCriteria(e, opts)) return false;
-    if(opts.empScope !== "ALL" && e.serviceNo !== opts.empScope) return false;
-    return true;
-  });
+  return employees.filter(e => matchesAnalyticsCriteria(e, opts));
 }
 
 function getBuckets(period){
@@ -1311,18 +1282,16 @@ function renderAnalytics(){
   document.getElementById("kpiOffPct").textContent = pct(totals.off) + "%";
   document.getElementById("kpiTotalLogs").textContent = `${totals.total} logged days (${year})`;
 
-  const empObj = employees.find(e => e.serviceNo === opts.empScope);
   const scopeParts = [];
   if(opts.unitTypes.length === 0) scopeParts.push("No Units Selected");
   else if(opts.unitTypes.length < 3) scopeParts.push(opts.unitTypes.join(" + "));
+  if(opts.codeOrCnic) scopeParts.push(`Code/CNIC:${opts.codeOrCnic}`);
   if(opts.district !== "ALL") scopeParts.push(opts.district);
   if(opts.designation !== "ALL") scopeParts.push(opts.designation);
   if(opts.gender !== "ALL") scopeParts.push(opts.gender);
   if(opts.cadre !== "ALL") scopeParts.push(opts.cadre + "s");
   if(opts.discipline !== "ALL") scopeParts.push(opts.discipline);
   if(opts.joiningFrom || opts.joiningTo) scopeParts.push(`Joined:${opts.joiningFrom||"any"}..${opts.joiningTo||"now"}`);
-  if(opts.codeOrCnic) scopeParts.push(`Code/CNIC:${opts.codeOrCnic}`);
-  if(empObj) scopeParts.push(`${empObj.name} (${empObj.serviceNo})`);
   const scopeLabel = scopeParts.length ? scopeParts.join(" • ") : "All Units";
 
   document.getElementById("kpiScopeLabel").textContent = opts.designation !== "ALL" ? opts.designation : (opts.unitTypes.length === 1 ? opts.unitTypes[0] : (opts.unitTypes.length === 0 ? "None" : "Combined"));
@@ -1399,12 +1368,11 @@ document.querySelectorAll(".period-btn").forEach(btn => {
   };
 });
 ["analyticsDistrict","analyticsDesignation","analyticsGender","analyticsCadre","analyticsDiscipline"].forEach(id => {
-  document.getElementById(id).onchange = () => { syncAnalyticsSelectors(); renderAnalytics(); };
+  document.getElementById(id).onchange = renderAnalytics;
 });
 ["analyticsCodeOrCnic","analyticsJoiningFrom","analyticsJoiningTo"].forEach(id => {
-  document.getElementById(id).oninput = () => { syncAnalyticsSelectors(); renderAnalytics(); };
+  document.getElementById(id).oninput = renderAnalytics;
 });
-document.getElementById("analyticsEmployee").onchange = renderAnalytics;
 document.getElementById("analyticsYear").onchange = render;
 document.getElementById("resetAnalyticsFiltersBtn").onclick = resetAnalyticsScope;
 
@@ -1786,7 +1754,7 @@ document.getElementById("employeeForm").onsubmit = function(e){
     attendanceLogs[record.serviceNo] = attendanceLogs[record.serviceNo] || [];
     if(record.posting) appendHistory(record.serviceNo,{date:record.joiningDate||new Date().toISOString().slice(0,10),type:"Posting",note:`Initial posting at ${record.posting}`});
   }
-  saveRecords(); saveAttendance(); resetFormState(); syncAnalyticsSelectors(); populateFilterOptions(); render(); alert("Employee record saved successfully.");
+  saveRecords(); saveAttendance(); resetFormState(); populateFilterOptions(); render(); alert("Employee record saved successfully.");
 };
 function editEmployee(serviceNo){
   const emp = employees.find(e => e.serviceNo === serviceNo); if(!emp) return;
@@ -1800,7 +1768,7 @@ function deleteEmployee(serviceNo){
   if(!confirm("Delete this employee record?")) return;
   employees = employees.filter(e => e.serviceNo !== serviceNo);
   delete serviceHistory[serviceNo]; delete profileExtras[serviceNo]; delete attendanceLogs[serviceNo];
-  saveRecords(); saveHistory(); saveExtras(); saveAttendance(); syncAnalyticsSelectors(); populateFilterOptions(); render();
+  saveRecords(); saveHistory(); saveExtras(); saveAttendance(); populateFilterOptions(); render();
 }
 document.getElementById("cancelButton").onclick = resetFormState;
 document.getElementById("searchBox").oninput = render;
@@ -1812,7 +1780,7 @@ if(!localStorage.getItem(storageKey)) saveRecords();
 if(!localStorage.getItem(attendanceKey)) saveAttendance();
 populatePunjabDistricts();
 updateUnitScopeSummary();
-syncAnalyticsSelectors(); populateFilterOptions(); render();
+populateFilterOptions(); render();
 </script>
 </body>
 </html>
