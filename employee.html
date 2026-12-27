@@ -74,11 +74,23 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .period-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .period-btn{background:#18120f;color:#e7d9cf;border:1px solid var(--border);padding:7px 13px;border-radius:999px;font-size:12.5px;margin:0}
 .period-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
-.analytics-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;align-items:end;margin-bottom:14px}
-.analytics-field{display:flex;flex-direction:column}
+.analytics-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;margin-bottom:14px}
+.analytics-field{display:flex;flex-direction:column;position:relative}
 .analytics-field label{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
 .analytics-controls select,.analytics-controls input{width:100%;padding:8px 10px;font-size:13px}
 .analytics-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Multi-select ticked dropdown */
+.ms-wrap{position:relative}
+.ms-trigger{width:100%;padding:8px 10px;border-radius:10px;background:#0c0908;border:1px solid rgba(255,255,255,.14);color:var(--text);font-size:13px;font-weight:500;margin:0;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.ms-trigger:hover{transform:none;box-shadow:none;border-color:var(--accent-2)}
+.ms-menu{display:none;position:absolute;top:calc(100% + 4px);left:0;right:0;min-width:220px;background:#140f0c;border:1px solid var(--border-strong);border-radius:12px;padding:8px;z-index:80;box-shadow:0 16px 36px rgba(0,0,0,.78)}
+.ms-wrap.open .ms-menu{display:block}
+.ms-actions{display:flex;gap:6px;margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid rgba(255,255,255,.1)}
+.ms-actions button{flex:1;padding:4px 8px;font-size:11.5px;margin:0}
+.ms-option{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:13px;color:var(--text);margin:0}
+.ms-option:hover{background:rgba(255,90,31,.14)}
+.ms-option input[type="checkbox"]{width:auto;accent-color:#ff5a1f;cursor:pointer}
 
 .analytics-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
 .analytics-stack{display:flex;flex-direction:column;gap:14px}
@@ -117,15 +129,15 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,90,31,.28
 .secondary{background:#1b1512;border-color:var(--border);color:#efe6df}
 
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
-.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0 4px}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0 4px}
 .filter-grid label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.filter-grid select{padding:9px 10px;font-size:13.5px}
+.filter-grid select,.filter-grid input{padding:9px 10px;font-size:13.5px}
 
 .tab-btn{background:#17110e;color:#e7d9cf;border:1px solid var(--border);font-weight:600}
 .tab-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
 
 .table-box{overflow-x:auto;background:var(--panel);padding:10px;border-radius:16px;border:1px solid var(--border);box-shadow:var(--glow)}
-table{border-collapse:collapse;width:100%;min-width:1120px}
+table{border-collapse:collapse;width:100%;min-width:1160px}
 th,td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;font-size:13.5px}
 th{background:#19120f;color:#ffb480;font-size:12px;text-transform:uppercase;letter-spacing:.04em}
 tr:hover td{background:rgba(255,90,31,.05)}
@@ -260,6 +272,15 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 <body>
 
 <datalist id="punjabDistrictsList"></datalist>
+<datalist id="designationsList">
+  <option value="Director General">
+  <option value="Director">
+  <option value="District Emergency Officer">
+  <option value="Emergency Officer">
+  <option value="EMT">
+  <option value="FDR">
+  <option value="Driver">
+</datalist>
 
 <div class="app-shell">
   <aside class="sidebar">
@@ -311,7 +332,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <div class="hero-strip">
         <div>
           <h2>Attendance &amp; Leave Record</h2>
-          <p>Filter by Districts (all 41 of Punjab), Academy, HQs, Code/CNIC, Gender, Doctors, and Engineers (Electrical, Mechanical, etc.).</p>
+          <p>Tick any combination of Districts (41), HQs, and Academy, or filter by Code/CNIC, Gender, Cadre, Discipline, Designation, and Joining Date.</p>
         </div>
         <div class="hero-chips">
           <span class="chip" id="heroCountChip">0 Records</span>
@@ -366,26 +387,52 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
         <div class="analytics-controls">
           <div class="analytics-field">
-            <label for="analyticsUnitType">Unit (District / HQ / Academy)</label>
-            <select id="analyticsUnitType" aria-label="Filter by unit type">
-              <option value="ALL">All Units</option>
-              <option value="District">Districts (All 41)</option>
-              <option value="HQ">HQs</option>
-              <option value="Academy">Academy</option>
-            </select>
+            <label for="unitScopeTrigger">Units (Tick Combined / Separate)</label>
+            <div class="ms-wrap" id="unitScopeDropdown">
+              <button type="button" class="ms-trigger" id="unitScopeTrigger" aria-expanded="false">
+                <span id="unitScopeSummary">All Units (Districts, HQs, Academy)</span>
+                <span>▾</span>
+              </button>
+              <div class="ms-menu" role="group" aria-label="Select unit categories">
+                <div class="ms-actions">
+                  <button type="button" class="secondary" id="unitSelectAllBtn">All</button>
+                  <button type="button" class="secondary" id="unitClearBtn">Clear</button>
+                </div>
+                <label class="ms-option"><input type="checkbox" class="unit-cb" value="District" checked> Districts (All 41)</label>
+                <label class="ms-option"><input type="checkbox" class="unit-cb" value="HQ" checked> HQs</label>
+                <label class="ms-option"><input type="checkbox" class="unit-cb" value="Academy" checked> Academy</label>
+              </div>
+            </div>
           </div>
+
           <div class="analytics-field">
             <label for="analyticsDistrict">Punjab District (41)</label>
             <select id="analyticsDistrict" aria-label="Filter by Punjab district">
               <option value="ALL">All Districts (41)</option>
             </select>
           </div>
+
           <div class="analytics-field">
             <label for="analyticsUnitCode">Specific Unit Code</label>
             <select id="analyticsUnitCode" aria-label="Filter by specific unit code">
               <option value="ALL">All Codes</option>
             </select>
           </div>
+
+          <div class="analytics-field">
+            <label for="analyticsDesignation">Designation</label>
+            <select id="analyticsDesignation" aria-label="Filter by designation">
+              <option value="ALL">All Designations</option>
+              <option value="Director General">Director General</option>
+              <option value="Directors">Directors</option>
+              <option value="District Emergency Officers">District Emergency Officers</option>
+              <option value="Emergency Officers">Emergency Officers</option>
+              <option value="EMTs">EMTs</option>
+              <option value="FDRs">FDRs</option>
+              <option value="Drivers">Drivers</option>
+            </select>
+          </div>
+
           <div class="analytics-field">
             <label for="analyticsGender">Gender</label>
             <select id="analyticsGender" aria-label="Filter by gender">
@@ -395,6 +442,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <option value="Other">Other</option>
             </select>
           </div>
+
           <div class="analytics-field">
             <label for="analyticsCadre">Cadre / Profession</label>
             <select id="analyticsCadre" aria-label="Filter by cadre">
@@ -405,6 +453,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <option value="Admin">Admin / Support</option>
             </select>
           </div>
+
           <div class="analytics-field">
             <label for="analyticsDiscipline">Discipline (Eng / Med)</label>
             <select id="analyticsDiscipline" aria-label="Filter by discipline">
@@ -418,16 +467,29 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <option value="Operations">Operations / Rescue</option>
             </select>
           </div>
+
           <div class="analytics-field">
             <label for="analyticsCodeOrCnic">Employee Code or CNIC</label>
             <input id="analyticsCodeOrCnic" placeholder="e.g. 10001 or 35202-...">
           </div>
+
+          <div class="analytics-field">
+            <label for="analyticsJoiningFrom">Joining Date From</label>
+            <input id="analyticsJoiningFrom" type="date">
+          </div>
+
+          <div class="analytics-field">
+            <label for="analyticsJoiningTo">Joining Date To</label>
+            <input id="analyticsJoiningTo" type="date">
+          </div>
+
           <div class="analytics-field">
             <label for="analyticsEmployee">Employee</label>
             <select id="analyticsEmployee" aria-label="Select employee">
               <option value="ALL">All Employees</option>
             </select>
           </div>
+
           <div class="analytics-field">
             <label for="analyticsYear">Year</label>
             <select id="analyticsYear" aria-label="Select year">
@@ -484,7 +546,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <div><label for="serviceNo">Employee / Service Code</label><input id="serviceNo" required></div>
           <div><label for="cnic">CNIC Number (Demo)</label><input id="cnic" placeholder="e.g. 35202-1234567-1"></div>
           <div><label for="name">Employee Name</label><input id="name" required></div>
-          <div><label for="designation">Designation</label><input id="designation" required></div>
+          <div><label for="designation">Designation</label><input id="designation" list="designationsList" placeholder="e.g. Director General, EMT, FDR, Driver" required></div>
           <div>
             <label for="cadre">Cadre / Profession</label>
             <select id="cadre">
@@ -569,9 +631,12 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <input id="importJsonFile" type="file" accept="application/json,.json" hidden>
         </div>
 
-        <input id="searchBox" placeholder="Search name, code, CNIC, cadre, discipline, district, or posting...">
+        <input id="searchBox" placeholder="Search name, code, CNIC, designation, cadre, discipline, district, or joining date...">
 
         <div class="filter-grid">
+          <div><label for="filterDesignation">Designation</label><input id="filterDesignation" list="designationsList" placeholder="e.g. Director General, EMT, FDR, Driver"></div>
+          <div><label for="filterJoiningFrom">Joining From</label><input id="filterJoiningFrom" type="date"></div>
+          <div><label for="filterJoiningTo">Joining To</label><input id="filterJoiningTo" type="date"></div>
           <div><label for="filterEducation">Same Education</label><select id="filterEducation"><option value="">All Education</option></select></div>
           <div><label for="filterHeight">Same Height</label><select id="filterHeight"><option value="">All Heights</option></select></div>
           <div><label for="filterJoining">Same Joining Date</label><select id="filterJoining"><option value="">All Joining Dates</option></select></div>
@@ -587,7 +652,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <th>Code</th>
               <th>CNIC</th>
               <th>Name</th>
-              <th>Cadre / Discipline</th>
+              <th>Designation / Cadre</th>
+              <th>Joining</th>
               <th>BPS</th>
               <th>Unit / Code</th>
               <th>District</th>
@@ -766,8 +832,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
     <div class="log-controls">
       <div>
-        <label for="logSearch">Keyword / Code / CNIC / Discipline</label>
-        <input id="logSearch" placeholder="Filter by employee, CNIC, discipline, or remarks...">
+        <label for="logSearch">Keyword / Code / CNIC / Designation</label>
+        <input id="logSearch" placeholder="Filter by employee, CNIC, designation, or remarks...">
       </div>
       <div>
         <label for="logFromDate">From Date</label>
@@ -797,7 +863,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <tr>
             <th>Date</th>
             <th>Employee / CNIC</th>
-            <th>Cadre / Discipline</th>
+            <th>Designation / Cadre</th>
             <th>Unit / Code</th>
             <th>Status</th>
             <th>Remarks</th>
@@ -841,10 +907,13 @@ const CHECKLIST_LABELS = [
 ];
 
 const sample = [
-  {serviceNo:"10001",cnic:"35202-1111111-1",name:"Ali Ahmed",designation:"Emergency Officer",cadre:"Emergency",discipline:"Operations",bps:"17",unitType:"District",unitCode:"LHR-01",district:"Lahore",dob:"1990-05-10",gender:"Male",bloodGroup:"O+",height:"5'10\"",medicalFitness:"Fit for Duty",joiningDate:"2015-01-10",promotionDate:"2022-04-01",retirementDate:"2050-05-10",employmentType:"Regular",mobile:"03000000001",posting:"Lahore Central",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
-  {serviceNo:"10002",cnic:"35202-2222222-3",name:"Dr. Ayesha Tariq",designation:"Medical Officer",cadre:"Doctor",discipline:"Emergency Medicine",bps:"17",unitType:"HQ",unitCode:"HQ-MED",district:"Lahore",dob:"1991-07-15",gender:"Female",bloodGroup:"B+",height:"5'5\"",medicalFitness:"Fit for Duty",joiningDate:"2017-03-12",promotionDate:"2023-01-15",retirementDate:"2051-07-15",employmentType:"Regular",mobile:"03000000002",posting:"Provincial HQ",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
-  {serviceNo:"10003",cnic:"35202-3333333-5",name:"Engr. Hassan Raza",designation:"Electrical Engineer",cadre:"Engineer",discipline:"Electrical",bps:"17",unitType:"Academy",unitCode:"ACA-ENG",district:"Lahore",dob:"1993-02-20",gender:"Male",bloodGroup:"A+",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2019-06-01",promotionDate:"",retirementDate:"2053-02-20",employmentType:"Regular",mobile:"03000000003",posting:"Rescue Academy",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
-  {serviceNo:"10004",cnic:"33100-4444444-7",name:"Engr. Sana Bilal",designation:"Mechanical Engineer",cadre:"Engineer",discipline:"Mechanical",bps:"17",unitType:"District",unitCode:"FSD-02",district:"Faisalabad",dob:"1994-09-11",gender:"Female",bloodGroup:"AB+",height:"5'6\"",medicalFitness:"Fit for Duty",joiningDate:"2020-08-15",promotionDate:"",retirementDate:"2054-09-11",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",deathDate:"",deathNotes:"",photoUrl:""}
+  {serviceNo:"10001",cnic:"35202-1111111-1",name:"Dr. Tariq Mehmood",designation:"Director General",cadre:"Doctor",discipline:"Emergency Medicine",bps:"21",unitType:"HQ",unitCode:"HQ-DG",district:"Lahore",dob:"1974-03-10",gender:"Male",bloodGroup:"O+",height:"5'10\"",medicalFitness:"Fit for Duty",joiningDate:"2006-01-10",promotionDate:"2021-04-01",retirementDate:"2034-03-10",employmentType:"Regular",mobile:"03000000001",posting:"Provincial HQ",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10002",cnic:"35202-2222222-3",name:"Dr. Ayesha Tariq",designation:"Director",cadre:"Doctor",discipline:"General Medicine",bps:"20",unitType:"Academy",unitCode:"ACA-DIR",district:"Lahore",dob:"1980-07-15",gender:"Female",bloodGroup:"B+",height:"5'5\"",medicalFitness:"Fit for Duty",joiningDate:"2010-03-12",promotionDate:"2022-01-15",retirementDate:"2040-07-15",employmentType:"Regular",mobile:"03000000002",posting:"Rescue Academy",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10003",cnic:"35202-3333333-5",name:"Engr. Hassan Raza",designation:"District Emergency Officer",cadre:"Engineer",discipline:"Electrical",bps:"18",unitType:"District",unitCode:"LHR-DEO",district:"Lahore",dob:"1987-02-20",gender:"Male",bloodGroup:"A+",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2014-06-01",promotionDate:"2023-05-01",retirementDate:"2047-02-20",employmentType:"Regular",mobile:"03000000003",posting:"Lahore District Office",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10004",cnic:"33100-4444444-7",name:"Engr. Sana Bilal",designation:"Emergency Officer",cadre:"Engineer",discipline:"Mechanical",bps:"17",unitType:"District",unitCode:"FSD-02",district:"Faisalabad",dob:"1992-09-11",gender:"Female",bloodGroup:"AB+",height:"5'6\"",medicalFitness:"Fit for Duty",joiningDate:"2017-08-15",promotionDate:"",retirementDate:"2052-09-11",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10005",cnic:"36302-5555555-9",name:"Bilal Hussain",designation:"EMT",cadre:"Emergency",discipline:"Operations",bps:"11",unitType:"District",unitCode:"MUL-01",district:"Multan",dob:"1997-04-02",gender:"Male",bloodGroup:"O-",height:"5'9\"",medicalFitness:"Fit for Duty",joiningDate:"2021-02-01",promotionDate:"",retirementDate:"2057-04-02",employmentType:"Regular",mobile:"03000000005",posting:"Multan Station 1",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10006",cnic:"37405-6666666-1",name:"Kamran Ali",designation:"FDR",cadre:"Emergency",discipline:"Operations",bps:"11",unitType:"District",unitCode:"RWP-03",district:"Rawalpindi",dob:"1996-11-18",gender:"Male",bloodGroup:"B-",height:"5'11\"",medicalFitness:"Fit for Duty",joiningDate:"2020-10-12",promotionDate:"",retirementDate:"2056-11-18",employmentType:"Regular",mobile:"03000000006",posting:"Rawalpindi Fire Wing",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10007",cnic:"34101-7777777-3",name:"Nadeem Akhtar",designation:"Driver",cadre:"Emergency",discipline:"Mechanical",bps:"7",unitType:"District",unitCode:"GRW-01",district:"Gujranwala",dob:"1993-01-25",gender:"Male",bloodGroup:"A-",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2018-05-20",promotionDate:"",retirementDate:"2053-01-25",employmentType:"Regular",mobile:"03000000007",posting:"Gujranwala Fleet",status:"Active",deathDate:"",deathNotes:"",photoUrl:""}
 ];
 
 function populatePunjabDistricts(){
@@ -897,6 +966,22 @@ function inferDiscipline(emp, cadre){
   return "Operations";
 }
 
+function matchesDesignationBucket(designation, bucket){
+  if(!bucket || bucket === "ALL") return true;
+  const d = String(designation || "").toLowerCase().trim();
+  const map = {
+    "Director General": v => v.includes("director general") || v === "dg",
+    "Directors": v => v.includes("director") && !v.includes("director general"),
+    "District Emergency Officers": v => v.includes("district emergency officer") || v === "deo",
+    "Emergency Officers": v => v.includes("emergency officer") && !v.includes("district emergency officer"),
+    "EMTs": v => v.includes("emt"),
+    "FDRs": v => v.includes("fdr") || v.includes("fire rescuer"),
+    "Drivers": v => v.includes("driver")
+  };
+  const fn = map[bucket];
+  return fn ? fn(d) : d.includes(bucket.toLowerCase());
+}
+
 function normalizeEmployees(list){
   return list.map(emp => {
     const unitType = normalizeUnitType(emp.unitType, emp.district, emp.posting);
@@ -911,21 +996,16 @@ function normalizeEmployees(list){
 function buildDefaultAttendance(){
   const months = ["01","02","03","04","05","06","07","08","09","10","11","12"];
   const logs = {};
-  const profiles = {
-    "10001": {present:18,leave:2,absent:1,off:4},
-    "10002": {present:19,leave:2,absent:0,off:4},
-    "10003": {present:17,leave:3,absent:1,off:4},
-    "10004": {present:16,leave:3,absent:2,off:4}
-  };
+  const svcs = sample.map(s => s.serviceNo);
   ["2025","2026"].forEach((yr, yrIdx) => {
-    Object.keys(profiles).forEach((svc, sIdx) => {
+    svcs.forEach((svc, sIdx) => {
       logs[svc] = logs[svc] || [];
       months.forEach((m, mIdx) => {
         const shift = (mIdx + sIdx + yrIdx) % 3;
-        const p = profiles[svc].present + (shift === 0 ? 1 : 0);
-        const l = profiles[svc].leave + (shift === 1 ? 1 : 0);
-        const a = profiles[svc].absent;
-        const o = profiles[svc].off;
+        const p = 17 + (shift === 0 ? 1 : 0);
+        const l = 2 + (shift === 1 ? 1 : 0);
+        const a = sIdx % 2;
+        const o = 4;
         for(let i=0;i<p;i++) logs[svc].push({date:`${yr}-${m}-${String((i%20)+1).padStart(2,"0")}`,status:"Present",note:"Duty roster"});
         for(let i=0;i<l;i++) logs[svc].push({date:`${yr}-${m}-${String(21+(i%2)).padStart(2,"0")}`,status:"Leave",note:"Approved leave"});
         for(let i=0;i<a;i++) logs[svc].push({date:`${yr}-${m}-${String(23+(i%2)).padStart(2,"0")}`,status:"Absent",note:"Unplanned absence"});
@@ -959,6 +1039,41 @@ let logScopeServiceNos = null;
 
 const fields = ["serviceNo","cnic","name","designation","cadre","discipline","bps","unitType","unitCode","district","dob","gender","bloodGroup","height","medicalFitness","joiningDate","promotionDate","retirementDate","employmentType","mobile","posting","status","deathDate","deathNotes","photoUrl"];
 
+function getSelectedUnitTypes(){
+  return [...document.querySelectorAll(".unit-cb:checked")].map(cb => cb.value);
+}
+function setSelectedUnitTypes(values){
+  const set = new Set(values);
+  document.querySelectorAll(".unit-cb").forEach(cb => { cb.checked = set.has(cb.value); });
+  updateUnitScopeSummary();
+}
+function updateUnitScopeSummary(){
+  const sel = getSelectedUnitTypes();
+  const labels = {District:"Districts",HQ:"HQs",Academy:"Academy"};
+  const el = document.getElementById("unitScopeSummary");
+  if(sel.length === 3) el.textContent = "All Units (Districts, HQs, Academy)";
+  else if(sel.length === 0) el.textContent = "None selected (0 units)";
+  else el.textContent = sel.map(v => labels[v] || v).join(" + ");
+}
+
+const unitDropdown = document.getElementById("unitScopeDropdown");
+document.getElementById("unitScopeTrigger").onclick = e => {
+  e.stopPropagation();
+  const open = unitDropdown.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", String(open));
+};
+document.getElementById("unitSelectAllBtn").onclick = () => { setSelectedUnitTypes(["District","HQ","Academy"]); syncAnalyticsSelectors(); renderAnalytics(); };
+document.getElementById("unitClearBtn").onclick = () => { setSelectedUnitTypes([]); syncAnalyticsSelectors(); renderAnalytics(); };
+document.querySelectorAll(".unit-cb").forEach(cb => {
+  cb.onchange = () => { updateUnitScopeSummary(); syncAnalyticsSelectors(); renderAnalytics(); };
+});
+document.addEventListener("click", e => {
+  if(!unitDropdown.contains(e.target)){
+    unitDropdown.classList.remove("open");
+    document.getElementById("unitScopeTrigger").setAttribute("aria-expanded", "false");
+  }
+});
+
 function getFormRecord(){
   const r = {};
   fields.forEach(id => r[id] = document.getElementById(id).value.trim());
@@ -987,6 +1102,9 @@ function saveAttendance(){ localStorage.setItem(attendanceKey, JSON.stringify(at
 
 function clearFilters(){
   document.getElementById("searchBox").value = "";
+  document.getElementById("filterDesignation").value = "";
+  document.getElementById("filterJoiningFrom").value = "";
+  document.getElementById("filterJoiningTo").value = "";
   ["filterEducation","filterHeight","filterJoining","filterPromotion"].forEach(id => document.getElementById(id).value = "");
 }
 function resetFormState(){
@@ -998,13 +1116,16 @@ function resetFormState(){
 }
 
 function resetAnalyticsScope(){
-  document.getElementById("analyticsUnitType").value = "ALL";
+  setSelectedUnitTypes(["District","HQ","Academy"]);
   document.getElementById("analyticsDistrict").value = "ALL";
   document.getElementById("analyticsUnitCode").value = "ALL";
+  document.getElementById("analyticsDesignation").value = "ALL";
   document.getElementById("analyticsGender").value = "ALL";
   document.getElementById("analyticsCadre").value = "ALL";
   document.getElementById("analyticsDiscipline").value = "ALL";
   document.getElementById("analyticsCodeOrCnic").value = "";
+  document.getElementById("analyticsJoiningFrom").value = "";
+  document.getElementById("analyticsJoiningTo").value = "";
   document.getElementById("analyticsEmployee").value = "ALL";
   syncAnalyticsSelectors();
   renderAnalytics();
@@ -1070,13 +1191,33 @@ document.getElementById("sideOpenFirstBtn").onclick = () => { if(employees[0]) o
 
 function digitsOnly(v){ return String(v || "").replace(/\D/g, ""); }
 
+function getAnalyticsOpts(){
+  return {
+    unitTypes: getSelectedUnitTypes(),
+    district: document.getElementById("analyticsDistrict").value || "ALL",
+    unitCode: document.getElementById("analyticsUnitCode").value || "ALL",
+    designation: document.getElementById("analyticsDesignation").value || "ALL",
+    gender: document.getElementById("analyticsGender").value || "ALL",
+    cadre: document.getElementById("analyticsCadre").value || "ALL",
+    discipline: document.getElementById("analyticsDiscipline").value || "ALL",
+    codeOrCnic: document.getElementById("analyticsCodeOrCnic").value.trim(),
+    joiningFrom: document.getElementById("analyticsJoiningFrom").value,
+    joiningTo: document.getElementById("analyticsJoiningTo").value,
+    empScope: document.getElementById("analyticsEmployee").value || "ALL"
+  };
+}
+
 function matchesAnalyticsCriteria(e, opts){
-  if(opts.unitType !== "ALL" && e.unitType !== opts.unitType) return false;
+  if(!opts.unitTypes.length) return false;
+  if(!opts.unitTypes.includes(e.unitType)) return false;
   if(opts.district !== "ALL" && (e.district || "").toLowerCase() !== opts.district.toLowerCase()) return false;
   if(opts.unitCode !== "ALL" && e.unitCode !== opts.unitCode) return false;
+  if(!matchesDesignationBucket(e.designation, opts.designation)) return false;
   if(opts.gender !== "ALL" && (e.gender || "") !== opts.gender) return false;
   if(opts.cadre !== "ALL" && e.cadre !== opts.cadre) return false;
   if(opts.discipline !== "ALL" && (e.discipline || "").toLowerCase() !== opts.discipline.toLowerCase()) return false;
+  if(opts.joiningFrom && (!e.joiningDate || e.joiningDate < opts.joiningFrom)) return false;
+  if(opts.joiningTo && (!e.joiningDate || e.joiningDate > opts.joiningTo)) return false;
   if(opts.codeOrCnic){
     const q = opts.codeOrCnic.toLowerCase();
     const qDigits = digitsOnly(q);
@@ -1085,19 +1226,6 @@ function matchesAnalyticsCriteria(e, opts){
     if(!svcMatch && !cnicMatch) return false;
   }
   return true;
-}
-
-function getAnalyticsOpts(){
-  return {
-    unitType: document.getElementById("analyticsUnitType").value || "ALL",
-    district: document.getElementById("analyticsDistrict").value || "ALL",
-    unitCode: document.getElementById("analyticsUnitCode").value || "ALL",
-    gender: document.getElementById("analyticsGender").value || "ALL",
-    cadre: document.getElementById("analyticsCadre").value || "ALL",
-    discipline: document.getElementById("analyticsDiscipline").value || "ALL",
-    codeOrCnic: document.getElementById("analyticsCodeOrCnic").value.trim(),
-    empScope: document.getElementById("analyticsEmployee").value || "ALL"
-  };
 }
 
 function syncAnalyticsSelectors(){
@@ -1206,17 +1334,20 @@ function renderAnalytics(){
 
   const empObj = employees.find(e => e.serviceNo === opts.empScope);
   const scopeParts = [];
-  if(opts.unitType !== "ALL") scopeParts.push(opts.unitType);
+  if(opts.unitTypes.length === 0) scopeParts.push("No Units Selected");
+  else if(opts.unitTypes.length < 3) scopeParts.push(opts.unitTypes.join(" + "));
   if(opts.district !== "ALL") scopeParts.push(opts.district);
   if(opts.unitCode !== "ALL") scopeParts.push(opts.unitCode);
+  if(opts.designation !== "ALL") scopeParts.push(opts.designation);
   if(opts.gender !== "ALL") scopeParts.push(opts.gender);
   if(opts.cadre !== "ALL") scopeParts.push(opts.cadre + "s");
   if(opts.discipline !== "ALL") scopeParts.push(opts.discipline);
+  if(opts.joiningFrom || opts.joiningTo) scopeParts.push(`Joined:${opts.joiningFrom||"any"}..${opts.joiningTo||"now"}`);
   if(opts.codeOrCnic) scopeParts.push(`Code/CNIC:${opts.codeOrCnic}`);
   if(empObj) scopeParts.push(`${empObj.name} (${empObj.serviceNo})`);
   const scopeLabel = scopeParts.length ? scopeParts.join(" • ") : "All Units";
 
-  document.getElementById("kpiScopeLabel").textContent = opts.discipline !== "ALL" ? opts.discipline : (opts.cadre !== "ALL" ? opts.cadre : (opts.unitCode !== "ALL" ? opts.unitCode : (opts.district !== "ALL" ? opts.district : (opts.unitType !== "ALL" ? opts.unitType : "All Units"))));
+  document.getElementById("kpiScopeLabel").textContent = opts.designation !== "ALL" ? opts.designation : (opts.unitTypes.length === 1 ? opts.unitTypes[0] : (opts.unitTypes.length === 0 ? "None" : "Combined"));
   document.getElementById("analyticsSubtitle").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} breakdown for ${scopeLabel} • ${year} (${scopedEmps.length} staff)`;
   document.getElementById("meterPeriodTag").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} • ${year}`;
 
@@ -1289,10 +1420,12 @@ document.querySelectorAll(".period-btn").forEach(btn => {
     renderAnalytics();
   };
 });
-["analyticsUnitType","analyticsDistrict","analyticsUnitCode","analyticsGender","analyticsCadre","analyticsDiscipline"].forEach(id => {
+["analyticsDistrict","analyticsUnitCode","analyticsDesignation","analyticsGender","analyticsCadre","analyticsDiscipline"].forEach(id => {
   document.getElementById(id).onchange = () => { syncAnalyticsSelectors(); renderAnalytics(); };
 });
-document.getElementById("analyticsCodeOrCnic").oninput = () => { syncAnalyticsSelectors(); renderAnalytics(); };
+["analyticsCodeOrCnic","analyticsJoiningFrom","analyticsJoiningTo"].forEach(id => {
+  document.getElementById(id).oninput = () => { syncAnalyticsSelectors(); renderAnalytics(); };
+});
 document.getElementById("analyticsEmployee").onchange = renderAnalytics;
 document.getElementById("analyticsYear").onchange = render;
 document.getElementById("resetAnalyticsFiltersBtn").onclick = resetAnalyticsScope;
@@ -1306,10 +1439,10 @@ function openCompleteLog(explicitServiceNos){
   const opts = getAnalyticsOpts();
   const titleSuffix = scoped.length === 1
     ? `${scoped[0].name} (${scoped[0].serviceNo})`
-    : [opts.unitType !== "ALL" ? opts.unitType : "All Units", opts.district !== "ALL" ? opts.district : "", opts.cadre !== "ALL" ? opts.cadre : "", opts.discipline !== "ALL" ? opts.discipline : ""].filter(Boolean).join(" • ") || "All Units";
+    : [opts.unitTypes.length < 3 ? opts.unitTypes.join(" + ") : "All Units", opts.designation !== "ALL" ? opts.designation : "", opts.district !== "ALL" ? opts.district : ""].filter(Boolean).join(" • ") || "All Units";
 
   document.getElementById("logModalTitle").textContent = `Complete Attendance Log — ${titleSuffix}`;
-  document.getElementById("logModalSub").textContent = "Search daily Present, On Leave, Absent, and Days Off records by date range, CNIC, or discipline";
+  document.getElementById("logModalSub").textContent = "Search daily Present, On Leave, Absent, and Days Off records by date range, CNIC, or designation";
   document.getElementById("logSearch").value = "";
   document.getElementById("logFromDate").value = "";
   document.getElementById("logToDate").value = "";
@@ -1334,10 +1467,10 @@ function renderFullAttendanceLog(){
   scoped.forEach(emp => {
     const svc = emp.serviceNo;
     const empLabel = `${emp.name} (${svc})${emp.cnic ? " • " + emp.cnic : ""}`;
-    const cadreLabel = `${emp.cadre} • ${emp.discipline}`;
+    const desigLabel = `${emp.designation || "-"} • ${emp.cadre}`;
     const unitLabel = `${emp.unitType} • ${emp.unitCode} • ${emp.district || "-"}`;
     (attendanceLogs[svc] || []).forEach(item => {
-      rows.push({svc, empLabel, cadreLabel, unitLabel, date: item.date || "", status: item.status || "Present", note: item.note || ""});
+      rows.push({svc, empLabel, desigLabel, unitLabel, date: item.date || "", status: item.status || "Present", note: item.note || ""});
     });
   });
 
@@ -1347,7 +1480,7 @@ function renderFullAttendanceLog(){
     if(statusFilter !== "ALL" && r.status !== statusFilter) return false;
     if(fromDate && (!r.date || r.date < fromDate)) return false;
     if(toDate && (!r.date || r.date > toDate)) return false;
-    if(q && !`${r.date} ${r.empLabel} ${r.cadreLabel} ${r.unitLabel} ${STATUS_LABELS[r.status] || r.status} ${r.note}`.toLowerCase().includes(q)) return false;
+    if(q && !`${r.date} ${r.empLabel} ${r.desigLabel} ${r.unitLabel} ${STATUS_LABELS[r.status] || r.status} ${r.note}`.toLowerCase().includes(q)) return false;
     return true;
   });
 
@@ -1363,7 +1496,7 @@ function renderFullAttendanceLog(){
     const tr = document.createElement("tr");
     const tdDate = document.createElement("td"); tdDate.textContent = r.date || "-";
     const tdEmp = document.createElement("td"); tdEmp.textContent = r.empLabel;
-    const tdCadre = document.createElement("td"); tdCadre.textContent = r.cadreLabel;
+    const tdDesig = document.createElement("td"); tdDesig.textContent = r.desigLabel;
     const tdUnit = document.createElement("td"); tdUnit.textContent = r.unitLabel;
     const tdStatus = document.createElement("td"); tdStatus.innerHTML = `<span class="att-pill att-${r.status}">${STATUS_LABELS[r.status] || r.status}</span>`;
     const tdNote = document.createElement("td"); tdNote.textContent = r.note || "-";
@@ -1377,7 +1510,7 @@ function renderFullAttendanceLog(){
       if(activeProfileServiceNo === r.svc) renderProfileAttendanceTotals(r.svc);
     };
     tdAct.appendChild(del);
-    tr.append(tdDate, tdEmp, tdCadre, tdUnit, tdStatus, tdNote, tdAct);
+    tr.append(tdDate, tdEmp, tdDesig, tdUnit, tdStatus, tdNote, tdAct);
     tbody.appendChild(tr);
   });
 }
@@ -1440,6 +1573,9 @@ function populateFilterOptions(){
 function render(){
   const table = document.getElementById("employeeTable");
   const q = document.getElementById("searchBox").value.toLowerCase();
+  const fDesig = document.getElementById("filterDesignation").value.trim().toLowerCase();
+  const fJFrom = document.getElementById("filterJoiningFrom").value;
+  const fJTo = document.getElementById("filterJoiningTo").value;
   const fEdu = document.getElementById("filterEducation").value;
   const fH = document.getElementById("filterHeight").value;
   const fJ = document.getElementById("filterJoining").value;
@@ -1451,6 +1587,17 @@ function render(){
     const ex = getExtras(e.serviceNo);
     const hay = Object.values(e).concat(ex.educationInfo||"",ex.coursesDone||"",e.medicalFitness||"",e.retirementDate||"",e.deathDate||"",e.deathNotes||"");
     if(!hay.some(v => String(v||"").toLowerCase().includes(q))) return false;
+    if(fDesig){
+      const desigLower = (e.designation || "").toLowerCase();
+      const bucketMatch = ["director general","directors","district emergency officers","emergency officers","emts","fdrs","drivers"].some(b => {
+        if(!fDesig.includes(b) && !b.includes(fDesig)) return false;
+        const bucketMap = {"director general":"Director General","directors":"Directors","district emergency officers":"District Emergency Officers","emergency officers":"Emergency Officers","emts":"EMTs","fdrs":"FDRs","drivers":"Drivers"};
+        return matchesDesignationBucket(e.designation, bucketMap[b]);
+      });
+      if(!desigLower.includes(fDesig) && !bucketMatch) return false;
+    }
+    if(fJFrom && (!e.joiningDate || e.joiningDate < fJFrom)) return false;
+    if(fJTo && (!e.joiningDate || e.joiningDate > fJTo)) return false;
     if(fEdu && (ex.educationInfo||"").trim() !== fEdu) return false;
     if(fH && (e.height||"").trim() !== fH) return false;
     if(fJ && (e.joiningDate||"").trim() !== fJ) return false;
@@ -1464,10 +1611,10 @@ function render(){
   filtered.forEach(e => {
     const row = document.createElement("tr");
     const c = getEmployeeCounts(e.serviceNo, year);
-    const cadreSummary = `${e.cadre} • ${e.discipline}`;
+    const desigSummary = `${e.designation || "-"} • ${e.cadre}`;
     const unitSummary = `${e.unitType} • ${e.unitCode}`;
     const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent} • O:${c.off}`;
-    [e.serviceNo,e.cnic||"-",e.name,cadreSummary,e.bps,unitSummary,e.district,attSummary,e.status].forEach(val => {
+    [e.serviceNo,e.cnic||"-",e.name,desigSummary,e.joiningDate||"-",e.bps,unitSummary,e.district,attSummary,e.status].forEach(val => {
       const td = document.createElement("td"); td.textContent = val || "-"; row.appendChild(td);
     });
     const actions = document.createElement("td");
@@ -1509,7 +1656,7 @@ function openProfile(serviceNo){
   const ex = getExtras(serviceNo);
   const latestGrade = ex.performanceHistory[0]?.grade || "-";
   document.getElementById("modalTitle").textContent = `${emp.name} (${emp.serviceNo})`;
-  document.getElementById("printMeta").textContent = `Employee Summary: ${emp.name} (${emp.serviceNo}) • ${emp.cadre} / ${emp.discipline} • ${emp.district}`;
+  document.getElementById("printMeta").textContent = `Employee Summary: ${emp.name} (${emp.serviceNo}) • ${emp.designation} • ${emp.district}`;
 
   const top = document.getElementById("profileTop"); top.replaceChildren();
   const avatar = document.createElement("div"); avatar.className = "avatar-box";
@@ -1523,7 +1670,7 @@ function openProfile(serviceNo){
   top.append(avatar, intro);
 
   const details = document.getElementById("profileDetails"); details.replaceChildren();
-  [["Code",emp.serviceNo],["CNIC",emp.cnic],["Cadre",emp.cadre],["Discipline",emp.discipline],["Unit Category",emp.unitType],["Specific Code",emp.unitCode],["District",emp.district],["Employment Type",emp.employmentType],["Joining Date",emp.joiningDate],["Last Promotion",emp.promotionDate],["Retirement Date",emp.retirementDate],["Medical Fitness",emp.medicalFitness],["Date of Birth",emp.dob],["Gender",emp.gender],["Blood Group",emp.bloodGroup],["Height",emp.height],["Mobile",emp.mobile],["In-Service Death Date",emp.deathDate],["Death / Survivor Notes",emp.deathNotes]].forEach(([label,val]) => {
+  [["Code",emp.serviceNo],["CNIC",emp.cnic],["Designation",emp.designation],["Cadre",emp.cadre],["Discipline",emp.discipline],["Unit Category",emp.unitType],["Specific Code",emp.unitCode],["District",emp.district],["Employment Type",emp.employmentType],["Joining Date",emp.joiningDate],["Last Promotion",emp.promotionDate],["Retirement Date",emp.retirementDate],["Medical Fitness",emp.medicalFitness],["Date of Birth",emp.dob],["Gender",emp.gender],["Blood Group",emp.bloodGroup],["Height",emp.height],["Mobile",emp.mobile],["In-Service Death Date",emp.deathDate],["Death / Survivor Notes",emp.deathNotes]].forEach(([label,val]) => {
     const card = document.createElement("div"); card.className = "profile-item";
     const l = document.createElement("div"); l.className = "profile-label"; l.textContent = label;
     const v = document.createElement("div"); v.className = "profile-value"; v.textContent = val || "-";
@@ -1679,12 +1826,14 @@ function deleteEmployee(serviceNo){
 }
 document.getElementById("cancelButton").onclick = resetFormState;
 document.getElementById("searchBox").oninput = render;
+["filterDesignation","filterJoiningFrom","filterJoiningTo"].forEach(id => document.getElementById(id).oninput = render);
 ["filterEducation","filterHeight","filterJoining","filterPromotion"].forEach(id => document.getElementById(id).onchange = render);
 document.getElementById("clearFiltersBtn").onclick = () => { clearFilters(); render(); };
 
 if(!localStorage.getItem(storageKey)) saveRecords();
 if(!localStorage.getItem(attendanceKey)) saveAttendance();
 populatePunjabDistricts();
+updateUnitScopeSummary();
 syncAnalyticsSelectors(); populateFilterOptions(); render();
 </script>
 </body>
