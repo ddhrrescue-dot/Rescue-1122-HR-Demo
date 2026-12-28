@@ -131,10 +131,20 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,90,31,.28
 }
 .name-link:hover{color:#fff;transform:none;box-shadow:none}
 
-.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.records-meta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.backup-stamp{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
+.toolbar button{margin:0;white-space:nowrap;flex-shrink:0}
+
 .filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0 4px}
 .filter-grid label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
 .filter-grid select,.filter-grid input{padding:9px 10px;font-size:13.5px}
+.extra-filters{margin-top:10px}
+
+.bulk-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr)) auto;gap:8px;align-items:end;margin-top:12px;padding:10px 12px;border-radius:12px;background:#15100d;border:1px solid var(--border)}
+.bulk-bar label{font-size:11px;font-weight:700;color:#e8dcd3;text-transform:uppercase;letter-spacing:.04em}
+.bulk-bar input,.bulk-bar select{padding:8px 10px;font-size:13px}
+.bulk-bar button{margin:0;white-space:nowrap}
 
 .tab-btn{background:#17110e;color:#e7d9cf;border:1px solid var(--border);font-weight:600}
 .tab-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
@@ -217,7 +227,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .logo-slot{width:46px;height:46px}
 }
 @media (max-width:860px){
-  .entry-form,.log-controls{grid-template-columns:1fr}
+  .entry-form,.log-controls,.bulk-bar{grid-template-columns:1fr}
 }
 
 /* 1-Page Print Summary */
@@ -515,17 +525,26 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
       </div>
 
-      <!-- Single Found Employees & Filters Section (with all options + table downward) -->
+      <!-- Single Found Employees & Filters Section -->
       <div class="panel" id="section-records">
         <h3>Found Employees &amp; Filters</h3>
+        <div class="records-meta-row">
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+            <p id="totalEmployees" style="margin:0;font-weight:700">Total Employees: 0</p>
+            <span id="recordsScopeHint" style="font-size:12px;color:var(--muted)"></span>
+          </div>
+          <span class="backup-stamp" id="lastBackupStamp">Last backup: Never</span>
+        </div>
+
         <div class="toolbar">
-          <p id="totalEmployees" style="margin:0 8px 0 0;font-weight:700">Total Employees: 0</p>
-          <span id="recordsScopeHint" style="font-size:12px;color:var(--muted)"></span>
           <button type="button" id="openMatchedSummaryBtn" class="view" hidden>Open 1-Page Summary</button>
+          <button type="button" id="exportCsvBtn" class="secondary">Export CSV</button>
+          <button type="button" id="exportAttendanceCsvBtn" class="secondary">Attendance CSV</button>
           <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
           <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
-          <button type="button" id="resetSampleBtn" class="delete">Reset to Demo Sample</button>
+          <button type="button" id="resetSampleBtn" class="delete">Reset Sample</button>
           <button type="button" id="clearFiltersBtn" class="secondary">Clear Filters</button>
+          <button type="button" id="toggleExtraFiltersBtn" class="secondary" aria-expanded="false">More Filters</button>
           <input id="importJsonFile" type="file" accept="application/json,.json" hidden>
         </div>
 
@@ -535,10 +554,28 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <div><label for="filterDesignation">Designation</label><input id="filterDesignation" list="designationsList" placeholder="e.g. Director General, EMT, FDR, Driver"></div>
           <div><label for="filterJoiningFrom">Joining From</label><input id="filterJoiningFrom" type="date"></div>
           <div><label for="filterJoiningTo">Joining To</label><input id="filterJoiningTo" type="date"></div>
+        </div>
+
+        <div class="filter-grid extra-filters" id="extraFiltersPanel" hidden>
           <div><label for="filterEducation">Same Education</label><select id="filterEducation"><option value="">All Education</option></select></div>
           <div><label for="filterHeight">Same Height</label><select id="filterHeight"><option value="">All Heights</option></select></div>
           <div><label for="filterJoining">Same Joining Date</label><select id="filterJoining"><option value="">All Joining Dates</option></select></div>
           <div><label for="filterPromotion">Same Promotion Date</label><select id="filterPromotion"><option value="">All Promotion Dates</option></select></div>
+        </div>
+
+        <div class="bulk-bar">
+          <div><label for="bulkAttDate">Bulk Attendance Date</label><input id="bulkAttDate" type="date"></div>
+          <div>
+            <label for="bulkAttStatus">Status for Filtered</label>
+            <select id="bulkAttStatus">
+              <option value="Present">Present</option>
+              <option value="Leave">On Leave</option>
+              <option value="Absent">Absent</option>
+              <option value="Off">Days Off</option>
+            </select>
+          </div>
+          <div><label for="bulkAttNote">Bulk Remarks</label><input id="bulkAttNote" placeholder="e.g. Shift roster / Drill"></div>
+          <button type="button" id="applyBulkAttBtn" class="view">Mark Filtered</button>
         </div>
 
         <div class="table-box">
@@ -569,7 +606,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
         <form id="employeeForm" class="form-grid">
           <div><label for="serviceNo">Employee / Service Code</label><input id="serviceNo" required></div>
-          <div><label for="cnic">CNIC Number (Demo)</label><input id="cnic" placeholder="e.g. 35202-1234567-1"></div>
+          <div><label for="cnic">CNIC Number (XXXXX-XXXXXXX-X)</label><input id="cnic" maxlength="15" placeholder="e.g. 35202-1234567-1"></div>
           <div><label for="name">Employee Name</label><input id="name" required></div>
           <div><label for="designation">Designation</label><input id="designation" list="designationsList" placeholder="e.g. Director General, EMT, FDR, Driver" required></div>
           <div>
@@ -860,6 +897,7 @@ const storageKey = "rescue1122_demo_employees";
 const historyKey = "rescue1122_demo_service_history";
 const extrasKey = "rescue1122_demo_profile_extras";
 const attendanceKey = "rescue1122_demo_attendance_logs";
+const backupStampKey = "rescue1122_demo_last_backup";
 
 const PUNJAB_DISTRICTS = [
   "Attock","Bahawalnagar","Bahawalpur","Bhakkar","Chakwal","Chiniot",
@@ -956,13 +994,19 @@ function matchesDesignationBucket(designation, bucket){
   const fn = DESIGNATION_BUCKETS[bucket];
   return fn ? fn(d) : d.includes(bucket.toLowerCase());
 }
+function formatCnic(raw){
+  const d = String(raw || "").replace(/\D/g, "").slice(0, 13);
+  if(d.length <= 5) return d;
+  if(d.length <= 12) return `${d.slice(0,5)}-${d.slice(5)}`;
+  return `${d.slice(0,5)}-${d.slice(5,12)}-${d.slice(12)}`;
+}
 function normalizeEmployees(list){
   return list.map(emp => {
     const unitType = normalizeUnitType(emp.unitType, emp.district, emp.posting);
     const unitCode = normalizeUnitCode(emp.unitCode, unitType, emp.district);
     const cadre = inferCadre(emp);
     const discipline = inferDiscipline(emp, cadre);
-    return { ...emp, cnic: String(emp.cnic || "").trim(), cadre, discipline, unitType, unitCode };
+    return { ...emp, cnic: formatCnic(emp.cnic || ""), cadre, discipline, unitType, unitCode };
   });
 }
 
@@ -1024,8 +1068,34 @@ let editing = null, activeProfileServiceNo = null, uploadedPhotoData = "";
 let analyticsPeriod = "monthly";
 let logScopeServiceNos = null;
 let matchedSingleServiceNo = null;
+let lastFilteredEmployees = [];
 
 const fields = ["serviceNo","cnic","name","designation","cadre","discipline","bps","unitType","unitCode","district","dob","gender","bloodGroup","height","medicalFitness","joiningDate","promotionDate","retirementDate","employmentType","mobile","posting","status","deathDate","deathNotes","photoUrl"];
+
+function updateBackupStamp(label){
+  const stamp = label || new Date().toLocaleString();
+  localStorage.setItem(backupStampKey, stamp);
+  const el = document.getElementById("lastBackupStamp");
+  if(el) el.textContent = `Last backup: ${stamp}`;
+}
+function loadBackupStamp(){
+  const stamp = localStorage.getItem(backupStampKey);
+  const el = document.getElementById("lastBackupStamp");
+  if(el) el.textContent = `Last backup: ${stamp || "Never"}`;
+}
+
+document.getElementById("cnic").addEventListener("input", function(){
+  this.value = formatCnic(this.value);
+});
+
+const extraPanel = document.getElementById("extraFiltersPanel");
+const toggleExtraBtn = document.getElementById("toggleExtraFiltersBtn");
+toggleExtraBtn.onclick = () => {
+  const nextHidden = !extraPanel.hidden;
+  extraPanel.hidden = nextHidden;
+  toggleExtraBtn.setAttribute("aria-expanded", String(!nextHidden));
+  toggleExtraBtn.textContent = nextHidden ? "More Filters" : "Less Filters";
+};
 
 function getSelectedUnitTypes(){ return [...document.querySelectorAll(".unit-cb:checked")].map(cb => cb.value); }
 function setSelectedUnitTypes(values){
@@ -1063,6 +1133,7 @@ document.addEventListener("click", e => {
 function getFormRecord(){
   const r = {};
   fields.forEach(id => r[id] = document.getElementById(id).value.trim());
+  r.cnic = formatCnic(r.cnic);
   r.unitType = normalizeUnitType(r.unitType, r.district, r.posting);
   r.unitCode = normalizeUnitCode(r.unitCode, r.unitType, r.district);
   r.cadre = inferCadre(r);
@@ -1118,7 +1189,8 @@ function resetAnalyticsScope(){
 }
 
 function resetToSample(){
-  if(!confirm("Reset all employee records, service history, attendance logs, and profile extras back to the default demo sample?")) return;
+  const last = localStorage.getItem(backupStampKey) || "Never";
+  if(!confirm(`Reset all demo records back to sample data? (Last backup: ${last})`)) return;
   employees = cloneSample(); serviceHistory = {}; profileExtras = {}; attendanceLogs = buildDefaultAttendance();
   employees.forEach(emp => {
     if(emp.posting) serviceHistory[emp.serviceNo] = [{date: emp.joiningDate || new Date().toISOString().slice(0,10), type:"Posting", note:`Initial posting at ${emp.posting}`}];
@@ -1131,16 +1203,55 @@ function resetToSample(){
 document.getElementById("resetSampleBtn").onclick = resetToSample;
 document.getElementById("sideResetBtn").onclick = resetToSample;
 
-function exportJson(){
-  const payload = {app:"rescue1122_hr_demo",exportedAt:new Date().toISOString(),employees,serviceHistory,profileExtras,attendanceLogs:dedupeAttendanceLogs(attendanceLogs)};
-  const blob = new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});
+function downloadFile(filename, content, mime){
+  const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = url; a.download = `rescue1122-hr-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.href = url; a.download = filename;
   document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+function csvCell(v){
+  const s = String(v ?? "");
+  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+function exportJson(){
+  const payload = {app:"rescue1122_hr_demo",exportedAt:new Date().toISOString(),employees,serviceHistory,profileExtras,attendanceLogs:dedupeAttendanceLogs(attendanceLogs)};
+  const day = new Date().toISOString().slice(0,10);
+  downloadFile(`rescue1122-hr-backup-${day}.json`, JSON.stringify(payload,null,2), "application/json");
+  updateBackupStamp(`${day} (JSON)`);
 }
 document.getElementById("exportJsonBtn").onclick = exportJson;
 document.getElementById("sideExportBtn").onclick = exportJson;
+
+function exportEmployeesCsv(){
+  const list = lastFilteredEmployees.length ? lastFilteredEmployees : employees;
+  const year = document.getElementById("analyticsYear").value || "2026";
+  const headers = ["Code","CNIC","Name","Designation","Cadre","Discipline","Joining","BPS","UnitType","UnitCode","District","Status","Present","Leave","Absent","Off"];
+  const lines = [headers.map(csvCell).join(",")];
+  list.forEach(e => {
+    const c = getEmployeeCounts(e.serviceNo, year);
+    lines.push([e.serviceNo,e.cnic,e.name,e.designation,e.cadre,e.discipline,e.joiningDate,e.bps,e.unitType,e.unitCode,e.district,e.status,c.present,c.leave,c.absent,c.off].map(csvCell).join(","));
+  });
+  const day = new Date().toISOString().slice(0,10);
+  downloadFile(`rescue1122-employees-${day}.csv`, lines.join("\n"), "text/csv;charset=utf-8");
+  updateBackupStamp(`${day} (CSV)`);
+}
+document.getElementById("exportCsvBtn").onclick = exportEmployeesCsv;
+
+function exportAttendanceCsv(){
+  const ids = new Set((lastFilteredEmployees.length ? lastFilteredEmployees : employees).map(e => e.serviceNo));
+  const headers = ["Code","CNIC","Name","UnitCode","District","Date","Status","Note"];
+  const lines = [headers.map(csvCell).join(",")];
+  employees.filter(e => ids.has(e.serviceNo)).forEach(e => {
+    (attendanceLogs[e.serviceNo] || []).forEach(entry => {
+      lines.push([e.serviceNo,e.cnic,e.name,e.unitCode,e.district,entry.date,entry.status,entry.note].map(csvCell).join(","));
+    });
+  });
+  const day = new Date().toISOString().slice(0,10);
+  downloadFile(`rescue1122-attendance-${day}.csv`, lines.join("\n"), "text/csv;charset=utf-8");
+  updateBackupStamp(`${day} (Att CSV)`);
+}
+document.getElementById("exportAttendanceCsvBtn").onclick = exportAttendanceCsv;
 
 const importInput = document.getElementById("importJsonFile");
 document.getElementById("importJsonBtn").onclick = () => importInput.click();
@@ -1408,6 +1519,26 @@ document.querySelectorAll(".period-btn").forEach(btn => {
 document.getElementById("analyticsYear").onchange = render;
 document.getElementById("resetAnalyticsFiltersBtn").onclick = resetAnalyticsScope;
 
+document.getElementById("applyBulkAttBtn").onclick = () => {
+  const date = document.getElementById("bulkAttDate").value;
+  const status = document.getElementById("bulkAttStatus").value;
+  const note = document.getElementById("bulkAttNote").value.trim() || "Bulk roster entry";
+  if(!date) return alert("Select a date for bulk attendance.");
+  const targets = lastFilteredEmployees;
+  if(!targets.length) return alert("No filtered employees to mark.");
+  if(!confirm(`Mark ${targets.length} filtered employee(s) as ${STATUS_LABELS[status] || status} on ${date}?`)) return;
+  targets.forEach(emp => {
+    attendanceLogs[emp.serviceNo] = attendanceLogs[emp.serviceNo] || [];
+    const idx = attendanceLogs[emp.serviceNo].findIndex(x => x.date === date && x.status === status);
+    if(idx >= 0) attendanceLogs[emp.serviceNo][idx] = { date, status, note };
+    else attendanceLogs[emp.serviceNo].push({ date, status, note });
+  });
+  saveAttendance();
+  render();
+  if(activeProfileServiceNo) renderProfileAttendanceTotals(activeProfileServiceNo);
+  alert(`Updated attendance for ${targets.length} employee(s).`);
+};
+
 function openCompleteLog(explicitServiceNos){
   logScopeServiceNos = Array.isArray(explicitServiceNos) ? explicitServiceNos : null;
   const scoped = logScopeServiceNos
@@ -1554,6 +1685,7 @@ function render(){
   table.replaceChildren();
 
   const filtered = employees.filter(e => matchesEmployeeFilters(e, opts, tableOpts));
+  lastFilteredEmployees = filtered;
 
   const summaryBtn = document.getElementById("openMatchedSummaryBtn");
   if(filtered.length === 1){
@@ -1852,6 +1984,7 @@ document.getElementById("employeeForm").onsubmit = function(e){
   e.preventDefault();
   const record = getFormRecord();
   if(employees.some(emp => emp.serviceNo === record.serviceNo && emp.serviceNo !== editing)) return alert("Service number already exists.");
+  if(record.cnic && employees.some(emp => emp.cnic && emp.cnic === record.cnic && emp.serviceNo !== editing)) return alert("CNIC already exists on another record.");
   if(editing !== null){
     const idx = employees.findIndex(emp => emp.serviceNo === editing);
     if(idx < 0) return;
@@ -1889,6 +2022,7 @@ document.getElementById("clearFiltersBtn").onclick = () => { clearFilters(); ren
 
 if(!localStorage.getItem(storageKey)) saveRecords();
 if(!localStorage.getItem(attendanceKey)) saveAttendance();
+loadBackupStamp();
 populatePunjabDistricts();
 updateUnitScopeSummary();
 populateFilterOptions(); render();
