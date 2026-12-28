@@ -720,7 +720,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
             <div id="v5EmployeeNotice" class="v2-note" role="status">Select an employee to load their current particulars.</div>
           </div>
           <div class="v5-card">
-            <div class="v3-section-title"><h4 id="v5FormTitle">Prepare Transfer / Posting Order</h4><button type="button" class="secondary" id="v5NewDraft">Clear Form</button></div>
+            <div class="v3-section-title"><h4 id="v5FormTitle">Order Details</h4><button type="button" class="secondary" id="v5NewDraft">Clear Form</button></div>
             <form id="v4OrderForm" class="v5-grid">
               <div><label for="v6Mode">Order structure</label><select id="v6Mode"><option value="single">Single employee</option><option value="vice">Vice / reciprocal transfer (2 employees)</option></select></div>
               <div id="v6ViceSelectBox" hidden><label for="v6ViceEmployee">Select second employee</label><select id="v6ViceEmployee"><option value="">Select second employee</option></select></div>
@@ -3000,7 +3000,7 @@ function v5ResetForm(clearEmployee=true){
  v4El("v5Employee").disabled=false;v4El("v5EmployeeSearch").disabled=false;
  if(clearEmployee)v4El("v5EmployeeSearch").value="";
  v5RefreshEmployeeList();v4El("v5Employee").value=code;
- v4El("v5FormTitle").textContent="Prepare Transfer / Posting Order";v4El("v4OrderMsg").textContent="";v6ResetFields();v5EmployeeDetails();
+ v4El("v5FormTitle").textContent="Order Details";v4El("v4OrderMsg").textContent="";v6ResetFields();v5EmployeeDetails();
 }
 function v5EditDraft(code,id){
  const r0=v5Record(code,id);if(r0?.status!=="Draft")return;const group=v6Pair(code,r0);if(!group)return alert("Linked draft incomplete.");
