@@ -316,6 +316,34 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
  .v2-summary-compact{display:block!important;color:#111;font-size:9px;line-height:1.4;margin:5px 0}
  #profileModal .profile-value{font-size:9px}
 }
+/* Leave management extension — existing theme and profile storage retained */
+.v3-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v3-section-title h3,.v3-section-title h4{margin:0;text-align:left}
+.v3-section-title .v2-note{margin:5px 0 8px}
+.v3-section-title>div:last-child input{max-width:135px}
+.v3-table{overflow:auto;border:1px solid var(--border);border-radius:10px;margin:10px 0}
+.v3-table table{min-width:680px;width:100%;font-size:12px}
+.v3-table th,.v3-table td{padding:8px 9px;vertical-align:middle;font-size:12px}
+.v3-table th{text-align:center;white-space:normal}
+.v3-table td:not(:first-child){text-align:center}
+.v3-table input,.v3-table select{min-width:76px;padding:7px;font-size:12px}
+.v3-table select{min-width:125px}
+.v3-table input:disabled{opacity:.48}
+.v3-table .v3-type{text-align:left;min-width:130px;font-weight:700}
+.v3-leave-list{display:grid;gap:9px;margin:10px 0}
+.v3-request{border:1px solid var(--border);background:var(--panel-2);border-radius:10px;padding:12px;overflow-wrap:anywhere}
+.v3-request-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.v3-request .v2-note{margin:5px 0}
+.v3-pill{border:1px solid var(--border);border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700;color:#fcd34d}
+.v3-pill[data-status="Approved"]{color:#86efac;border-color:#45885e}
+.v3-pill[data-status="Rejected"],.v3-pill[data-status="Cancelled"]{color:#fca5a5;border-color:#8c4949}
+.v3-decision-history{font-size:12px;color:var(--muted);margin:8px 0;padding-left:16px}
+.v3-decision-history li{margin-bottom:4px}
+#v3DecisionForm[hidden]{display:none!important}
+.v2-day[data-planned="true"]{border-style:dashed}
+.v3-locked{font-size:11px;color:#ffb480}
+@media(max-width:540px){.v3-section-title{align-items:flex-start}.v3-table th,.v3-table td{font-size:11px;padding:7px}.v3-request{padding:9px}}
+
 </style>
 </head>
 <body>
@@ -347,6 +375,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     <div class="nav-group-label">Workspace</div>
     <button type="button" class="nav-btn active" data-nav="analytics">Attendance &amp; Leave Record</button>
     <button type="button" class="nav-btn" data-nav="records">Found Employees</button>
+    <button type="button" class="nav-btn" data-nav="leavereport">Leave Management Report</button>
     <button type="button" class="nav-btn" data-nav="form">Add New Employee</button>
 
     <div class="nav-group-label">Utilities</div>
@@ -603,6 +632,16 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
       </div>
 
+      <div class="panel" id="section-leavereport">
+        <div class="v3-section-title">
+          <div><h3>Leave Management — District-wise Report</h3><p class="v2-note" id="v3ReportScope">Uses the selected year and filters above.</p></div>
+          <button type="button" id="v3ExportReport" class="secondary">Export Leave Report CSV</button>
+        </div>
+        <div id="v3ReportMetrics" class="v2-metrics"></div>
+        <div id="v3DistrictReport" class="v3-table"></div>
+        <p class="v2-note">Districts reflect employees' current recorded posting. Approved days include reserved future dates; cancelled and rejected applications do not debit the balance.</p>
+      </div>
+
       <!-- Add New Employee Form -->
       <div class="panel" id="section-form">
         <h3 id="formTitle">Add New Employee</h3>
@@ -685,7 +724,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       </div>
     </div>
 
-    <footer>HR Demo • Employee Service Book 2.0 • Fictional data only</footer>
+    <footer>HR Demo • Employee Service Book 2.0 • Leave Management 2.0 • Fictional data only</footer>
   </div>
 </div>
 
@@ -724,6 +763,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <button type="button" class="tab-btn" data-tab="performance">Performance (A-D)</button>
       <button type="button" class="tab-btn" data-tab="discipline">Discipline History</button>
       <button type="button" class="tab-btn" data-tab="leave">Attendance &amp; Leave</button>
+      <button type="button" class="tab-btn" data-tab="leaveledger">Leave Ledger</button>
       <button type="button" class="tab-btn" data-tab="fitness">Fitness &amp; Licence</button>
       <button type="button" class="tab-btn" data-tab="documents">Documents</button>
       <button type="button" class="tab-btn" data-tab="checklist">Checklist</button>
@@ -827,22 +867,23 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       <h4>Attendance &amp; Leave Totals</h4>
       <div class="profile-grid" id="profileAttTotals"></div>
       <div id="v2AttendanceRates" class="v2-metrics"></div>
-      <p class="v2-note">Rates use recorded scheduled-day statuses (present, leave and absent); off days and missing entries are excluded. Authorized compliance includes recorded leave, assumed sanctioned for this demo.</p>
+      <p class="v2-note">Rates use recorded scheduled-day statuses (present, leave and absent); off days, missing entries and future ledger approvals are excluded. Manual leave is assumed sanctioned for this demo.</p>
       <div class="v2-form-section">
         <div class="v2-calendar-head"><label for="v2CalendarMonth">Daily attendance calendar</label><input type="month" id="v2CalendarMonth"></div>
         <div id="v2Calendar" class="v2-calendar"></div>
-        <div class="v2-status"><span>P = Present</span><span>L = Leave</span><span>A = Absent</span><span>O = Off</span><span>— = Not recorded</span><span>! = Conflict</span></div>
+        <div class="v2-status"><span>P = Present</span><span>L = Leave</span><span>A = Absent</span><span>O = Off</span><span>— = Not recorded</span><span>! = Conflict</span><span>Dashed border = Scheduled leave</span></div>
         <p id="v2CalendarSummary" class="v2-note"></p>
         <p id="v2CalendarDay" class="v2-alert" role="status">Select a day to inspect or enter its status.</p>
       </div>
 
       <div class="profile-grid">
-        <div class="profile-item"><label class="profile-label" for="leaveBalance">Leave Balance (Demo)</label><input id="leaveBalance"></div>
+        <div class="profile-item"><label class="profile-label" for="leaveBalance">Legacy Leave Balance / Note (Demo)</label><input id="leaveBalance"></div>
         <div class="profile-item"><label class="profile-label" for="attendanceNote">Attendance Note</label><input id="attendanceNote"></div>
       </div>
       <div class="results-actions" style="margin-bottom:12px">
         <button type="button" id="saveLeaveBtn">Save Attendance &amp; Leave</button>
         <button type="button" id="openFullLogBtn" class="secondary">Open Employee Daily Log</button>
+        <button type="button" id="v3OpenLeaveLedger" class="view v2-screen-only">Open Structured Leave Ledger</button>
         <span id="leaveSavedMsg" style="color:#86efac;font-size:13px;"></span>
       </div>
 
@@ -860,6 +901,46 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
         <div class="full"><label for="attNote">Remarks / Leave or Off Type</label><input id="attNote" placeholder="e.g. Shift duty / Casual leave / Weekly rest / Compensatory off"></div>
         <div class="full"><button type="submit">Save Daily Status</button></div>
+      </form>
+    </div>
+
+    <div id="tab-leaveledger" class="tab-panel" hidden>
+      <div class="v3-section-title">
+        <div><h4>Leave Management 2.0</h4><p class="v2-note">Annual entitlement, applications and sanctions by service code.</p></div>
+        <div><label for="v3LedgerYear">Ledger year</label><input id="v3LedgerYear" type="number" min="2000" max="2100" step="1"></div>
+      </div>
+      <div id="v3LeaveMetrics" class="v2-metrics"></div>
+      <p class="v2-note">Demo configuration only. No statutory entitlement is assumed. Enter the authorized limit and any earlier approved days not recorded in this register. Scheduled future approvals reserve balance but do not count as elapsed attendance.</p>
+      <form id="v3EntitlementForm" class="v2-form-section">
+        <h4>Annual Leave Entitlements</h4>
+        <div id="v3Entitlements" class="v3-table"></div>
+        <button type="submit">Save Entitlements</button> <span id="v3EntitlementMsg" class="v2-note" role="status"></span>
+      </form>
+      <form id="v3ApplicationForm" class="v2-form-section entry-form">
+        <h4 class="full">Register Leave Application</h4>
+        <div><label for="v3ApplicationDate">Application date</label><input id="v3ApplicationDate" type="date" required></div>
+        <div><label for="v3LeaveType">Leave category</label><select id="v3LeaveType" required></select></div>
+        <div><label for="v3Start">Leave from</label><input id="v3Start" type="date" required></div>
+        <div><label for="v3End">Leave to</label><input id="v3End" type="date" required></div>
+        <div class="full"><label for="v3Basis">Debit calculation</label><select id="v3Basis"><option value="calendar">All dates in period (inclusive)</option><option value="excludeOff">Exclude dates already recorded as Off</option></select></div>
+        <div class="full"><p id="v3DatePreview" class="v2-note" role="status">Select the start and end dates to calculate chargeable days.</p></div>
+        <div class="full"><label for="v3LeaveReason">Reason / remarks (fictional only)</label><textarea id="v3LeaveReason" rows="2" maxlength="250" required></textarea></div>
+        <div><label for="v3ApplicationRef">Application reference</label><input id="v3ApplicationRef" maxlength="100"></div>
+        <div class="full"><button type="submit">Register Pending Application</button> <span id="v3ApplicationMsg" class="v2-note" role="status"></span></div>
+      </form>
+      <div class="v2-form-section">
+        <div class="v3-section-title"><h4>Application &amp; Sanction Register</h4><button type="button" id="v3ExportEmployeeLeave" class="secondary">Export Leave CSV</button></div>
+        <div id="v3LeaveList" class="v3-leave-list"></div>
+      </div>
+      <form id="v3DecisionForm" class="v2-form-section entry-form" hidden>
+        <h4 class="full" id="v3DecisionTitle">Record Decision</h4>
+        <div><label for="v3Decision">Decision</label><select id="v3Decision" required></select></div>
+        <div><label for="v3DecisionDate">Decision date</label><input id="v3DecisionDate" type="date" required></div>
+        <div><label for="v3Authority">Sanctioning / deciding authority</label><input id="v3Authority" required maxlength="120"></div>
+        <div><label for="v3Order">Order / decision reference</label><input id="v3Order" required maxlength="120"></div>
+        <div class="full"><label for="v3DecisionNote">Remarks / reason (required for rejection or cancellation)</label><textarea id="v3DecisionNote" rows="2" maxlength="250"></textarea></div>
+        <p class="full v2-note">Approving records sanctioned dates in the attendance calendar. Existing conflicting duty statuses must be resolved first; original attendance logs are never silently overwritten. Cancelling restores balance and removes only ledger-generated leave.</p>
+        <div class="full"><button type="submit">Record Decision</button><button type="button" class="secondary" id="v3DecisionClose">Close</button></div>
       </form>
     </div>
 
@@ -1290,7 +1371,7 @@ function exportAttendanceCsv(){
   const headers = ["Code","CNIC","Name","UnitCode","District","Date","Status","Note"];
   const lines = [headers.map(csvCell).join(",")];
   employees.filter(e => ids.has(e.serviceNo)).forEach(e => {
-    (attendanceLogs[e.serviceNo] || []).forEach(entry => {
+    v3EffectiveAttendance(e.serviceNo).forEach(entry => {
       lines.push([e.serviceNo,e.cnic,e.name,e.unitCode,e.district,entry.date,entry.status,entry.note].map(csvCell).join(","));
     });
   });
@@ -1319,7 +1400,7 @@ importInput.onchange = function(){
       serviceHistory = (parsed.serviceHistory && typeof parsed.serviceHistory === "object") ? parsed.serviceHistory : {};
       profileExtras = (parsed.profileExtras && typeof parsed.profileExtras === "object") ? parsed.profileExtras : {};
       attendanceLogs = dedupeAttendanceLogs(parsed.attendanceLogs || {});
-      saveRecords(); saveHistory(); saveExtras(); saveAttendance(); render();
+      saveRecords(); saveHistory(); saveExtras(); saveAttendance(); v3UpdateYears(); render();
     }catch(e){ alert("Could not read JSON file."); }
     finally{ importInput.value = ""; }
   };
@@ -1397,9 +1478,9 @@ function v2ValidDate(date){
   const parsed = new Date(date+"T00:00:00Z");
   return !isNaN(parsed.getTime()) && parsed.toISOString().slice(0,10) === date;
 }
-function v2DailyGroups(serviceNo,year){
+function v2DailyGroups(serviceNo,year,includeFuture=false){
   const groups=new Map();
-  for(const entry of attendanceLogs[serviceNo]||[]){
+  for(const entry of v3EffectiveAttendance(serviceNo,includeFuture)){
     if(!entry || !v2ValidDate(entry.date) || (year && !entry.date.startsWith(year+"-"))) continue;
     if(!groups.has(entry.date)) groups.set(entry.date,[]);
     groups.get(entry.date).push(entry);
@@ -1595,8 +1676,8 @@ function renderFullAttendanceLog(){
     const empLabel = `${emp.name} (${svc})${emp.cnic ? " • " + emp.cnic : ""}`;
     const desigLabel = `${emp.designation || "-"} • ${emp.cadre}`;
     const unitLabel = `${emp.unitType} • ${emp.unitCode} • ${emp.district || "-"}`;
-    (attendanceLogs[svc] || []).forEach(item => {
-      rows.push({svc, empLabel, desigLabel, unitLabel, date: item.date || "", status: item.status || "Present", note: item.note || ""});
+    v3EffectiveAttendance(svc,true).forEach(item => {
+      rows.push({svc, empLabel, desigLabel, unitLabel, date: item.date || "", status: item.status || "Present", note: item.note || "", ledgerManaged:Boolean(item.ledgerManaged)});
     });
   });
 
@@ -1635,7 +1716,7 @@ function renderFullAttendanceLog(){
       saveAttendance(); renderFullAttendanceLog(); render();
       if(activeProfileServiceNo === r.svc) renderProfileAttendanceTotals(r.svc);
     };
-    tdAct.appendChild(del);
+    if(r.ledgerManaged){const managed=document.createElement("span");managed.className="v3-locked";managed.textContent="Leave ledger";tdAct.appendChild(managed);}else tdAct.appendChild(del);
     tr.append(tdDate, tdEmp, tdDesig, tdUnit, tdStatus, tdNote, tdAct);
     tbody.appendChild(tr);
   });
@@ -1742,6 +1823,7 @@ function render(){
     });
   }
   renderAnalytics(filtered);
+  v3RenderReport();
 }
 function getInitials(name){ return String(name||"HR").split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase() || "HR"; }
 
@@ -1771,7 +1853,8 @@ function renderCompleteTrackRecord(serviceNo){
         <ul>
           <li>Education: ${esc(ex.educationInfo)}</li>
           <li>Courses: ${esc(ex.coursesDone)}</li>
-          <li>Leave Balance: ${esc(ex.leaveBalance)}</li>
+          <li>Legacy Leave Note: ${esc(ex.leaveBalance)}</li>
+          <li>Approved leave days (${esc(document.getElementById("analyticsYear").value)}): ${v3Totals(serviceNo,document.getElementById("analyticsYear").value).approved}</li>
         </ul>
       </div>
       <div class="dossier-card">
@@ -1963,6 +2046,7 @@ document.getElementById("attendanceForm").onsubmit = function(e){
   const date = document.getElementById("attDate").value;
   const status = document.getElementById("attStatus").value;
   const note = document.getElementById("attNote").value.trim();
+  if(v3ApprovedForDate(activeProfileServiceNo,date).length) return alert("This day is linked to approved leave. Cancel or correct the approval in the Leave Ledger before changing daily status.");
   attendanceLogs[activeProfileServiceNo] = attendanceLogs[activeProfileServiceNo] || [];
   const previous = attendanceLogs[activeProfileServiceNo].filter(x => x.date === date);
   if(previous.length && !confirm("Replace the existing attendance record(s) for " + date + "?")) return;
@@ -2183,14 +2267,14 @@ function v2RenderAttendance(code){
 function v2RenderCalendar(code){
   const month=v2El("v2CalendarMonth").value;if(!/^\d{4}-\d{2}$/.test(month))return;
   const [y,m]=month.split("-").map(Number),days=new Date(y,m,0).getDate(),first=new Date(y,m-1,1).getDay(),root=v2El("v2Calendar");
-  const groups=v2DailyGroups(code,String(y));root.replaceChildren();
+  const groups=v2DailyGroups(code,String(y),true);root.replaceChildren();
   for(const name of ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"]){const h=document.createElement("div");h.className="v2-weekday";h.textContent=name;root.append(h);}
   for(let i=0;i<(first+6)%7;i++)root.append(document.createElement("span"));
   const counts={Present:0,Leave:0,Absent:0,Off:0,Missing:0,Conflict:0},labels={Present:"P",Leave:"L",Absent:"A",Off:"O",Missing:"—",Conflict:"!"};
   for(let day=1;day<=days;day++){
     const date=month+"-"+String(day).padStart(2,"0"),a=groups.get(date)||[];
     const status=a.length===0?"Missing":a.length!==1||!Object.hasOwn(STATUS_LABELS,a[0].status)?"Conflict":a[0].status;counts[status]++;
-    const btn=document.createElement("button");btn.type="button";btn.className="v2-day";btn.dataset.status=status;btn.setAttribute("aria-pressed",String(date===v2SelectedDate));btn.setAttribute("aria-label",date+" "+status);
+    const btn=document.createElement("button");btn.type="button";btn.className="v2-day";btn.dataset.status=status;if(a.some(x=>x.planned))btn.dataset.planned="true";btn.setAttribute("aria-pressed",String(date===v2SelectedDate));btn.setAttribute("aria-label",date+" "+status);
     const d=document.createElement("span"),sub=document.createElement("small");d.textContent=day;sub.textContent=labels[status];btn.append(d,sub);
     btn.onclick=()=>{
       v2SelectedDate=date;
@@ -2212,7 +2296,280 @@ function v2LoadProfile(code){
   v2El("v2DocForm").reset();v2RenderDocs(code);v2RefreshMetrics(code);
   v2El("attendanceForm").reset();
   v2CalendarCode=null;v2RenderAttendance(code);
+  v3LoadLeave(code);
 }
+
+/* Leave Management 2.0: sanctioned dates are projected into attendance without rewriting original logs. */
+const V3_LEAVE_TYPES=["Casual Leave","Earned Leave","Medical Leave","Maternity Leave","Paternity Leave","Compensatory Leave","Leave Without Pay","Other Leave"];
+const V3_MODES=["Not configured","Limited","Record only"];
+const v3El=id=>document.getElementById(id);
+let v3SelectedRequest=null;
+function v3Book(code,create=false){
+  if(!create){
+    const x=profileExtras?.[code]?.serviceBook?.leaveManagement;
+    return x && typeof x==="object" && !Array.isArray(x)?x:{entitlements:{},requests:[]};
+  }
+  const b=v2Data(code);
+  if(!b.leaveManagement||typeof b.leaveManagement!=="object"||Array.isArray(b.leaveManagement))b.leaveManagement={entitlements:{},requests:[]};
+  const l=b.leaveManagement;
+  if(!l.entitlements||typeof l.entitlements!=="object"||Array.isArray(l.entitlements))l.entitlements={};
+  if(!Array.isArray(l.requests))l.requests=[];
+  return l;
+}
+function v3Requests(code,year){
+  const requests=v3Book(code).requests;
+  return (Array.isArray(requests)?requests:[]).filter(r=>r&&typeof r==="object"&&(!year||String(r.year)===String(year)));
+}
+function v3RequestDates(r){
+  return Array.isArray(r?.dates)?[...new Set(r.dates.filter(d=>v2ValidDate(d)&&d>=r.start&&d<=r.end&&d.slice(0,4)===String(r.year)))]:[];
+}
+function v3ApprovedForDate(code,date){
+  return v3Requests(code,date.slice(0,4)).filter(r=>r.status==="Approved"&&v3RequestDates(r).includes(date));
+}
+function v3EffectiveAttendance(code,includeFuture=false){
+  const raw=Array.isArray(attendanceLogs[code])?attendanceLogs[code]:[];
+  const output=raw.slice(),groups=new Map();
+  for(const row of raw){if(!row?.date)continue;if(!groups.has(row.date))groups.set(row.date,[]);groups.get(row.date).push(row);}
+  for(const r of v3Requests(code)){
+    if(r.status!=="Approved")continue;
+    for(const date of v3RequestDates(r)){
+      if(!includeFuture && date>v2Date())continue;
+      const existing=groups.get(date)||[];
+      // One existing leave is already recorded; don't count it a second time.
+      if(existing.length===1&&existing[0].status==="Leave")continue;
+      output.push({date,status:"Leave",note:(date>v2Date()?"Scheduled ":"Sanctioned ")+(r.type||"Leave")+" • "+(r.id||"")+(r.decisionRef?" • "+r.decisionRef:""),ledgerManaged:true,planned:date>v2Date()});
+    }
+  }
+  return output;
+}
+function v3Range(start,end){
+  if(!v2ValidDate(start)||!v2ValidDate(end)||start>end||start.slice(0,4)!==end.slice(0,4))return [];
+  const out=[];for(let n=Date.parse(start+"T00:00:00Z"),last=Date.parse(end+"T00:00:00Z");n<=last;n+=86400000){
+    out.push(new Date(n).toISOString().slice(0,10));
+    if(out.length>366)return [];
+  }
+  return out;
+}
+function v3RawByDate(code){
+  const map=new Map();for(const x of attendanceLogs[code]||[]){if(!x?.date)continue;if(!map.has(x.date))map.set(x.date,[]);map.get(x.date).push(x);}return map;
+}
+function v3ChargedDates(code,start,end,basis){
+  const dates=v3Range(start,end),raw=v3RawByDate(code);
+  return basis==="excludeOff"?dates.filter(d=>{const a=raw.get(d)||[];return !(a.length===1&&a[0].status==="Off");}):dates;
+}
+function v3Conflicts(code,dates){
+  const raw=v3RawByDate(code);
+  return dates.filter(d=>{const a=raw.get(d)||[];return a.length>0 && !(a.length===1&&a[0].status==="Leave");});
+}
+function v3Entitlement(code,year,type){
+  const e=v3Book(code).entitlements?.[year]?.[type];
+  const mode=V3_MODES.includes(e?.mode)?e.mode:"Not configured";
+  const annual=Number(e?.annual),prior=Number(e?.prior);
+  const configured=mode==="Limited"&&e?.annual!==""&&e?.annual!=null&&Number.isInteger(annual)&&annual>=0&&Number.isInteger(prior)&&prior>=0;
+  return {mode:configured?"Limited":mode==="Record only"?"Record only":"Not configured",annual:configured?annual:null,prior:configured?prior:0};
+}
+function v3Totals(code,year,type){
+  const r=v3Requests(code,year).filter(a=>!type||a.type===type);
+  const approved=r.filter(a=>a.status==="Approved"),pending=r.filter(a=>a.status==="Pending");
+  const count=arr=>arr.reduce((n,a)=>n+v3RequestDates(a).length,0);
+  const elapsed=approved.reduce((n,a)=>n+v3RequestDates(a).filter(d=>d<=v2Date()).length,0);
+  const t={approved:count(approved),elapsed,pending:count(pending),requests:r.length,approvedCount:approved.length,pendingCount:pending.length,rejectedCount:r.filter(a=>a.status==="Rejected").length,cancelledCount:r.filter(a=>a.status==="Cancelled").length};
+  if(type){const e=v3Entitlement(code,year,type);Object.assign(t,e,{balance:e.mode==="Limited"?e.annual-e.prior-t.approved:null});}
+  return t;
+}
+function v3Overlaps(code,start,end,except){
+  return v3Requests(code,start.slice(0,4)).some(r=>r.id!==except&&["Pending","Approved"].includes(r.status)&&r.start<=end&&r.end>=start);
+}
+function v3Year(){const n=Number(v3El("v3LedgerYear").value);return Number.isInteger(n)&&n>=2000&&n<=2100?String(n):null;}
+function v3Status(message,target="v3ApplicationMsg"){v3El(target).textContent=message||"";}
+function v3Text(tag,text,cls){const e=document.createElement(tag);if(cls)e.className=cls;e.textContent=String(text??"");return e;}
+function v3Table(target,columns,rows){
+  const root=v3El(target);root.replaceChildren();const table=document.createElement("table"),thead=document.createElement("thead"),tr=document.createElement("tr");
+  columns.forEach(c=>tr.append(v3Text("th",c)));thead.append(tr);table.append(thead);
+  const body=document.createElement("tbody");
+  rows.forEach(row=>{const r=document.createElement("tr");row.forEach((value,i)=>{const td=document.createElement("td");if(i===0)td.className="v3-type";if(value&&typeof value==="object"&&value.tagName)td.append(value);else td.textContent=String(value??"—");r.append(td);});body.append(r);});
+  if(!rows.length){const r=document.createElement("tr"),td=v3Text("td","No matching records");td.colSpan=columns.length;r.append(td);body.append(r);}
+  table.append(body);root.append(table);
+}
+function v3RenderEntitlements(code,year){
+  const rows=V3_LEAVE_TYPES.map((type,i)=>{
+    const t=v3Totals(code,year,type),mode=document.createElement("select"),annual=document.createElement("input"),prior=document.createElement("input");
+    mode.id="v3-mode-"+i;mode.setAttribute("aria-label",type+" balance mode");mode.append(...V3_MODES.map(m=>new Option(m,m)));mode.value=t.mode;
+    for(const [input,key,label,val] of [[annual,"annual","annual entitlement",t.annual],[prior,"prior","earlier approved days",t.mode==="Limited"?t.prior:null]]){
+      input.id="v3-"+key+"-"+i;input.type="number";input.min="0";input.max="100000";input.step="1";input.setAttribute("aria-label",type+" "+label);input.value=val===null?"":String(val);input.disabled=t.mode!=="Limited";
+    }
+    mode.onchange=()=>{annual.disabled=prior.disabled=mode.value!=="Limited";if(mode.value==="Limited"&&prior.value==="")prior.value="0";};
+    return [type,mode,annual,prior,t.approved,t.elapsed,t.approved-t.elapsed,t.pending,t.balance===null?"—":t.balance];
+  });
+  v3Table("v3Entitlements",["Leave type","Balance mode","Annual limit (days)","Earlier used (days)","Approved days","Elapsed","Reserved future","Pending days","Remaining"],rows);
+}
+function v3RenderApplicationList(code,year){
+  const root=v3El("v3LeaveList");root.replaceChildren();
+  const list=v3Requests(code,year).slice().sort((a,b)=>String(b.applicationDate).localeCompare(String(a.applicationDate))||String(b.id).localeCompare(String(a.id)));
+  if(!list.length){root.append(v3Text("p","No leave applications registered for "+year+".","v2-note"));return;}
+  for(const r of list){
+    const card=document.createElement("div");card.className="v3-request";
+    const head=document.createElement("div");head.className="v3-request-head";
+    head.append(v3Text("strong",(r.type||"Leave")+" • "+v3RequestDates(r).length+" day(s)"));
+    const pill=v3Text("span",r.status||"Unknown","v3-pill");pill.dataset.status=r.status;head.append(pill);card.append(head);
+    card.append(v3Text("div",(r.id||"")+" | "+(r.start||"")+" to "+(r.end||"")+" | Applied "+(r.applicationDate||""),"v2-note"));
+    card.append(v3Text("div",(r.basis==="excludeOff"?"Recorded offs excluded":"Inclusive calendar days")+(r.applicationRef?" • Ref. "+r.applicationRef:""),"v2-note"));
+    if(r.reason)card.append(v3Text("div",r.reason,"v2-note"));
+    if(r.status==="Approved"){
+      const conflicts=v3Conflicts(code,v3RequestDates(r));
+      card.append(v3Text("div",conflicts.length?"Attendance conflict on "+conflicts.slice(0,6).join(", ")+(conflicts.length>6?" …":""):"Sanctioned dates linked to attendance calendar",conflicts.length?"v2-alert":"v2-note"));
+    }
+    if(Array.isArray(r.decisions)&&r.decisions.length){const history=document.createElement("ul");history.className="v3-decision-history";for(const d of r.decisions)history.append(v3Text("li",[d.status,d.date,d.authority,d.reference,d.note].filter(Boolean).join(" • ")));card.append(history);}
+    if(["Pending","Approved"].includes(r.status)){
+      const btn=v3Text("button",r.status==="Pending"?"Record Decision":"Cancel Approval","secondary");btn.type="button";btn.onclick=()=>v3OpenDecision(code,r);card.append(btn);
+    }
+    root.append(card);
+  }
+}
+function v3RefreshLedger(code,reset=false){
+  const year=v3Year();if(!year||!code||!findEmployeeByCode(code))return;
+  const t=v3Totals(code,year);
+  const limited=V3_LEAVE_TYPES.map(type=>v3Totals(code,year,type)).filter(x=>x.mode==="Limited");
+  const balance=limited.reduce((n,x)=>n+x.balance,0);
+  v2MetricCards("v3LeaveMetrics",[["Approved days",t.approved],["Elapsed approved days",t.elapsed],["Reserved future days",t.approved-t.elapsed],["Pending applications",t.pendingCount],["Remaining limited days",limited.length?balance:"Not configured"]]);
+  v3RenderEntitlements(code,year);v3RenderApplicationList(code,year);
+  if(reset){v3El("v3DecisionForm").hidden=true;v3SelectedRequest=null;v3Status("");v3Status("","v3EntitlementMsg");}
+}
+function v3LoadLeave(code){
+  const current=Number(v3El("analyticsYear").value)||new Date().getFullYear();
+  v3El("v3LedgerYear").value=String(current);
+  v3El("v3ApplicationForm").reset();v3El("v3ApplicationDate").value=v2Date();
+  v3El("v3DatePreview").textContent="Select the start and end dates to calculate chargeable days.";
+  v3RefreshLedger(code,true);
+}
+v3El("v3LeaveType").append(...V3_LEAVE_TYPES.map(t=>new Option(t,t)));
+v3El("v3LedgerYear").onchange=()=>{
+  if(!v3Year()){alert("Enter a valid ledger year (2000–2100).");return;}
+  if(activeProfileServiceNo){v3El("v3ApplicationForm").reset();v3El("v3ApplicationDate").value=v2Date();v3El("v3DatePreview").textContent="Select dates for the chosen year.";v3RefreshLedger(activeProfileServiceNo,true);}
+};
+v3El("v3EntitlementForm").onsubmit=e=>{
+  e.preventDefault();const code=activeProfileServiceNo,year=v3Year();if(!code||!year)return;
+  const next={};
+  for(const [i,type] of V3_LEAVE_TYPES.entries()){
+    const mode=v3El("v3-mode-"+i).value,annualStr=v3El("v3-annual-"+i).value,priorStr=v3El("v3-prior-"+i).value;
+    if(!V3_MODES.includes(mode))return alert("Invalid balance mode.");
+    const t=v3Totals(code,year,type),annual=Number(annualStr),prior=Number(priorStr);
+    if(mode==="Limited"){
+      if(annualStr===""||priorStr===""||!Number.isInteger(annual)||!Number.isInteger(prior)||annual<0||prior<0||annual>100000||prior>annual)return alert("Enter valid nonnegative whole days for "+type+".");
+      if(annual<prior+t.approved)return alert(type+": annual entitlement cannot be lower than earlier usage and approved days.");
+      next[type]={mode,annual,prior};
+    }else{
+      if(mode==="Not configured"&&t.approved)return alert(type+": keep a configured balance mode while approved applications exist.");
+      next[type]={mode};
+    }
+  }
+  v3Book(code,true).entitlements[year]=next;saveExtras();v3RefreshLedger(code);v3Status("Saved successfully.","v3EntitlementMsg");v3UpdateYears();v3RenderReport();
+};
+function v3PreviewDates(){
+  const code=activeProfileServiceNo,year=v3Year(),start=v3El("v3Start").value,end=v3El("v3End").value,basis=v3El("v3Basis").value;
+  if(!code||!year||!start||!end){v3El("v3DatePreview").textContent="Select the start and end dates to calculate chargeable days.";return;}
+  const all=v3Range(start,end);if(!all.length||start.slice(0,4)!==year){v3El("v3DatePreview").textContent="Use valid dates in the selected ledger year. Split a cross-year leave into two records.";return;}
+  const dates=v3ChargedDates(code,start,end,basis),conflicts=v3Conflicts(code,dates);
+  v3El("v3DatePreview").textContent=all.length+" calendar days • "+dates.length+" chargeable days"+(all.length!==dates.length?" • "+(all.length-dates.length)+" recorded off days excluded":"")+(conflicts.length?" • "+conflicts.length+" conflicting attendance dates must be resolved before approval":"");
+}
+for(const id of ["v3Start","v3End","v3Basis"])v3El(id).onchange=v3PreviewDates;
+function v3Register(code,year,values){
+  const {applicationDate,type,start,end,basis,reason,applicationRef}=values;
+  if(!V3_LEAVE_TYPES.includes(type)||!v2ValidDate(applicationDate)||!["calendar","excludeOff"].includes(basis)||!reason?.trim())return {error:"Complete all required application fields."};
+  if(applicationDate>v2Date())return {error:"Application date cannot be in the future."};
+  const dates=v3ChargedDates(code,start,end,basis);
+  if(!dates.length||start.slice(0,4)!==year)return {error:"Select chargeable dates within the ledger year. Split cross-year requests."};
+  if(v3Overlaps(code,start,end,null))return {error:"An existing pending or approved request overlaps this period."};
+  const id="LV-"+year+"-"+Date.now().toString(36).toUpperCase()+"-"+Math.random().toString(36).slice(2,6).toUpperCase();
+  const r={id,year,type,applicationDate,start,end,basis,dates,reason:reason.trim(),applicationRef:applicationRef||"",status:"Pending",decisions:[]};
+  v3Book(code,true).requests.push(r);return {request:r};
+}
+v3El("v3ApplicationForm").onsubmit=e=>{
+  e.preventDefault();const code=activeProfileServiceNo,year=v3Year();if(!code||!year)return;
+  const result=v3Register(code,year,{applicationDate:v3El("v3ApplicationDate").value,type:v3El("v3LeaveType").value,start:v3El("v3Start").value,end:v3El("v3End").value,basis:v3El("v3Basis").value,reason:v3El("v3LeaveReason").value,applicationRef:v3El("v3ApplicationRef").value.trim()});
+  if(result.error)return alert(result.error);
+  saveExtras();e.target.reset();v3El("v3ApplicationDate").value=v2Date();v3PreviewDates();v3RefreshLedger(code);v3Status("Pending application registered: "+result.request.id);v3UpdateYears();v3RenderReport();
+};
+function v3OpenDecision(code,r){
+  v3SelectedRequest=r.id;v3El("v3DecisionForm").hidden=false;v3El("v3DecisionForm").reset();
+  v3El("v3DecisionTitle").textContent="Record decision — "+r.id;
+  const choices=r.status==="Approved"?["Cancelled"]:["Approved","Rejected","Cancelled"];
+  v3El("v3Decision").replaceChildren(...choices.map(x=>new Option(x,x)));
+  v3El("v3DecisionDate").value=v2Date();
+  v3El("v3DecisionForm").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function v3Decide(code,id,decision){
+  const r=v3Requests(code).find(x=>x.id===id);if(!r)return {error:"Application not found."};
+  const {status,date,authority,reference,note}=decision;
+  if(!(["Pending","Approved"].includes(r.status)&&((r.status==="Pending"&&["Approved","Rejected","Cancelled"].includes(status))||(r.status==="Approved"&&status==="Cancelled"))))return {error:"This decision is not available for the current status."};
+  const previous=Array.isArray(r.decisions)?r.decisions.at(-1):null;
+  if(!v2ValidDate(date)||date>v2Date()||date<r.applicationDate||(previous?.date&&date<previous.date)||!authority?.trim()||!reference?.trim())return {error:"Provide a valid decision date, authority and reference."};
+  if(status!=="Approved"&&!note?.trim())return {error:"Provide a reason for rejection or cancellation."};
+  if(status==="Approved"){
+    const dates=v3RequestDates(r);if(!dates.length)return {error:"No valid chargeable dates."};
+    if(v3Overlaps(code,r.start,r.end,r.id))return {error:"Overlapping application found."};
+    const conflict=v3Conflicts(code,dates);
+    if(conflict.length)return {error:"Resolve conflicting attendance dates before approval: "+conflict.slice(0,8).join(", ")+(conflict.length>8?" …":"")};
+    const t=v3Totals(code,r.year,r.type);
+    if(t.mode==="Not configured")return {error:"Configure the annual entitlement or Record only mode for "+r.type+" first."};
+    if(t.mode==="Limited"&&dates.length>t.balance)return {error:"Insufficient leave balance. Available: "+t.balance+" days."};
+  }
+  r.status=status;
+  if(!Array.isArray(r.decisions))r.decisions=[];
+  r.decisions.push({status,date,authority:authority.trim(),reference:reference.trim(),note:(note||"").trim(),recordedAt:new Date().toISOString()});
+  if(status==="Approved")r.decisionRef=reference.trim();
+  return {request:r};
+}
+v3El("v3DecisionClose").onclick=()=>{v3El("v3DecisionForm").hidden=true;v3SelectedRequest=null;};
+v3El("v3DecisionForm").onsubmit=e=>{
+  e.preventDefault();const code=activeProfileServiceNo;if(!code||!v3SelectedRequest)return;
+  const status=v3El("v3Decision").value;
+  if(!confirm("Record decision: "+status+"? This will update the leave ledger and linked attendance display."))return;
+  const result=v3Decide(code,v3SelectedRequest,{status,date:v3El("v3DecisionDate").value,authority:v3El("v3Authority").value,reference:v3El("v3Order").value,note:v3El("v3DecisionNote").value});
+  if(result.error)return alert(result.error);
+  saveExtras();v3El("v3DecisionForm").hidden=true;v3SelectedRequest=null;v3RefreshLedger(code);renderProfileAttendanceTotals(code);render();renderCompleteTrackRecord(code);
+  if(v3El("attendanceLogModal").classList.contains("open"))renderFullAttendanceLog();
+};
+function v3UpdateYears(){
+  const sel=v3El("analyticsYear"),current=sel.value,years=new Set(Array.from(sel.options||[]).map(o=>Number(o.value)).filter(Number.isInteger));
+  for(const emp of employees)for(const r of v3Requests(emp.serviceNo))if(Number.isInteger(Number(r.year)))years.add(Number(r.year));
+  for(const emp of employees)for(const y of Object.keys(v3Book(emp.serviceNo).entitlements||{}))if(/^\d{4}$/.test(y))years.add(Number(y));
+  if(v3Year())years.add(Number(v3Year()));
+  const now=new Date().getFullYear();years.add(now);
+  sel.replaceChildren(...[...years].sort((a,b)=>b-a).map(y=>new Option(String(y),String(y))));sel.value=years.has(Number(current))?current:String(now);
+}
+function v3ReportData(list,year){
+  const groups=new Map();
+  for(const emp of list){
+    const district=emp.district||"Not recorded";
+    if(!groups.has(district))groups.set(district,{district,employees:0,applications:0,approvedRequests:0,approvedDays:0,elapsedDays:0,reservedDays:0,pendingRequests:0,pendingDays:0,rejected:0,cancelled:0});
+    const g=groups.get(district),t=v3Totals(emp.serviceNo,year);
+    g.employees++;g.applications+=t.requests;g.approvedRequests+=t.approvedCount;g.approvedDays+=t.approved;g.elapsedDays+=t.elapsed;g.reservedDays+=t.approved-t.elapsed;g.pendingRequests+=t.pendingCount;g.pendingDays+=t.pending;g.rejected+=t.rejectedCount;g.cancelled+=t.cancelledCount;
+  }
+  return [...groups.values()].sort((a,b)=>a.district.localeCompare(b.district));
+}
+const V3_REPORT_HEADERS=["District","Employees","Applications","Approved applications","Approved days","Elapsed approved days","Reserved future days","Pending applications","Pending days","Rejected","Cancelled"];
+function v3ReportRow(g){return [g.district,g.employees,g.applications,g.approvedRequests,g.approvedDays,g.elapsedDays,g.reservedDays,g.pendingRequests,g.pendingDays,g.rejected,g.cancelled];}
+function v3RenderReport(){
+  const year=v3El("analyticsYear").value||String(new Date().getFullYear()),list=getScopedEmployees(),data=v3ReportData(list,year),sum=k=>data.reduce((n,d)=>n+d[k],0);
+  v3El("v3ReportScope").textContent=year+" • "+list.length+" matching employee(s) • "+data.length+" district(s)";
+  v2MetricCards("v3ReportMetrics",[["Applications",sum("applications")],["Approved days",sum("approvedDays")],["Elapsed approved days",sum("elapsedDays")],["Pending applications",sum("pendingRequests")]]);
+  v3Table("v3DistrictReport",V3_REPORT_HEADERS,data.map(v3ReportRow));
+}
+function v3CsvSafe(v){let x=String(v??"");if(/^[=+\-@\t\r]/.test(x))x="'"+x;return csvCell(x);}
+function v3DownloadCsv(name,rows){downloadFile(name,rows.map(r=>r.map(v3CsvSafe).join(",")).join("\n"),"text/csv;charset=utf-8");}
+v3El("v3ExportReport").onclick=()=>{
+  const year=v3El("analyticsYear").value||String(new Date().getFullYear()),list=getScopedEmployees();
+  v3DownloadCsv("rescue1122-leave-district-"+year+".csv",[["Year",...V3_REPORT_HEADERS],...v3ReportData(list,year).map(r=>[year,...v3ReportRow(r)])]);
+};
+v3El("v3ExportEmployeeLeave").onclick=()=>{
+  const code=activeProfileServiceNo,year=v3Year();if(!code||!year)return;
+  const emp=findEmployeeByCode(code);if(!emp)return;
+  const rows=[["Service code","Employee name","Year","Category","Request","Application date","From","To","Chargeable dates","Chargeable days","Basis","Status","Application reference","Reason","Decision history"]];
+  for(const r of v3Requests(code,year))rows.push([code,emp.name,year,r.type,r.id,r.applicationDate,r.start,r.end,v3RequestDates(r).join("; "),v3RequestDates(r).length,r.basis,r.status,r.applicationRef,r.reason,(r.decisions||[]).map(d=>[d.status,d.date,d.authority,d.reference,d.note].join(" / ")).join(" | ")]);
+  v3DownloadCsv("rescue1122-leave-"+code+"-"+year+".csv",rows);
+};
+v3El("v3OpenLeaveLedger").onclick=()=>setActiveTab("leaveledger");
 
 // Provide year choices for stored data and the current year.
 const yearSelect=document.getElementById("analyticsYear");
@@ -2221,6 +2578,7 @@ const allYears=new Set([2025,2026,currentYear,currentYear+1]);
 for(const arr of Object.values(attendanceLogs)) if(Array.isArray(arr)) for(const item of arr) if(item && v2ValidDate(item.date)) allYears.add(Number(item.date.slice(0,4)));
 yearSelect.replaceChildren(...[...allYears].sort((a,b)=>b-a).map(y=>new Option(String(y),String(y))));
 yearSelect.value=String(currentYear);
+v3UpdateYears();
 if(!localStorage.getItem(storageKey)) saveRecords();
 if(!localStorage.getItem(attendanceKey)) saveAttendance();
 loadBackupStamp();
