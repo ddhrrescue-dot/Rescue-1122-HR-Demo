@@ -405,6 +405,18 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .v11-links li:last-child{border:0}
 .v11-links strong{color:#174534}
 .v11-source-note{font-size:12px;color:#5c7364;margin:0;text-align:center}
+.v12-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;border:1px solid #65432f;border-radius:10px;background:#17110e;margin-bottom:12px}
+.v12-toolbar.v12-editing{position:sticky;top:82px;z-index:22;box-shadow:0 6px 16px #0005;border-color:#e9a65e}
+.v12-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.v12-actions button{margin:0;padding:9px 12px;font-size:12px}
+#v12EditStatus{flex:1;min-width:180px;line-height:1.45;margin:0;color:#f2d5b6}
+[data-v12-node],[data-v12-ref]{white-space:pre-line}
+[data-v12-node]{min-width:0}
+.v12-editing-chart [data-v12-node]{padding:7px}
+.v12-editing-chart [data-v12-node] textarea.v12-node-input{resize:vertical;width:100%;min-width:0;max-width:100%;min-height:43px;margin:0;padding:7px 5px;border:1px dashed #426d52;border-radius:5px;background:#fff;color:#173a2a;line-height:1.35;font-size:12px;font-family:Arial,Helvetica,sans-serif;font-weight:650;text-align:center;box-shadow:none;box-sizing:border-box}
+.v12-editing-chart [data-v12-node] textarea.v12-node-input:focus{outline:2px solid #e4a757;outline-offset:1px;border-style:solid}
+.v12-editing-chart [data-v12-node] textarea.v12-node-input[aria-invalid="true"]{border:2px solid #c63d32;outline:1px solid #c63d32}
+@media(max-width:540px){.v12-toolbar.v12-editing{top:76px}.v12-toolbar{padding:8px}.v12-actions{gap:5px}.v12-actions button{padding:8px 9px;font-size:11px}}
 .v11-image-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
 .v11-image-controls button{margin:0;padding:9px 12px}
 .v11-image-status{font-size:12px;color:#c0b0a6;margin-left:auto}
@@ -952,39 +964,48 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <button type="button" data-v11-view="original" aria-pressed="false">Original Picture</button>
         </div>
         <section id="v11-view-designed">
+          <div id="v12EditToolbar" class="v12-toolbar">
+            <div class="v12-actions">
+              <button type="button" id="v12EditDesignations">Edit Designations</button>
+              <button type="button" id="v12SaveDesignations" hidden>Save Changes</button>
+              <button type="button" id="v12CancelDesignations" class="secondary" hidden>Cancel</button>
+              <button type="button" id="v12ResetDesignations" class="secondary" hidden>Restore Original Wording</button>
+            </div>
+            <span id="v12EditStatus" class="v2-note" role="status" aria-live="polite"></span>
+          </div>
           <div class="v11-chart">
             <div class="v11-titlebar"><h4>Punjab Emergency Services Department</h4><p>Organizational Structure</p></div>
             <div class="v11-chart-body">
               <div class="v11-top">
-                <div class="v11-top-context">Emergency Services Academy</div>
-                <div class="v11-secretary">Secretary</div>
-                <div class="v11-top-context">Community Safety Act, 2022</div>
+                <div class="v11-top-context" id="v12-node-context-academy" data-v12-node="context-academy">Emergency Services Academy</div>
+                <div class="v11-secretary" id="v12-node-secretary" data-v12-node="secretary">Secretary</div>
+                <div class="v11-top-context" id="v12-node-context-safety-act" data-v12-node="context-safety-act">Community Safety Act, 2022</div>
               </div>
               <div class="v11-stem" aria-hidden="true"></div>
               <section class="v11-section">
                 <div class="v11-section-head"><h5>Operations &amp; Field Command</h5></div>
-                <div class="v11-command"><div class="v11-command-node">Operations</div><div class="v11-command-node">Head of Operations Wing</div><div class="v11-command-node">Divisional Emergency Officers</div><div class="v11-command-node v11-core">District Emergency Officer</div></div>
+                <div class="v11-command"><div class="v11-command-node" id="v12-node-ops-stream" data-v12-node="ops-stream">Operations</div><div class="v11-command-node" id="v12-node-ops-head" data-v12-node="ops-head">Head of Operations Wing</div><div class="v11-command-node" id="v12-node-ops-divisional" data-v12-node="ops-divisional">Divisional Emergency Officers</div><div class="v11-command-node v11-core" id="v12-node-ops-deo" data-v12-node="ops-deo">District Emergency Officer</div></div>
                 <div class="v11-connector" aria-hidden="true"></div>
-                <div class="v11-command"><div class="v11-command-node">Emergency Officer</div><div class="v11-command-node v11-core">Rescue Safety Officer</div><div class="v11-command-node">Station Coordinator</div><div class="v11-command-node">Shift Incharge</div></div>
+                <div class="v11-command"><div class="v11-command-node" id="v12-node-ops-emergency" data-v12-node="ops-emergency">Emergency Officer</div><div class="v11-command-node v11-core" id="v12-node-ops-safety" data-v12-node="ops-safety">Rescue Safety Officer</div><div class="v11-command-node" id="v12-node-ops-station" data-v12-node="ops-station">Station Coordinator</div><div class="v11-command-node" id="v12-node-ops-shift" data-v12-node="ops-shift">Shift Incharge</div></div>
                 <div class="v11-connector" aria-hidden="true"></div>
                 <div class="v11-subheading">Service streams</div>
-                <div class="v11-services"><article class="v11-branch v11-service"><div class="v11-branch-title">Fire &amp; Rescue Service</div><ol class="v11-chain"><li>Lead Fire Rescuer</li><li>Fire / DERT Rescuer</li><li>Rescue HTV Driver</li></ol></article><article class="v11-branch v11-service"><div class="v11-branch-title">Ambulance Service</div><ol class="v11-chain"><li>Lead Emergency Medical Technician</li><li>Emergency Medical Technician</li><li>Rescue LTV Driver</li></ol></article><article class="v11-branch v11-service"><div class="v11-branch-title">Air Rescue</div><ol class="v11-chain"><li>Rescue Pilot</li><li>Air Medical Officer</li></ol></article><article class="v11-branch v11-service"><div class="v11-branch-title">Community Emergency Response Teams</div><ol class="v11-chain"><li>Rescue Scouts Warden</li><li>Rescue Scout</li></ol></article></div>
+                <div class="v11-services"><article class="v11-branch v11-service"><div class="v11-branch-title" id="v12-node-service-fire" data-v12-node="service-fire">Fire &amp; Rescue Service</div><ol class="v11-chain"><li id="v12-node-service-fire-role-1" data-v12-node="service-fire-role-1">Lead Fire Rescuer</li><li id="v12-node-service-fire-role-2" data-v12-node="service-fire-role-2">Fire / DERT Rescuer</li><li id="v12-node-service-fire-role-3" data-v12-node="service-fire-role-3">Rescue HTV Driver</li></ol></article><article class="v11-branch v11-service"><div class="v11-branch-title" id="v12-node-service-ambulance" data-v12-node="service-ambulance">Ambulance Service</div><ol class="v11-chain"><li id="v12-node-service-ambulance-role-1" data-v12-node="service-ambulance-role-1">Lead Emergency Medical Technician</li><li id="v12-node-service-ambulance-role-2" data-v12-node="service-ambulance-role-2">Emergency Medical Technician</li><li id="v12-node-service-ambulance-role-3" data-v12-node="service-ambulance-role-3">Rescue LTV Driver</li></ol></article><article class="v11-branch v11-service"><div class="v11-branch-title" id="v12-node-service-air" data-v12-node="service-air">Air Rescue</div><ol class="v11-chain"><li id="v12-node-service-air-role-1" data-v12-node="service-air-role-1">Rescue Pilot</li><li id="v12-node-service-air-role-2" data-v12-node="service-air-role-2">Air Medical Officer</li></ol></article><article class="v11-branch v11-service"><div class="v11-branch-title" id="v12-node-service-community" data-v12-node="service-community">Community Emergency Response Teams</div><ol class="v11-chain"><li id="v12-node-service-community-role-1" data-v12-node="service-community-role-1">Rescue Scouts Warden</li><li id="v12-node-service-community-role-2" data-v12-node="service-community-role-2">Rescue Scout</li></ol></article></div>
               </section>
               <section class="v11-section">
-                <div class="v11-section-head"><h5>Departmental Wings</h5><span>Reporting to Secretary</span></div>
-                <div class="v11-grid"><article class="v11-branch "><div class="v11-branch-title">Finance &amp; Audit</div><ol class="v11-chain"><li>Head of Finance Wing</li><li>Budget &amp; Accounts Officer</li><li>Assistant Account Officer</li><li>Senior Accountant</li><li>Accountant</li></ol></article><article class="v11-branch v11-hr"><div class="v11-branch-title">Human Resource</div><ol class="v11-chain"><li>Head of HR Wing</li><li>Emergency Officer (HR)</li><li>Assistant Officer (HR)</li><li>HR Assistant</li></ol></article><article class="v11-branch "><div class="v11-branch-title">Provincial Monitoring Cell</div><ol class="v11-chain"><li>Head of Communications &amp; IT Wing</li><li>Control Room Incharge</li><li>Shift Incharge</li><li>Wireless Technician</li><li>Computer Wireless Operator</li></ol></article><article class="v11-branch "><div class="v11-branch-title">Information</div><ol class="v11-chain"><li>Head of Community Safety &amp; Info. Wing</li><li>Public Relations Officer</li><li>Incharge Art Section</li><li>Audio Video Cameraman / Media Coordinator</li></ol></article><article class="v11-branch "><div class="v11-branch-title">Planning &amp; Stores</div><ol class="v11-chain"><li>Head of P&amp;D and Stores Wing</li><li>Planning Officer<br>Emergency Officer (S&amp;L)</li><li>Assistant Officer Planning<br>Assistant Stores Officer</li><li>Store Supervisor</li><li>Senior Storekeeper</li><li>Storekeeper</li></ol></article><article class="v11-branch "><div class="v11-branch-title">Law &amp; Admin</div><ol class="v11-chain"><li>Head of Law &amp; Admin Wing</li><li>Emergency Officers (Law) &amp; (Admin)</li><li>Asst. Law Officer</li><li>Legal Assistant</li><li>Computer Operator</li><li>Admin Staff</li></ol></article><article class="v11-branch "><div class="v11-branch-title">Repair &amp; Maintenance</div><ol class="v11-chain"><li>Head of Repair &amp; Maintenance Wing</li><li>Emergency Officer (R&amp;M)</li></ol></article><article class="v11-branch "><div class="v11-branch-title">Community Safety</div><ol class="v11-chain"><li>Emergency Officer (CS)</li><li>Instructor (Community Awareness &amp; Training)</li></ol></article></div>
+                <div class="v11-section-head"><h5>Departmental Wings</h5><span>Reporting to <span data-v12-ref="secretary">Secretary</span></span></div>
+                <div class="v11-grid"><article class="v11-branch "><div class="v11-branch-title" id="v12-node-wing-finance" data-v12-node="wing-finance">Finance &amp; Audit</div><ol class="v11-chain"><li id="v12-node-wing-finance-role-1" data-v12-node="wing-finance-role-1">Head of Finance Wing</li><li id="v12-node-wing-finance-role-2" data-v12-node="wing-finance-role-2">Budget &amp; Accounts Officer</li><li id="v12-node-wing-finance-role-3" data-v12-node="wing-finance-role-3">Assistant Account Officer</li><li id="v12-node-wing-finance-role-4" data-v12-node="wing-finance-role-4">Senior Accountant</li><li id="v12-node-wing-finance-role-5" data-v12-node="wing-finance-role-5">Accountant</li></ol></article><article class="v11-branch v11-hr"><div class="v11-branch-title" id="v12-node-wing-hr" data-v12-node="wing-hr">Human Resource</div><ol class="v11-chain"><li id="v12-node-wing-hr-role-1" data-v12-node="wing-hr-role-1">Head of HR Wing</li><li id="v12-node-wing-hr-role-2" data-v12-node="wing-hr-role-2">Emergency Officer (HR)</li><li id="v12-node-wing-hr-role-3" data-v12-node="wing-hr-role-3">Assistant Officer (HR)</li><li id="v12-node-wing-hr-role-4" data-v12-node="wing-hr-role-4">HR Assistant</li></ol></article><article class="v11-branch "><div class="v11-branch-title" id="v12-node-wing-monitor" data-v12-node="wing-monitor">Provincial Monitoring Cell</div><ol class="v11-chain"><li id="v12-node-wing-monitor-role-1" data-v12-node="wing-monitor-role-1">Head of Communications &amp; IT Wing</li><li id="v12-node-wing-monitor-role-2" data-v12-node="wing-monitor-role-2">Control Room Incharge</li><li id="v12-node-wing-monitor-role-3" data-v12-node="wing-monitor-role-3">Shift Incharge</li><li id="v12-node-wing-monitor-role-4" data-v12-node="wing-monitor-role-4">Wireless Technician</li><li id="v12-node-wing-monitor-role-5" data-v12-node="wing-monitor-role-5">Computer Wireless Operator</li></ol></article><article class="v11-branch "><div class="v11-branch-title" id="v12-node-wing-information" data-v12-node="wing-information">Information</div><ol class="v11-chain"><li id="v12-node-wing-information-role-1" data-v12-node="wing-information-role-1">Head of Community Safety &amp; Info. Wing</li><li id="v12-node-wing-information-role-2" data-v12-node="wing-information-role-2">Public Relations Officer</li><li id="v12-node-wing-information-role-3" data-v12-node="wing-information-role-3">Incharge Art Section</li><li id="v12-node-wing-information-role-4" data-v12-node="wing-information-role-4">Audio Video Cameraman / Media Coordinator</li></ol></article><article class="v11-branch "><div class="v11-branch-title" id="v12-node-wing-planning" data-v12-node="wing-planning">Planning &amp; Stores</div><ol class="v11-chain"><li id="v12-node-wing-planning-role-1" data-v12-node="wing-planning-role-1">Head of P&amp;D and Stores Wing</li><li id="v12-node-wing-planning-role-2" data-v12-node="wing-planning-role-2">Planning Officer<br>Emergency Officer (S&amp;L)</li><li id="v12-node-wing-planning-role-3" data-v12-node="wing-planning-role-3">Assistant Officer Planning<br>Assistant Stores Officer</li><li id="v12-node-wing-planning-role-4" data-v12-node="wing-planning-role-4">Store Supervisor</li><li id="v12-node-wing-planning-role-5" data-v12-node="wing-planning-role-5">Senior Storekeeper</li><li id="v12-node-wing-planning-role-6" data-v12-node="wing-planning-role-6">Storekeeper</li></ol></article><article class="v11-branch "><div class="v11-branch-title" id="v12-node-wing-law" data-v12-node="wing-law">Law &amp; Admin</div><ol class="v11-chain"><li id="v12-node-wing-law-role-1" data-v12-node="wing-law-role-1">Head of Law &amp; Admin Wing</li><li id="v12-node-wing-law-role-2" data-v12-node="wing-law-role-2">Emergency Officers (Law) &amp; (Admin)</li><li id="v12-node-wing-law-role-3" data-v12-node="wing-law-role-3">Asst. Law Officer</li><li id="v12-node-wing-law-role-4" data-v12-node="wing-law-role-4">Legal Assistant</li><li id="v12-node-wing-law-role-5" data-v12-node="wing-law-role-5">Computer Operator</li><li id="v12-node-wing-law-role-6" data-v12-node="wing-law-role-6">Admin Staff</li></ol></article><article class="v11-branch "><div class="v11-branch-title" id="v12-node-wing-repair" data-v12-node="wing-repair">Repair &amp; Maintenance</div><ol class="v11-chain"><li id="v12-node-wing-repair-role-1" data-v12-node="wing-repair-role-1">Head of Repair &amp; Maintenance Wing</li><li id="v12-node-wing-repair-role-2" data-v12-node="wing-repair-role-2">Emergency Officer (R&amp;M)</li></ol></article><article class="v11-branch "><div class="v11-branch-title" id="v12-node-wing-safety" data-v12-node="wing-safety">Community Safety</div><ol class="v11-chain"><li id="v12-node-wing-safety-role-1" data-v12-node="wing-safety-role-1">Emergency Officer (CS)</li><li id="v12-node-wing-safety-role-2" data-v12-node="wing-safety-role-2">Instructor (Community Awareness &amp; Training)</li></ol></article></div>
               </section>
               <section class="v11-section">
                 <div class="v11-section-head"><h5>Linked Functions</h5></div>
-                <div class="v11-linked"><article class="v11-branch "><div class="v11-branch-title">Transport Maintenance Incharge</div><ol class="v11-chain"><li>Electrical Technician</li><li>Auto Electrician</li></ol></article>
+                <div class="v11-linked"><article class="v11-branch "><div class="v11-branch-title" id="v12-node-linked-transport" data-v12-node="linked-transport">Transport Maintenance Incharge</div><ol class="v11-chain"><li id="v12-node-linked-transport-role-1" data-v12-node="linked-transport-role-1">Electrical Technician</li><li id="v12-node-linked-transport-role-2" data-v12-node="linked-transport-role-2">Auto Electrician</li></ol></article>
                   <ul class="v11-links">
-                    <li><strong>District Emergency Officer</strong> → Control Room Incharge</li>
-                    <li><strong>Head of Repair &amp; Maintenance Wing</strong> and <strong>Rescue Safety Officer</strong> → Transport Maintenance Incharge</li>
-                    <li><strong>Head of Community Safety &amp; Info. Wing</strong> is connected to Rescue Safety Officer and Community Safety in the supplied chart.</li>
+                    <li><strong data-v12-ref="ops-deo">District Emergency Officer</strong> → <span data-v12-ref="wing-monitor-role-2">Control Room Incharge</span></li>
+                    <li><strong data-v12-ref="wing-repair-role-1">Head of Repair &amp; Maintenance Wing</strong> and <strong data-v12-ref="ops-safety">Rescue Safety Officer</strong> → <span data-v12-ref="linked-transport">Transport Maintenance Incharge</span></li>
+                    <li><strong data-v12-ref="wing-information-role-1">Head of Community Safety &amp; Info. Wing</strong> is connected to <span data-v12-ref="ops-safety">Rescue Safety Officer</span> and <span data-v12-ref="wing-safety">Community Safety</span> in the supplied chart.</li>
                   </ul>
                 </div>
               </section>
-              <p class="v11-source-note">Reformatted from the supplied organizational chart. The Original Picture tab retains the source layout and connections.</p>
+              <p class="v11-source-note">The Original Picture tab preserves the supplied source chart. Editable labels do not change employee records or reporting connections.</p>
             </div>
           </div>
         </section>
@@ -1401,6 +1422,7 @@ const extrasKey = "rescue1122_demo_profile_extras";
 const attendanceKey = "rescue1122_demo_attendance_logs";
 const backupStampKey = "rescue1122_demo_last_backup";
 const strengthKey = "rescue1122_demo_staff_strength_v1";
+const organogramKey = "rescue1122_demo_organogram_labels_v1";
 
 const PUNJAB_DISTRICTS = [
   "Attock","Bahawalnagar","Bahawalpur","Bhakkar","Chakwal","Chiniot",
@@ -1705,7 +1727,7 @@ function csvCell(v){
   return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 function exportJson(){
-  const payload = {app:"rescue1122_hr_demo",exportedAt:new Date().toISOString(),employees,serviceHistory,profileExtras,attendanceLogs:dedupeAttendanceLogs(attendanceLogs),staffStrength:v10State};
+  const payload = {app:"rescue1122_hr_demo",exportedAt:new Date().toISOString(),employees,serviceHistory,profileExtras,attendanceLogs:dedupeAttendanceLogs(attendanceLogs),staffStrength:v10State,organogramLabels:v12SavedLabels};
   const day = new Date().toISOString().slice(0,10);
   downloadFile(`rescue1122-hr-backup-${day}.json`, JSON.stringify(payload,null,2), "application/json");
   updateBackupStamp(`${day} (JSON)`);
@@ -1759,9 +1781,17 @@ importInput.onchange = function(){
       if(codes.some(c=>!c || ["__proto__","constructor","prototype"].includes(c.toLowerCase())) || new Set(codes).size!==codes.length || new Set(cnics).size!==cnics.length) return alert("Backup has missing or duplicate service codes / CNICs. Correct it before importing.");
       const strength=v10ParseState(parsed.staffStrength);
       if(!strength)return alert("Invalid staff strength data in this backup. Nothing was imported.");
+      const importedOrganogram=parsed.organogramLabels===undefined?v12SavedLabels:v12ParseLabels(parsed.organogramLabels);
+      if(!importedOrganogram)return alert("Invalid organogram labels in this backup. Nothing was imported.");
       const strengthNote=parsed.staffStrength===undefined?" This older backup has no staff strength totals; current manual totals will be cleared.":" Staff strength totals and adjustment history will also be replaced.";
-      if(!confirm(`Replace current demo records with ${parsed.employees.length} imported employees?`+strengthNote)) return;
-      if(!v10Commit(strength))return;
+      const chartNote=parsed.organogramLabels===undefined?" Existing organogram labels will be retained.":" Saved organogram labels will also be restored.";
+      if(!confirm(`Replace current demo records with ${parsed.employees.length} imported employees?`+strengthNote+chartNote)) return;
+      const previousOrganogram=v12SavedLabels;
+      if(parsed.organogramLabels!==undefined&&!v12PersistLabels(importedOrganogram))return;
+      if(!v10Commit(strength)){
+        if(parsed.organogramLabels!==undefined)v12PersistLabels(previousOrganogram);
+        return;
+      }
       employees = normalizeEmployees(parsed.employees);
       serviceHistory = (parsed.serviceHistory && typeof parsed.serviceHistory === "object") ? parsed.serviceHistory : {};
       profileExtras = (parsed.profileExtras && typeof parsed.profileExtras === "object") ? parsed.profileExtras : {};
@@ -3719,6 +3749,87 @@ v4El("v11Fit").onclick=()=>v11ApplyWidth(null);
 v4El("v11ZoomOut").onclick=()=>v11AdjustZoom(.8);
 v4El("v11ZoomIn").onclick=()=>v11AdjustZoom(1.25);
 v4El("v11Actual").onclick=()=>v11ApplyWidth(1322);
+
+/* Editable HR organogram labels. Stable node IDs keep each distinct box and link intact. */
+const V12_DEFAULTS={"context-academy":"Emergency Services Academy","secretary":"Secretary","context-safety-act":"Community Safety Act, 2022","ops-stream":"Operations","ops-head":"Head of Operations Wing","ops-divisional":"Divisional Emergency Officers","ops-deo":"District Emergency Officer","ops-emergency":"Emergency Officer","ops-safety":"Rescue Safety Officer","ops-station":"Station Coordinator","ops-shift":"Shift Incharge","service-fire":"Fire & Rescue Service","service-fire-role-1":"Lead Fire Rescuer","service-fire-role-2":"Fire / DERT Rescuer","service-fire-role-3":"Rescue HTV Driver","service-ambulance":"Ambulance Service","service-ambulance-role-1":"Lead Emergency Medical Technician","service-ambulance-role-2":"Emergency Medical Technician","service-ambulance-role-3":"Rescue LTV Driver","service-air":"Air Rescue","service-air-role-1":"Rescue Pilot","service-air-role-2":"Air Medical Officer","service-community":"Community Emergency Response Teams","service-community-role-1":"Rescue Scouts Warden","service-community-role-2":"Rescue Scout","wing-finance":"Finance & Audit","wing-finance-role-1":"Head of Finance Wing","wing-finance-role-2":"Budget & Accounts Officer","wing-finance-role-3":"Assistant Account Officer","wing-finance-role-4":"Senior Accountant","wing-finance-role-5":"Accountant","wing-hr":"Human Resource","wing-hr-role-1":"Head of HR Wing","wing-hr-role-2":"Emergency Officer (HR)","wing-hr-role-3":"Assistant Officer (HR)","wing-hr-role-4":"HR Assistant","wing-monitor":"Provincial Monitoring Cell","wing-monitor-role-1":"Head of Communications & IT Wing","wing-monitor-role-2":"Control Room Incharge","wing-monitor-role-3":"Shift Incharge","wing-monitor-role-4":"Wireless Technician","wing-monitor-role-5":"Computer Wireless Operator","wing-information":"Information","wing-information-role-1":"Head of Community Safety & Info. Wing","wing-information-role-2":"Public Relations Officer","wing-information-role-3":"Incharge Art Section","wing-information-role-4":"Audio Video Cameraman / Media Coordinator","wing-planning":"Planning & Stores","wing-planning-role-1":"Head of P&D and Stores Wing","wing-planning-role-2":"Planning Officer\nEmergency Officer (S&L)","wing-planning-role-3":"Assistant Officer Planning\nAssistant Stores Officer","wing-planning-role-4":"Store Supervisor","wing-planning-role-5":"Senior Storekeeper","wing-planning-role-6":"Storekeeper","wing-law":"Law & Admin","wing-law-role-1":"Head of Law & Admin Wing","wing-law-role-2":"Emergency Officers (Law) & (Admin)","wing-law-role-3":"Asst. Law Officer","wing-law-role-4":"Legal Assistant","wing-law-role-5":"Computer Operator","wing-law-role-6":"Admin Staff","wing-repair":"Repair & Maintenance","wing-repair-role-1":"Head of Repair & Maintenance Wing","wing-repair-role-2":"Emergency Officer (R&M)","wing-safety":"Community Safety","wing-safety-role-1":"Emergency Officer (CS)","wing-safety-role-2":"Instructor (Community Awareness & Training)","linked-transport":"Transport Maintenance Incharge","linked-transport-role-1":"Electrical Technician","linked-transport-role-2":"Auto Electrician"};
+const V12_MAX_LABEL=200;
+function v12CleanLabel(x){return typeof x==="string"?x.replace(/\r\n?/g,"\n").trim():"";}
+function v12ParseLabels(raw){
+ if(!raw||typeof raw!=="object"||Array.isArray(raw))return null;
+ const result={};
+ for(const [key,value] of Object.entries(raw)){
+  if(!Object.hasOwn(V12_DEFAULTS,key)||typeof value!=="string")return null;
+  const text=v12CleanLabel(value);if(!text||text.length>V12_MAX_LABEL)return null;
+  if(text!==V12_DEFAULTS[key])result[key]=text;
+ }
+ return result;
+}
+const v12Loaded=v12ParseLabels(loadJson(organogramKey,{}));
+let v12SavedLabels=v12Loaded||{},v12Editing=false,v12Inputs=new Map();
+function v12Label(key,values=v12SavedLabels){return values[key]??V12_DEFAULTS[key];}
+function v12UpdateRefs(values=v12SavedLabels){
+ document.querySelectorAll("[data-v12-ref]").forEach(el=>{const key=el.dataset.v12Ref;el.textContent=v12CleanLabel(values[key])||V12_DEFAULTS[key];});
+}
+function v12RenderLabels(){
+ for(const key of Object.keys(V12_DEFAULTS))v4El("v12-node-"+key).textContent=v12Label(key);
+ v12UpdateRefs();
+}
+function v12SetEditState(on,status=""){
+ v12Editing=on;v4El("v12EditToolbar").classList.toggle("v12-editing",on);
+ v4El("v11-view-designed").classList.toggle("v12-editing-chart",on);
+ v4El("v12EditDesignations").hidden=on;
+ for(const id of ["v12SaveDesignations","v12CancelDesignations","v12ResetDesignations"])v4El(id).hidden=!on;
+ v4El("v12EditStatus").textContent=status;
+}
+function v12DraftLabels(){
+ const result={};
+ for(const [key,input] of v12Inputs)result[key]=input.value;
+ return result;
+}
+function v12PersistLabels(raw){
+ const values=v12ParseLabels(raw);
+ if(!values){alert("Invalid organogram labels. No changes saved.");return false;}
+ try{localStorage.setItem(organogramKey,JSON.stringify(values));}
+ catch(e){alert("Could not save organogram changes. Browser storage may be unavailable or full.");return false;}
+ v12SavedLabels=values;v12Inputs.clear();v12SetEditState(false,"Designations saved on this browser.");v12RenderLabels();return true;
+}
+function v12BeginEdit(){
+ if(v12Editing)return;
+ v12Inputs.clear();v12SetEditState(true,"Edit any designation or wing title, then select Save Changes. Employee records remain unchanged.");
+ for(const [key,original] of Object.entries(V12_DEFAULTS)){
+  const box=v4El("v12-node-"+key),input=document.createElement("textarea");
+  input.className="v12-node-input";input.value=v12Label(key);input.rows=2;input.maxLength=V12_MAX_LABEL;
+  input.setAttribute("aria-label","Edit "+original.replace(/\n/g," / "));
+  input.oninput=()=>{input.removeAttribute("aria-invalid");v12UpdateRefs(v12DraftLabels());};
+  v12Inputs.set(key,input);box.replaceChildren(input);
+ }
+}
+function v12SaveEdit(){
+ if(!v12Editing)return false;
+ const draft=v12DraftLabels();
+ for(const [key,input] of v12Inputs){
+  const val=v12CleanLabel(input.value);
+  if(!val||val.length>V12_MAX_LABEL){
+   input.setAttribute("aria-invalid","true");v4El("v12EditStatus").textContent="Please enter a valid designation for "+V12_DEFAULTS[key].replace(/\n/g," / ")+".";
+   input.focus();return false;
+  }
+ }
+ return v12PersistLabels(draft);
+}
+function v12CancelEdit(){
+ v12Inputs.clear();v12SetEditState(false,"Changes cancelled.");v12RenderLabels();
+}
+function v12RestoreDraft(){
+ if(!v12Editing)return;
+ for(const [key,input] of v12Inputs){input.value=V12_DEFAULTS[key];input.removeAttribute("aria-invalid");}
+ v12UpdateRefs(v12DraftLabels());v4El("v12EditStatus").textContent="Original wording restored in the form. Select Save Changes to apply it, or Cancel to keep your saved designations.";
+}
+v4El("v12EditDesignations").onclick=v12BeginEdit;
+v4El("v12SaveDesignations").onclick=v12SaveEdit;
+v4El("v12CancelDesignations").onclick=v12CancelEdit;
+v4El("v12ResetDesignations").onclick=v12RestoreDraft;
+v12RenderLabels();
+if(!v12Loaded)v4El("v12EditStatus").textContent="Saved labels could not be read; showing original wording. Restore a valid backup or save corrected labels.";
 
 // Provide year choices for stored data and the current year.
 const yearSelect=document.getElementById("analyticsYear");
