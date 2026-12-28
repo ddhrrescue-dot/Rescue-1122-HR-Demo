@@ -127,13 +127,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-2);box-shadow:
 
 button{padding:9px 14px;border:1px solid transparent;border-radius:10px;background:linear-gradient(135deg,#ff5a1f,#e04312);color:#fff;margin:2px;cursor:pointer;font-size:13.5px;font-weight:600;transition:transform .12s ease,box-shadow .15s ease}
 button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,90,31,.28)}
-.view{background:linear-gradient(135deg,#1f7a5c,#145640)}
-.edit{background:linear-gradient(135deg,#2b6cb0,#1d4ed8)}
-.delete{background:linear-gradient(135deg,#b42318,#871911)}
+.view{background:#1b6e4c;border-color:rgba(74,222,128,.25)}
+.edit{background:#2357a8;border-color:rgba(147,197,253,.25)}
+.delete{background:#9e2218;border-color:rgba(252,165,165,.22)}
 .secondary{background:#1b1512;border-color:var(--border);color:#efe6df}
 
 .name-link{
-  background:none;border:none;padding:0;margin:0;color:#ffb480;font-weight:700;
+  background:none;border:none;padding:0;margin:0;color:#e89b5c;font-weight:700;
   text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer;box-shadow:none;
 }
 .name-link:hover{color:#fff;transform:none;box-shadow:none}
@@ -146,11 +146,21 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,90,31,.28
 .tab-btn{background:#17110e;color:#e7d9cf;border:1px solid var(--border);font-weight:600}
 .tab-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
 
-.table-box{overflow-x:auto;background:var(--panel);padding:10px;border-radius:16px;margin-bottom:18px;border:1px solid var(--border);box-shadow:var(--glow)}
-table{border-collapse:collapse;width:100%;min-width:1160px}
-th,td{padding:11px 10px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left;vertical-align:top;font-size:13.5px}
-th{background:#19120f;color:#ffb480;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-tr:hover td{background:rgba(255,90,31,.05)}
+/* Screenshot-matched Found Employees Table */
+.table-box{overflow-x:auto;background:#120d0a;padding:0;border-radius:14px;margin-bottom:18px;border:1px solid rgba(255,112,38,.28);box-shadow:var(--glow)}
+table{border-collapse:collapse;width:100%;min-width:980px}
+th,td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top;font-size:13.5px;line-height:1.35}
+th{background:#1b120d;color:#e89b5c;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tr:hover td{background:rgba(255,90,31,.04)}
+.col-code,.col-cnic,.col-bps,.col-joining,.col-district,.col-status{white-space:nowrap}
+.col-name{max-width:110px}
+.col-desig,.col-unit,.col-att{max-width:165px}
+.row-actions{display:inline-flex;flex-wrap:wrap;gap:6px;width:136px}
+.row-actions button{margin:0;padding:8px 12px;border-radius:9px;font-size:13px;font-weight:700;line-height:1.1;box-shadow:none}
+.row-actions .view,.row-actions .edit{flex:1 1 calc(50% - 3px);text-align:center}
+.row-actions .delete{flex:1 1 100%;text-align:center}
+
 .att-pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
 .att-Present{background:rgba(34,197,94,.18);color:#86efac}
 .att-Leave{background:rgba(245,158,11,.2);color:#fcd34d}
@@ -556,17 +566,17 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <table>
           <thead>
             <tr>
-              <th>Code</th>
+              <th>CODE</th>
               <th>CNIC</th>
-              <th>Name</th>
-              <th>Designation / Cadre</th>
-              <th>Joining</th>
+              <th>NAME</th>
+              <th>DESIGNATION / CADRE</th>
+              <th>JOINING</th>
               <th>BPS</th>
-              <th>Unit / Code</th>
-              <th>District</th>
-              <th>Attendance Totals</th>
-              <th>Status</th>
-              <th>Actions</th>
+              <th>UNIT / CODE</th>
+              <th>DISTRICT</th>
+              <th>ATTENDANCE TOTALS</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
             </tr>
           </thead>
           <tbody id="employeeTable"></tbody>
@@ -612,7 +622,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <option value="Academy">Academy</option>
             </select>
           </div>
-          <div><label for="unitCode">Specific Unit Code (e.g. LHR-01, HQ-OPS, ACA-TRG)</label><input id="unitCode" placeholder="e.g. LHR-01" required></div>
+          <div><label for="unitCode">Specific Unit Code (e.g. LAH-01, HQ-OPS, ACA-TRG)</label><input id="unitCode" placeholder="e.g. LAH-01" required></div>
           <div>
             <label for="district">District of Punjab, Pakistan (41 districts)</label>
             <input id="district" list="punjabDistrictsList" placeholder="Select or type any Punjab district" required>
@@ -906,12 +916,11 @@ const CHECKLIST_LABELS = [
 ];
 
 const sample = [
-  {serviceNo:"10001",cnic:"35202-1111111-1",name:"Dr. Tariq Mehmood",designation:"Director General",cadre:"Doctor",discipline:"Emergency Medicine",bps:"21",unitType:"HQ",unitCode:"HQ-DG",district:"Lahore",dob:"1974-03-10",gender:"Male",bloodGroup:"O+",height:"5'10\"",medicalFitness:"Fit for Duty",joiningDate:"2006-01-10",promotionDate:"2021-04-01",retirementDate:"2034-03-10",employmentType:"Regular",mobile:"03000000001",posting:"Provincial HQ",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10001",cnic:"",name:"Ali Ahmed",designation:"Emergency Officer",cadre:"Emergency",discipline:"Operations",bps:"17",unitType:"District",unitCode:"LAH-01",district:"Lahore",dob:"1988-03-10",gender:"Male",bloodGroup:"O+",height:"5'10\"",medicalFitness:"Fit for Duty",joiningDate:"",promotionDate:"2021-04-01",retirementDate:"2048-03-10",employmentType:"Regular",mobile:"03000000001",posting:"Lahore Station 1",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10006",cnic:"",name:"zahid",designation:"EMT",cadre:"Emergency",discipline:"Operations",bps:"11",unitType:"District",unitCode:"LAH-01",district:"Lahore",dob:"1996-11-18",gender:"Male",bloodGroup:"B-",height:"5'11\"",medicalFitness:"Fit for Duty",joiningDate:"2017-10-10",promotionDate:"",retirementDate:"2056-11-18",employmentType:"Regular",mobile:"03000000006",posting:"Lahore Station 1",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
   {serviceNo:"10002",cnic:"35202-2222222-3",name:"Dr. Ayesha Tariq",designation:"Director",cadre:"Doctor",discipline:"General Medicine",bps:"20",unitType:"Academy",unitCode:"ACA-DIR",district:"Lahore",dob:"1980-07-15",gender:"Female",bloodGroup:"B+",height:"5'5\"",medicalFitness:"Fit for Duty",joiningDate:"2010-03-12",promotionDate:"2022-01-15",retirementDate:"2040-07-15",employmentType:"Regular",mobile:"03000000002",posting:"Rescue Academy",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
-  {serviceNo:"10003",cnic:"35202-3333333-5",name:"Engr. Hassan Raza",designation:"District Emergency Officer",cadre:"Engineer",discipline:"Electrical",bps:"18",unitType:"District",unitCode:"LHR-DEO",district:"Lahore",dob:"1987-02-20",gender:"Male",bloodGroup:"A+",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2014-06-01",promotionDate:"2023-05-01",retirementDate:"2047-02-20",employmentType:"Regular",mobile:"03000000003",posting:"Lahore District Office",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
+  {serviceNo:"10003",cnic:"35202-3333333-5",name:"Engr. Hassan Raza",designation:"District Emergency Officer",cadre:"Engineer",discipline:"Electrical",bps:"18",unitType:"District",unitCode:"LAH-DEO",district:"Lahore",dob:"1987-02-20",gender:"Male",bloodGroup:"A+",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2014-06-01",promotionDate:"2023-05-01",retirementDate:"2047-02-20",employmentType:"Regular",mobile:"03000000003",posting:"Lahore District Office",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
   {serviceNo:"10004",cnic:"33100-4444444-7",name:"Engr. Sana Bilal",designation:"Emergency Officer",cadre:"Engineer",discipline:"Mechanical",bps:"17",unitType:"District",unitCode:"FSD-02",district:"Faisalabad",dob:"1992-09-11",gender:"Female",bloodGroup:"AB+",height:"5'6\"",medicalFitness:"Fit for Duty",joiningDate:"2017-08-15",promotionDate:"",retirementDate:"2052-09-11",employmentType:"Contract",mobile:"03000000004",posting:"Faisalabad",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
-  {serviceNo:"10005",cnic:"36302-5555555-9",name:"Bilal Hussain",designation:"EMT",cadre:"Emergency",discipline:"Operations",bps:"11",unitType:"District",unitCode:"LHR-01",district:"Lahore",dob:"1997-04-02",gender:"Male",bloodGroup:"O-",height:"5'9\"",medicalFitness:"Fit for Duty",joiningDate:"2021-02-01",promotionDate:"",retirementDate:"2057-04-02",employmentType:"Regular",mobile:"03000000005",posting:"Lahore Station 1",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
-  {serviceNo:"10006",cnic:"37405-6666666-1",name:"Kamran Ali",designation:"FDR",cadre:"Emergency",discipline:"Operations",bps:"11",unitType:"District",unitCode:"RWP-03",district:"Rawalpindi",dob:"1996-11-18",gender:"Male",bloodGroup:"B-",height:"5'11\"",medicalFitness:"Fit for Duty",joiningDate:"2020-10-12",promotionDate:"",retirementDate:"2056-11-18",employmentType:"Regular",mobile:"03000000006",posting:"Rawalpindi Fire Wing",status:"Active",deathDate:"",deathNotes:"",photoUrl:""},
   {serviceNo:"10007",cnic:"34101-7777777-3",name:"Nadeem Akhtar",designation:"Driver",cadre:"Emergency",discipline:"Mechanical",bps:"7",unitType:"District",unitCode:"GRW-01",district:"Gujranwala",dob:"1993-01-25",gender:"Male",bloodGroup:"A-",height:"5'8\"",medicalFitness:"Fit for Duty",joiningDate:"2018-05-20",promotionDate:"",retirementDate:"2053-01-25",employmentType:"Regular",mobile:"03000000007",posting:"Gujranwala Fleet",status:"Active",deathDate:"",deathNotes:"",photoUrl:""}
 ];
 
@@ -997,16 +1006,17 @@ function dedupeAttendanceLogs(logsObj){
 function buildDefaultAttendance(){
   const months = ["01","02","03","04","05","06","07","08","09","10","11","12"];
   const logs = {};
-  const svcs = sample.map(s => s.serviceNo);
   ["2025","2026"].forEach((yr, yrIdx) => {
-    svcs.forEach((svc, sIdx) => {
+    sample.forEach((emp, sIdx) => {
+      const svc = emp.serviceNo;
       logs[svc] = [];
+      if(svc === "10006") return;
       months.forEach((m, mIdx) => {
-        const shift = (mIdx + sIdx + yrIdx) % 3;
-        const p = 17 + (shift === 0 ? 1 : 0);
-        const l = 2 + (shift === 1 ? 1 : 0);
-        const a = sIdx % 2;
-        const o = 4;
+        const isAli = svc === "10001" && yr === "2026";
+        const p = isAli ? (mIdx === 11 ? 26 : 22) : (17 + ((mIdx + sIdx + yrIdx) % 2));
+        const l = isAli ? 2 : (2 + ((mIdx + sIdx) % 2));
+        const a = isAli ? 1 : (sIdx % 2);
+        const o = isAli ? 0 : 4;
         for(let i=0;i<p;i++) logs[svc].push({date:`${yr}-${m}-${String((i%20)+1).padStart(2,"0")}`,status:"Present",note:"Duty roster"});
         for(let i=0;i<l;i++) logs[svc].push({date:`${yr}-${m}-${String(21+(i%2)).padStart(2,"0")}`,status:"Leave",note:"Approved leave"});
         for(let i=0;i<a;i++) logs[svc].push({date:`${yr}-${m}-${String(23+(i%2)).padStart(2,"0")}`,status:"Absent",note:"Unplanned absence"});
@@ -1602,11 +1612,10 @@ function render(){
       const unitSummary = `${e.unitType} • ${e.unitCode}`;
       const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent} • O:${c.off}`;
 
-      [e.serviceNo, e.cnic || "-"].forEach(val => {
-        const td = document.createElement("td"); td.textContent = val; row.appendChild(td);
-      });
+      const tdCode = document.createElement("td"); tdCode.className = "col-code"; tdCode.textContent = e.serviceNo || "-";
+      const tdCnic = document.createElement("td"); tdCnic.className = "col-cnic"; tdCnic.textContent = e.cnic || "-";
 
-      const tdName = document.createElement("td");
+      const tdName = document.createElement("td"); tdName.className = "col-name";
       const nameBtn = document.createElement("button");
       nameBtn.type = "button";
       nameBtn.className = "name-link";
@@ -1614,17 +1623,25 @@ function render(){
       nameBtn.title = "Open complete 1-page track record";
       nameBtn.onclick = () => openEmployeeSummary(e.serviceNo);
       tdName.appendChild(nameBtn);
-      row.appendChild(tdName);
 
-      [desigSummary, e.joiningDate || "-", e.bps, unitSummary, e.district, attSummary, e.status].forEach(val => {
-        const td = document.createElement("td"); td.textContent = val || "-"; row.appendChild(td);
-      });
+      const tdDesig = document.createElement("td"); tdDesig.className = "col-desig"; tdDesig.textContent = desigSummary;
+      const tdJoin = document.createElement("td"); tdJoin.className = "col-joining"; tdJoin.textContent = e.joiningDate || "-";
+      const tdBps = document.createElement("td"); tdBps.className = "col-bps"; tdBps.textContent = e.bps || "-";
+      const tdUnit = document.createElement("td"); tdUnit.className = "col-unit"; tdUnit.textContent = unitSummary;
+      const tdDist = document.createElement("td"); tdDist.className = "col-district"; tdDist.textContent = e.district || "-";
+      const tdAtt = document.createElement("td"); tdAtt.className = "col-att"; tdAtt.textContent = attSummary;
+      const tdStatus = document.createElement("td"); tdStatus.className = "col-status"; tdStatus.textContent = e.status || "-";
 
       const actions = document.createElement("td");
-      const view = document.createElement("button"); view.textContent = "View"; view.className = "view"; view.onclick = () => openEmployeeSummary(e.serviceNo);
-      const edit = document.createElement("button"); edit.textContent = "Edit"; edit.className = "edit"; edit.onclick = () => editEmployee(e.serviceNo);
-      const del = document.createElement("button"); del.textContent = "Delete"; del.className = "delete"; del.onclick = () => deleteEmployee(e.serviceNo);
-      actions.append(view,edit,del); row.appendChild(actions); table.appendChild(row);
+      const wrap = document.createElement("div"); wrap.className = "row-actions";
+      const view = document.createElement("button"); view.type = "button"; view.textContent = "View"; view.className = "view"; view.onclick = () => openEmployeeSummary(e.serviceNo);
+      const edit = document.createElement("button"); edit.type = "button"; edit.textContent = "Edit"; edit.className = "edit"; edit.onclick = () => editEmployee(e.serviceNo);
+      const del = document.createElement("button"); del.type = "button"; del.textContent = "Delete"; del.className = "delete"; del.onclick = () => deleteEmployee(e.serviceNo);
+      wrap.append(view, edit, del);
+      actions.appendChild(wrap);
+
+      row.append(tdCode, tdCnic, tdName, tdDesig, tdJoin, tdBps, tdUnit, tdDist, tdAtt, tdStatus, actions);
+      table.appendChild(row);
     });
   }
   renderAnalytics(filtered);
