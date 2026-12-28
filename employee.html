@@ -44,7 +44,7 @@ html,body{margin:0;background:radial-gradient(circle at 72% 8%,rgba(255,90,31,.1
 .main-area{min-width:0;display:flex;flex-direction:column}
 header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);border-bottom:1px solid var(--border);padding:12px 20px;position:sticky;top:0;z-index:50;backdrop-filter:blur(10px)}
 .header-inner{max-width:1280px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.header-title{flex:1;text-align:center;margin:0;font-size:21px;font-weight:700;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
+.header-title{flex:1;text-align:center;margin:0;font-size:22px;font-weight:800;line-height:1.2;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.01em}
 .logo-slot{width:54px;height:54px;border-radius:12px;background:#fff;border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;box-shadow:0 0 18px rgba(255,90,31,.18)}
 .logo-slot img{width:100%;height:100%;object-fit:contain;padding:3px}
 .logo-fallback{font-size:10px;font-weight:800;color:#075b36;text-align:center;line-height:1.15;padding:3px}
@@ -64,16 +64,16 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .badge-off{background:rgba(56,189,248,.18);color:#7dd3fc}
 .badge-ember{background:rgba(255,90,31,.22);color:#ffb480}
 
-/* Analytics Grid */
-.analytics-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.period-tabs{display:flex;gap:6px;flex-wrap:wrap}
-.period-btn{background:#18120f;color:#e7d9cf;border:1px solid var(--border);padding:7px 13px;border-radius:999px;font-size:12.5px;margin:0}
+/* Analytics & Found Employees */
+.analytics-toolbar{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:16px}
+.period-tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.period-btn{background:#18120f;color:#e7d9cf;border:1px solid var(--border);padding:7px 14px;border-radius:999px;font-size:12.5px;margin:0}
 .period-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
 .analytics-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;align-items:end;margin-bottom:12px}
 .analytics-field{display:flex;flex-direction:column;position:relative}
 .analytics-field label{font-size:11px;font-weight:700;color:#e8dcd3;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .analytics-controls select,.analytics-controls input{width:100%;padding:8px 10px;font-size:13px}
-.analytics-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;padding:10px 12px;border-radius:12px;background:#15100d;border:1px solid var(--border)}
+.analytics-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;padding:10px 14px;border-radius:12px;background:#15100d;border:1px solid var(--border)}
 .analytics-scope-note{font-size:12.5px;color:#d6cbc3}
 
 /* Multi-select ticked dropdown */
@@ -92,7 +92,7 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .analytics-stack{display:flex;flex-direction:column;gap:12px}
 .sub-card{background:#15100d;border:1px solid var(--border);border-radius:14px;padding:12px 14px}
 .sub-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
-.sub-card-title{margin:0;font-size:13.5px;font-weight:700;color:#fff}
+.sub-card-title{margin:0;font-size:14px;font-weight:800;color:#fff;letter-spacing:.01em}
 .legend-row{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
 .legend-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:middle}
 
@@ -108,9 +108,16 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .gauge-metric strong{display:block;font-size:12.5px;color:#fff}
 .gauge-metric span{font-size:10px;color:var(--muted)}
 
-.panel{background:linear-gradient(180deg,rgba(255,106,36,.06),transparent 28%),var(--panel);padding:18px;border-radius:16px;margin-bottom:18px;border:1px solid var(--border);box-shadow:var(--glow)}
-h3{color:#fff;margin-top:0;font-size:17px;font-weight:700}
-h4{color:#ffb37c;margin:14px 0 8px;font-weight:700}
+.panel{background:linear-gradient(180deg,rgba(255,106,36,.06),transparent 28%),var(--panel);padding:20px;border-radius:16px;margin-bottom:18px;border:1px solid var(--border);box-shadow:var(--glow)}
+.panel > h3{color:#fff;margin:0 0 14px;font-size:19px;font-weight:800;text-align:center;letter-spacing:.02em}
+h4{color:#ffb37c;margin:14px 0 8px;font-weight:800}
+
+.results-section{margin-top:16px;padding-top:16px;border-top:1px solid var(--border)}
+.results-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.results-title-wrap{flex:1 1 100%;text-align:center}
+.results-title{margin:0;font-size:18px;font-weight:800;color:#fff;letter-spacing:.02em}
+.results-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;width:100%;font-size:12.5px;color:var(--muted)}
+.results-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .form-grid .full{grid-column:1 / -1}
@@ -131,29 +138,14 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,90,31,.28
 }
 .name-link:hover{color:#fff;transform:none;box-shadow:none}
 
-.records-meta-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
-.backup-stamp{font-size:12px;color:var(--muted)}
-.toolbar{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;overflow-x:auto;padding-bottom:4px;margin-bottom:12px}
-.toolbar button{margin:0;white-space:nowrap;flex-shrink:0}
-
-.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0 4px}
-.filter-grid label{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.filter-grid select,.filter-grid input{padding:9px 10px;font-size:13.5px}
-.extra-filters{margin-top:10px}
-
-.bulk-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr)) auto;gap:8px;align-items:end;margin-top:12px;padding:10px 12px;border-radius:12px;background:#15100d;border:1px solid var(--border)}
-.bulk-bar label{font-size:11px;font-weight:700;color:#e8dcd3;text-transform:uppercase;letter-spacing:.04em}
-.bulk-bar input,.bulk-bar select{padding:8px 10px;font-size:13px}
-.bulk-bar button{margin:0;white-space:nowrap}
-
-.tab-btn{background:#17110e;color:#e7d9cf;border:1px solid var(--border);font-weight:600}
+.tab-btn{background:#17110e;color:#e7d9cf;border:1px solid var(--border);font-weight:700}
 .tab-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
 
 /* Found Employees Table */
-.table-box{overflow-x:auto;background:#120d0a;padding:0;border-radius:14px;margin-top:14px;border:1px solid rgba(255,112,38,.28)}
+.table-box{overflow-x:auto;background:#120d0a;padding:0;border-radius:14px;border:1px solid rgba(255,112,38,.28)}
 table{border-collapse:collapse;width:100%;min-width:980px}
-th,td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top;font-size:13.5px;line-height:1.35}
-th{background:#1b120d;color:#e89b5c;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+th,td{padding:13px 12px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top;font-size:13.5px;line-height:1.35}
+th{background:#1b120d;color:#e89b5c;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
 tbody tr:last-child td{border-bottom:0}
 tr:hover td{background:rgba(255,90,31,.04)}
 .col-code,.col-cnic,.col-bps,.col-joining,.col-district,.col-status{white-space:nowrap}
@@ -178,7 +170,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .modal.wide{max-width:1080px;z-index:1020}
 .modal-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:12px}
 .modal-actions{display:flex;gap:6px;flex-wrap:wrap}
-.tab-bar{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 16px;border-bottom:1px solid var(--border);padding-bottom:10px}
+.tab-bar{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:12px 0 16px;border-bottom:1px solid var(--border);padding-bottom:10px}
 .profile-top{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:#17110e;padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:12px}
 .avatar-box{width:80px;height:80px;border-radius:12px;background:rgba(255,90,31,.18);border:1px solid var(--border-strong);display:flex;align-items:center;justify-content:center;overflow:hidden;font-weight:700;color:#ffb480;font-size:22px;flex-shrink:0}
 .avatar-box img{width:100%;height:100%;object-fit:cover}
@@ -189,7 +181,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .dossier-section{margin-top:14px;padding-top:12px;border-top:1px solid var(--border)}
 .dossier-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .dossier-card{background:#17110e;border:1px solid rgba(255,255,255,.08);border-radius:10px;padding:10px 12px}
-.dossier-card h5{margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#ffb480}
+.dossier-card h5{margin:0 0 6px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:#ffb480;text-align:center}
 .dossier-card ul{margin:0;padding-left:16px;font-size:12.5px;color:#e7d9cf}
 .dossier-card li{margin-bottom:4px}
 .history-list{list-style:none;padding:0;margin:0 0 14px}
@@ -215,7 +207,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .summary-banner{display:none;align-items:center;justify-content:space-between;gap:10px;border-bottom:2px solid #075b36;padding-bottom:8px;margin-bottom:10px}
 .summary-banner .logo-slot{width:48px;height:48px;border-color:#c5dacd;box-shadow:none}
 .summary-center{flex:1;text-align:center}
-.summary-dept-title{margin:0;color:#075b36;font-size:14px;font-weight:700;white-space:nowrap}
+.summary-dept-title{margin:0;color:#075b36;font-size:14px;font-weight:800;white-space:nowrap}
 .summary-meta{font-size:10.5px;color:#526059;margin-top:2px}
 .print-att-totals{display:none;margin-top:8px}
 
@@ -227,7 +219,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   .logo-slot{width:46px;height:46px}
 }
 @media (max-width:860px){
-  .entry-form,.log-controls,.bulk-bar{grid-template-columns:1fr}
+  .entry-form,.log-controls{grid-template-columns:1fr}
 }
 
 /* 1-Page Print Summary */
@@ -374,10 +366,10 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
       </div>
 
-      <!-- Single Attendance & Leave Record Panel -->
+      <!-- Unified Attendance & Leave Record + Found Employees List -->
       <div class="panel" id="section-analytics">
         <div class="analytics-toolbar">
-          <h3 style="margin:0">Attendance &amp; Leave Record</h3>
+          <h3>Attendance &amp; Leave Record</h3>
 
           <div class="period-tabs" role="tablist" aria-label="Attendance timeframe">
             <button type="button" class="period-btn active" data-period="monthly">Monthly</button>
@@ -388,8 +380,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 
         <div class="analytics-controls">
           <div class="analytics-field">
-            <label for="analyticsCodeOrCnic">Employee Code or CNIC</label>
-            <input id="analyticsCodeOrCnic" placeholder="e.g. 10001 or 35202-...">
+            <label for="analyticsCodeOrCnic">Employee Code, CNIC or Name</label>
+            <input id="analyticsCodeOrCnic" placeholder="e.g. 10001, 35202-..., or EMT">
           </div>
 
           <div class="analytics-field">
@@ -487,7 +479,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
 
         <div class="analytics-actions">
-          <div class="analytics-scope-note" id="analyticsScopeNote">Matched records appear in <strong>Found Employees &amp; Filters</strong> directly below.</div>
+          <div class="analytics-scope-note" id="analyticsScopeNote">Matched records appear directly below the chart.</div>
           <button type="button" id="resetAnalyticsFiltersBtn" class="secondary">Reset Scope (All Units)</button>
         </div>
 
@@ -523,80 +515,51 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Single Found Employees & Filters Section -->
-      <div class="panel" id="section-records">
-        <h3>Found Employees &amp; Filters</h3>
-        <div class="records-meta-row">
-          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-            <p id="totalEmployees" style="margin:0;font-weight:700">Total Employees: 0</p>
-            <span id="recordsScopeHint" style="font-size:12px;color:var(--muted)"></span>
+        <!-- Found Employees Table directly after the chart -->
+        <div class="results-section" id="section-records">
+          <div class="results-header">
+            <div class="results-title-wrap">
+              <h3 class="results-title">Found Employees</h3>
+            </div>
+            <div class="results-meta">
+              <div>
+                <strong id="totalEmployees">Total Employees: 0</strong>
+                <span id="recordsScopeHint" style="margin-left:8px"></span>
+              </div>
+              <span id="lastBackupStamp">Last backup: Never</span>
+            </div>
+            <div class="results-actions">
+              <button type="button" id="openMatchedSummaryBtn" class="view" hidden>Open 1-Page Summary</button>
+              <button type="button" id="exportCsvBtn" class="secondary">Export CSV</button>
+              <button type="button" id="exportAttendanceCsvBtn" class="secondary">Attendance CSV</button>
+              <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
+              <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
+              <button type="button" id="resetSampleBtn" class="delete">Reset Sample</button>
+              <input id="importJsonFile" type="file" accept="application/json,.json" hidden>
+            </div>
           </div>
-          <span class="backup-stamp" id="lastBackupStamp">Last backup: Never</span>
-        </div>
 
-        <div class="toolbar">
-          <button type="button" id="openMatchedSummaryBtn" class="view" hidden>Open 1-Page Summary</button>
-          <button type="button" id="exportCsvBtn" class="secondary">Export CSV</button>
-          <button type="button" id="exportAttendanceCsvBtn" class="secondary">Attendance CSV</button>
-          <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
-          <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
-          <button type="button" id="resetSampleBtn" class="delete">Reset Sample</button>
-          <button type="button" id="clearFiltersBtn" class="secondary">Clear Filters</button>
-          <button type="button" id="toggleExtraFiltersBtn" class="secondary" aria-expanded="false">More Filters</button>
-          <input id="importJsonFile" type="file" accept="application/json,.json" hidden>
-        </div>
-
-        <input id="searchBox" placeholder="Search name, code, CNIC, designation, cadre, discipline, district, or joining date...">
-
-        <div class="filter-grid">
-          <div><label for="filterDesignation">Designation</label><input id="filterDesignation" list="designationsList" placeholder="e.g. Director General, EMT, FDR, Driver"></div>
-          <div><label for="filterJoiningFrom">Joining From</label><input id="filterJoiningFrom" type="date"></div>
-          <div><label for="filterJoiningTo">Joining To</label><input id="filterJoiningTo" type="date"></div>
-        </div>
-
-        <div class="filter-grid extra-filters" id="extraFiltersPanel" hidden>
-          <div><label for="filterEducation">Same Education</label><select id="filterEducation"><option value="">All Education</option></select></div>
-          <div><label for="filterHeight">Same Height</label><select id="filterHeight"><option value="">All Heights</option></select></div>
-          <div><label for="filterJoining">Same Joining Date</label><select id="filterJoining"><option value="">All Joining Dates</option></select></div>
-          <div><label for="filterPromotion">Same Promotion Date</label><select id="filterPromotion"><option value="">All Promotion Dates</option></select></div>
-        </div>
-
-        <div class="bulk-bar">
-          <div><label for="bulkAttDate">Bulk Attendance Date</label><input id="bulkAttDate" type="date"></div>
-          <div>
-            <label for="bulkAttStatus">Status for Filtered</label>
-            <select id="bulkAttStatus">
-              <option value="Present">Present</option>
-              <option value="Leave">On Leave</option>
-              <option value="Absent">Absent</option>
-              <option value="Off">Days Off</option>
-            </select>
+          <div class="table-box">
+            <table>
+              <thead>
+                <tr>
+                  <th>CODE</th>
+                  <th>CNIC</th>
+                  <th>NAME</th>
+                  <th>DESIGNATION / CADRE</th>
+                  <th>JOINING</th>
+                  <th>BPS</th>
+                  <th>UNIT / CODE</th>
+                  <th>DISTRICT</th>
+                  <th>ATTENDANCE TOTALS</th>
+                  <th>STATUS</th>
+                  <th>ACTIONS</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTable"></tbody>
+            </table>
           </div>
-          <div><label for="bulkAttNote">Bulk Remarks</label><input id="bulkAttNote" placeholder="e.g. Shift roster / Drill"></div>
-          <button type="button" id="applyBulkAttBtn" class="view">Mark Filtered</button>
-        </div>
-
-        <div class="table-box">
-          <table>
-            <thead>
-              <tr>
-                <th>CODE</th>
-                <th>CNIC</th>
-                <th>NAME</th>
-                <th>DESIGNATION / CADRE</th>
-                <th>JOINING</th>
-                <th>BPS</th>
-                <th>UNIT / CODE</th>
-                <th>DISTRICT</th>
-                <th>ATTENDANCE TOTALS</th>
-                <th>STATUS</th>
-                <th>ACTIONS</th>
-              </tr>
-            </thead>
-            <tbody id="employeeTable"></tbody>
-          </table>
         </div>
       </div>
 
@@ -690,7 +653,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <div class="modal-header">
-      <h3 id="modalTitle" style="margin:0">Employee Profile</h3>
+      <h3 id="modalTitle" style="margin:0;font-weight:800">Employee Profile</h3>
       <div class="modal-actions">
         <button type="button" id="printSummaryBtn">Print 1-Page Summary</button>
         <button type="button" id="closeModalBtn" class="secondary">Close</button>
@@ -803,7 +766,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <div class="profile-item"><label class="profile-label" for="leaveBalance">Leave Balance (Demo)</label><input id="leaveBalance"></div>
         <div class="profile-item"><label class="profile-label" for="attendanceNote">Attendance Note</label><input id="attendanceNote"></div>
       </div>
-      <div class="toolbar">
+      <div class="results-actions" style="margin-bottom:12px">
         <button type="button" id="saveLeaveBtn">Save Attendance &amp; Leave</button>
         <button type="button" id="openFullLogBtn" class="secondary">Open Employee Daily Log</button>
         <span id="leaveSavedMsg" style="color:#86efac;font-size:13px;"></span>
@@ -838,7 +801,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   <div class="modal wide">
     <div class="modal-header">
       <div>
-        <h3 id="logModalTitle" style="margin:0">Employee Attendance Log</h3>
+        <h3 id="logModalTitle" style="margin:0;font-weight:800">Employee Attendance Log</h3>
         <div id="logModalSub" style="font-size:12.5px;color:var(--muted);margin-top:2px"></div>
       </div>
       <div class="modal-actions">
@@ -1088,15 +1051,6 @@ document.getElementById("cnic").addEventListener("input", function(){
   this.value = formatCnic(this.value);
 });
 
-const extraPanel = document.getElementById("extraFiltersPanel");
-const toggleExtraBtn = document.getElementById("toggleExtraFiltersBtn");
-toggleExtraBtn.onclick = () => {
-  const nextHidden = !extraPanel.hidden;
-  extraPanel.hidden = nextHidden;
-  toggleExtraBtn.setAttribute("aria-expanded", String(!nextHidden));
-  toggleExtraBtn.textContent = nextHidden ? "More Filters" : "Less Filters";
-};
-
 function getSelectedUnitTypes(){ return [...document.querySelectorAll(".unit-cb:checked")].map(cb => cb.value); }
 function setSelectedUnitTypes(values){
   const set = new Set(values);
@@ -1160,13 +1114,6 @@ function saveAttendance(){
   localStorage.setItem(attendanceKey, JSON.stringify(attendanceLogs));
 }
 
-function clearFilters(){
-  document.getElementById("searchBox").value = "";
-  document.getElementById("filterDesignation").value = "";
-  document.getElementById("filterJoiningFrom").value = "";
-  document.getElementById("filterJoiningTo").value = "";
-  ["filterEducation","filterHeight","filterJoining","filterPromotion"].forEach(id => document.getElementById(id).value = "");
-}
 function resetFormState(){
   editing = null; uploadedPhotoData = "";
   document.getElementById("employeeForm").reset();
@@ -1195,10 +1142,10 @@ function resetToSample(){
   employees.forEach(emp => {
     if(emp.posting) serviceHistory[emp.serviceNo] = [{date: emp.joiningDate || new Date().toISOString().slice(0,10), type:"Posting", note:`Initial posting at ${emp.posting}`}];
   });
-  saveRecords(); saveHistory(); saveExtras(); saveAttendance(); resetFormState(); clearFilters();
+  saveRecords(); saveHistory(); saveExtras(); saveAttendance(); resetFormState();
   document.getElementById("profileModal").classList.remove("open");
   document.getElementById("attendanceLogModal").classList.remove("open");
-  activeProfileServiceNo = null; resetAnalyticsScope(); populateFilterOptions(); render();
+  activeProfileServiceNo = null; resetAnalyticsScope(); render();
 }
 document.getElementById("resetSampleBtn").onclick = resetToSample;
 document.getElementById("sideResetBtn").onclick = resetToSample;
@@ -1269,7 +1216,7 @@ importInput.onchange = function(){
       serviceHistory = (parsed.serviceHistory && typeof parsed.serviceHistory === "object") ? parsed.serviceHistory : {};
       profileExtras = (parsed.profileExtras && typeof parsed.profileExtras === "object") ? parsed.profileExtras : {};
       attendanceLogs = dedupeAttendanceLogs(parsed.attendanceLogs || buildDefaultAttendance());
-      saveRecords(); saveHistory(); saveExtras(); saveAttendance(); populateFilterOptions(); render();
+      saveRecords(); saveHistory(); saveExtras(); saveAttendance(); render();
     }catch(e){ alert("Could not read JSON file."); }
     finally{ importInput.value = ""; }
   };
@@ -1303,63 +1250,30 @@ function getAnalyticsOpts(){
   };
 }
 
-function getTableOpts(){
-  return {
-    search: document.getElementById("searchBox").value.trim().toLowerCase(),
-    designation: document.getElementById("filterDesignation").value.trim().toLowerCase(),
-    joiningFrom: document.getElementById("filterJoiningFrom").value,
-    joiningTo: document.getElementById("filterJoiningTo").value,
-    education: document.getElementById("filterEducation").value,
-    height: document.getElementById("filterHeight").value,
-    joining: document.getElementById("filterJoining").value,
-    promotion: document.getElementById("filterPromotion").value
-  };
-}
-
-function matchesEmployeeFilters(e, opts, tableOpts){
-  if(opts){
-    if(!opts.unitTypes.length || !opts.unitTypes.includes(e.unitType)) return false;
-    if(opts.district !== "ALL" && (e.district || "").toLowerCase() !== opts.district.toLowerCase()) return false;
-    if(!matchesDesignationBucket(e.designation, opts.designation)) return false;
-    if(opts.gender !== "ALL" && (e.gender || "") !== opts.gender) return false;
-    if(opts.cadre !== "ALL" && e.cadre !== opts.cadre) return false;
-    if(opts.discipline !== "ALL" && (e.discipline || "").toLowerCase() !== opts.discipline.toLowerCase()) return false;
-    if(opts.joiningFrom && (!e.joiningDate || e.joiningDate < opts.joiningFrom)) return false;
-    if(opts.joiningTo && (!e.joiningDate || e.joiningDate > opts.joiningTo)) return false;
-    if(opts.codeOrCnic){
-      const q = opts.codeOrCnic.toLowerCase();
-      const qDigits = digitsOnly(q);
-      const svcMatch = (e.serviceNo || "").toLowerCase().includes(q);
-      const cnicMatch = (e.cnic || "").toLowerCase().includes(q) || (qDigits.length >= 4 && digitsOnly(e.cnic).includes(qDigits));
-      if(!svcMatch && !cnicMatch) return false;
-    }
-  }
-  if(tableOpts){
-    const ex = getExtras(e.serviceNo);
-    if(tableOpts.search){
-      const hay = Object.values(e).concat(ex.educationInfo||"",ex.coursesDone||"",e.medicalFitness||"",e.retirementDate||"",e.deathDate||"",e.deathNotes||"");
-      if(!hay.some(v => String(v||"").toLowerCase().includes(tableOpts.search))) return false;
-    }
-    if(tableOpts.designation){
-      const desigLower = (e.designation || "").toLowerCase();
-      const bucketMatch = Object.keys(DESIGNATION_BUCKETS).some(b =>
-        (tableOpts.designation.includes(b.toLowerCase()) || b.toLowerCase().includes(tableOpts.designation)) && matchesDesignationBucket(e.designation, b)
-      );
-      if(!desigLower.includes(tableOpts.designation) && !bucketMatch) return false;
-    }
-    if(tableOpts.joiningFrom && (!e.joiningDate || e.joiningDate < tableOpts.joiningFrom)) return false;
-    if(tableOpts.joiningTo && (!e.joiningDate || e.joiningDate > tableOpts.joiningTo)) return false;
-    if(tableOpts.education && (ex.educationInfo||"").trim() !== tableOpts.education) return false;
-    if(tableOpts.height && (e.height||"").trim() !== tableOpts.height) return false;
-    if(tableOpts.joining && (e.joiningDate||"").trim() !== tableOpts.joining) return false;
-    if(tableOpts.promotion && (e.promotionDate||"").trim() !== tableOpts.promotion) return false;
+function matchesEmployeeFilters(e, opts){
+  if(!opts) return true;
+  if(!opts.unitTypes.length || !opts.unitTypes.includes(e.unitType)) return false;
+  if(opts.district !== "ALL" && (e.district || "").toLowerCase() !== opts.district.toLowerCase()) return false;
+  if(!matchesDesignationBucket(e.designation, opts.designation)) return false;
+  if(opts.gender !== "ALL" && (e.gender || "") !== opts.gender) return false;
+  if(opts.cadre !== "ALL" && e.cadre !== opts.cadre) return false;
+  if(opts.discipline !== "ALL" && (e.discipline || "").toLowerCase() !== opts.discipline.toLowerCase()) return false;
+  if(opts.joiningFrom && (!e.joiningDate || e.joiningDate < opts.joiningFrom)) return false;
+  if(opts.joiningTo && (!e.joiningDate || e.joiningDate > opts.joiningTo)) return false;
+  if(opts.codeOrCnic){
+    const q = opts.codeOrCnic.toLowerCase();
+    const qDigits = digitsOnly(q);
+    const svcMatch = (e.serviceNo || "").toLowerCase().includes(q);
+    const cnicMatch = (e.cnic || "").toLowerCase().includes(q) || (qDigits.length >= 4 && digitsOnly(e.cnic).includes(qDigits));
+    const textMatch = `${e.name || ""} ${e.designation || ""} ${e.unitCode || ""} ${e.district || ""}`.toLowerCase().includes(q);
+    if(!svcMatch && !cnicMatch && !textMatch) return false;
   }
   return true;
 }
 
 function getScopedEmployees(){
   const opts = getAnalyticsOpts();
-  return employees.filter(e => matchesEmployeeFilters(e, opts, null));
+  return employees.filter(e => matchesEmployeeFilters(e, opts));
 }
 
 function getBuckets(period){
@@ -1439,7 +1353,7 @@ function renderAnalytics(foundList){
 
   const count = (foundList || scopedEmps).length;
   document.getElementById("analyticsScopeNote").innerHTML =
-    `<strong>${count}</strong> employee record${count === 1 ? "" : "s"} matched — shown in <strong>Found Employees &amp; Filters</strong> directly below.`;
+    `<strong>${count}</strong> employee record${count === 1 ? "" : "s"} matched — listed directly below the chart.`;
 
   const maxVal = Math.max(1, ...series.map(s => s.total));
   const w = 620, h = 190, padL = 36, padB = 26, padT = 10;
@@ -1518,26 +1432,6 @@ document.querySelectorAll(".period-btn").forEach(btn => {
 });
 document.getElementById("analyticsYear").onchange = render;
 document.getElementById("resetAnalyticsFiltersBtn").onclick = resetAnalyticsScope;
-
-document.getElementById("applyBulkAttBtn").onclick = () => {
-  const date = document.getElementById("bulkAttDate").value;
-  const status = document.getElementById("bulkAttStatus").value;
-  const note = document.getElementById("bulkAttNote").value.trim() || "Bulk roster entry";
-  if(!date) return alert("Select a date for bulk attendance.");
-  const targets = lastFilteredEmployees;
-  if(!targets.length) return alert("No filtered employees to mark.");
-  if(!confirm(`Mark ${targets.length} filtered employee(s) as ${STATUS_LABELS[status] || status} on ${date}?`)) return;
-  targets.forEach(emp => {
-    attendanceLogs[emp.serviceNo] = attendanceLogs[emp.serviceNo] || [];
-    const idx = attendanceLogs[emp.serviceNo].findIndex(x => x.date === date && x.status === status);
-    if(idx >= 0) attendanceLogs[emp.serviceNo][idx] = { date, status, note };
-    else attendanceLogs[emp.serviceNo].push({ date, status, note });
-  });
-  saveAttendance();
-  render();
-  if(activeProfileServiceNo) renderProfileAttendanceTotals(activeProfileServiceNo);
-  alert(`Updated attendance for ${targets.length} employee(s).`);
-};
 
 function openCompleteLog(explicitServiceNos){
   logScopeServiceNos = Array.isArray(explicitServiceNos) ? explicitServiceNos : null;
@@ -1656,35 +1550,13 @@ function setActiveTab(tabName){
   document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabName));
   document.querySelectorAll(".tab-panel").forEach(panel => panel.hidden = panel.id !== "tab-" + tabName);
 }
-function syncSelectOptions(selectId, values, placeholder){
-  const select = document.getElementById(selectId), current = select.value;
-  select.replaceChildren();
-  const base = document.createElement("option"); base.value = ""; base.textContent = placeholder; select.appendChild(base);
-  values.forEach(v => { const o = document.createElement("option"); o.value = v; o.textContent = v; select.appendChild(o); });
-  select.value = values.includes(current) ? current : "";
-}
-function populateFilterOptions(){
-  const edu = new Set(), h = new Set(), j = new Set(), p = new Set();
-  employees.forEach(e => {
-    const eInfo = (getExtras(e.serviceNo).educationInfo || "").trim();
-    if(eInfo) edu.add(eInfo);
-    if(e.height) h.add(e.height.trim());
-    if(e.joiningDate) j.add(e.joiningDate.trim());
-    if(e.promotionDate) p.add(e.promotionDate.trim());
-  });
-  syncSelectOptions("filterEducation", [...edu].sort(), "All Education");
-  syncSelectOptions("filterHeight", [...h].sort(), "All Heights");
-  syncSelectOptions("filterJoining", [...j].sort(), "All Joining Dates");
-  syncSelectOptions("filterPromotion", [...p].sort(), "All Promotion Dates");
-}
 function render(){
   const table = document.getElementById("employeeTable");
   const opts = getAnalyticsOpts();
-  const tableOpts = getTableOpts();
   const year = document.getElementById("analyticsYear").value || "2026";
   table.replaceChildren();
 
-  const filtered = employees.filter(e => matchesEmployeeFilters(e, opts, tableOpts));
+  const filtered = employees.filter(e => matchesEmployeeFilters(e, opts));
   lastFilteredEmployees = filtered;
 
   const summaryBtn = document.getElementById("openMatchedSummaryBtn");
@@ -1699,11 +1571,11 @@ function render(){
 
   const hasScope = opts.unitTypes.length < 3 || opts.codeOrCnic || opts.district !== "ALL" || opts.designation !== "ALL" || opts.gender !== "ALL" || opts.cadre !== "ALL" || opts.discipline !== "ALL" || opts.joiningFrom || opts.joiningTo;
   document.getElementById("totalEmployees").textContent = `Total Employees: ${employees.length} (Showing: ${filtered.length})`;
-  document.getElementById("recordsScopeHint").textContent = hasScope ? "Synced with Attendance & Leave scope" : "Showing all units";
+  document.getElementById("recordsScopeHint").textContent = hasScope ? "Filtered from Attendance & Leave scope" : "Showing all units";
 
   if(!filtered.length){
     const tr = document.createElement("tr");
-    const td = document.createElement("td"); td.colSpan = 11; td.textContent = "No employees match the active scope or search filters.";
+    const td = document.createElement("td"); td.colSpan = 11; td.textContent = "No employees match the active search or scope.";
     tr.appendChild(td); table.appendChild(tr);
   } else {
     filtered.forEach(e => {
@@ -1937,7 +1809,7 @@ document.getElementById("saveEduBtn").onclick = () => {
   const ex = getExtras(activeProfileServiceNo);
   ex.educationInfo = document.getElementById("educationInfo").value.trim();
   ex.coursesDone = document.getElementById("coursesDone").value.trim();
-  saveExtras(); populateFilterOptions(); render(); renderCompleteTrackRecord(activeProfileServiceNo);
+  saveExtras(); render(); renderCompleteTrackRecord(activeProfileServiceNo);
   document.getElementById("eduSavedMsg").textContent = "Saved";
 };
 document.getElementById("attendanceForm").onsubmit = function(e){
@@ -1998,7 +1870,7 @@ document.getElementById("employeeForm").onsubmit = function(e){
     attendanceLogs[record.serviceNo] = attendanceLogs[record.serviceNo] || [];
     if(record.posting) appendHistory(record.serviceNo,{date:record.joiningDate||new Date().toISOString().slice(0,10),type:"Posting",note:`Initial posting at ${record.posting}`});
   }
-  saveRecords(); saveAttendance(); resetFormState(); populateFilterOptions(); render(); alert("Employee record saved successfully.");
+  saveRecords(); saveAttendance(); resetFormState(); render(); alert("Employee record saved successfully.");
 };
 function editEmployee(serviceNo){
   const emp = employees.find(e => e.serviceNo === serviceNo); if(!emp) return;
@@ -2012,20 +1884,16 @@ function deleteEmployee(serviceNo){
   if(!confirm("Delete this employee record?")) return;
   employees = employees.filter(e => e.serviceNo !== serviceNo);
   delete serviceHistory[serviceNo]; delete profileExtras[serviceNo]; delete attendanceLogs[serviceNo];
-  saveRecords(); saveHistory(); saveExtras(); saveAttendance(); populateFilterOptions(); render();
+  saveRecords(); saveHistory(); saveExtras(); saveAttendance(); render();
 }
 document.getElementById("cancelButton").onclick = resetFormState;
-document.getElementById("searchBox").oninput = render;
-["filterDesignation","filterJoiningFrom","filterJoiningTo"].forEach(id => document.getElementById(id).oninput = render);
-["filterEducation","filterHeight","filterJoining","filterPromotion"].forEach(id => document.getElementById(id).onchange = render);
-document.getElementById("clearFiltersBtn").onclick = () => { clearFilters(); render(); };
 
 if(!localStorage.getItem(storageKey)) saveRecords();
 if(!localStorage.getItem(attendanceKey)) saveAttendance();
 loadBackupStamp();
 populatePunjabDistricts();
 updateUnitScopeSummary();
-populateFilterOptions(); render();
+render();
 </script>
 </body>
 </html>
