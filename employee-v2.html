@@ -370,6 +370,18 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .v5-card h4{margin-top:0}
 .v5-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:12px 0}
 .v5-grid>div{min-width:0}.v5-wide{grid-column:1/-1}
+.v8-posting-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:3px 0}
+.v8-posting-panel{min-width:0;border:1px solid #69432f;border-radius:10px;padding:14px;background:#110d0b}
+.v8-posting-panel h4{font-size:15px;text-align:left;margin:0 0 12px;color:#ffbd8f}
+.v8-posting-panel .v8-posting-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.v8-current-value{display:block;box-sizing:border-box;min-height:38px;padding:10px;border-radius:7px;background:#241b15;border:1px solid #443229;color:#f5ede7;overflow-wrap:anywhere;font-size:13px}
+.v8-current-value.v8-unrecorded{color:#b3a398}
+.v8-field-label{display:block;font-size:12px;font-weight:600;color:#bdb0a7;margin-bottom:5px}
+.v8-required-note{margin:0;color:#c8b4a8;font-size:12px}
+#v4OrderMsg:not(:empty){display:block;color:#fcd34d;font-weight:600}
+#v4OrderForm [aria-invalid="true"]{outline:2px solid #fbbf24;outline-offset:1px}
+@media(max-width:900px){.v8-posting-pair{grid-template-columns:1fr}}
+@media(max-width:480px){.v8-posting-panel .v8-posting-fields{grid-template-columns:1fr}}
 .v5-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0}
 .v5-actions button{margin:0}
 .v5-paper{max-width:790px;margin:16px auto;background:#fff;color:#242424;border-radius:5px;padding:clamp(15px,4vw,44px);font-family:Georgia,'Times New Roman',serif;line-height:1.5;overflow-wrap:anywhere}
@@ -721,30 +733,49 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           </div>
           <div class="v5-card">
             <div class="v3-section-title"><h4 id="v5FormTitle">Order Details</h4><button type="button" class="secondary" id="v5NewDraft">Clear Form</button></div>
-            <form id="v4OrderForm" class="v5-grid">
+            <form id="v4OrderForm" class="v5-grid" novalidate>
+              <p class="v5-wide v8-required-note">* Required fields</p>
               <div><label for="v6Mode">Order structure</label><select id="v6Mode"><option value="single">Single employee</option><option value="vice">Vice / reciprocal transfer (2 employees)</option></select></div>
-              <div id="v6ViceSelectBox" hidden><label for="v6ViceEmployee">Select second employee</label><select id="v6ViceEmployee"><option value="">Select second employee</option></select></div>
+              <div id="v6ViceSelectBox" hidden><label for="v6ViceEmployee">Select second employee *</label><select id="v6ViceEmployee"><option value="">Select second employee</option></select></div>
               <div class="v5-wide" id="v6ViceDetails" hidden></div>
               <div><label for="v4Type">Order type</label><select id="v4Type"><option>Administrative transfer</option><option>Transfer on request</option><option>Posting on promotion</option><option>Mutual transfer (individual order)</option><option>Other posting</option></select></div>
-              <div><label for="v4Reference">Order reference</label><input id="v4Reference" required maxlength="120"></div>
-              <div><label for="v4OrderDate">Proposed order issue date</label><input type="date" id="v4OrderDate" required></div>
-              <div><label for="v4EffectiveDate">Effective date</label><input type="date" id="v4EffectiveDate" required></div>
-              <div><label for="v4Authority">Issuing authority (register only)</label><input id="v4Authority" required maxlength="120"></div>
-              <div><label for="v4Unit">Destination unit</label><select id="v4Unit"><option>District</option><option value="HQ">Headquarters</option><option>Academy</option></select></div>
-              <div><label for="v4District">Destination district</label><input id="v4District" list="punjabDistrictsList" required maxlength="100"></div>
-              <div><label for="v4UnitCode">Destination unit code</label><input id="v4UnitCode" required maxlength="30"></div>
-              <div><label for="v4Station">Destination station / office / wing</label><input id="v4Station" required maxlength="150"></div>
-              <div><label for="v4Division">Destination division (optional)</label><input id="v4Division" maxlength="100"></div>
-              <div><label for="v4Tehsil">Destination tehsil (optional)</label><input id="v4Tehsil" maxlength="100"></div>
-              <div class="v5-wide"><label for="v4Reason">Internal transfer reason / remarks (fictional only)</label><textarea id="v4Reason" rows="2" required maxlength="500"></textarea></div>
+              <div><label for="v4Reference">Order reference *</label><input id="v4Reference" required maxlength="120"></div>
+              <div><label for="v4OrderDate">Proposed order issue date *</label><input type="date" id="v4OrderDate" required></div>
+              <div><label for="v4EffectiveDate">Effective date *</label><input type="date" id="v4EffectiveDate" required></div>
+              <div><label for="v4Authority">Issuing authority (register only) *</label><input id="v4Authority" required maxlength="120"></div>
+              <div class="v5-wide v8-posting-pair">
+                <section class="v8-posting-panel" aria-labelledby="v8FromTitle">
+                  <h4 id="v8FromTitle">Transfer From — Current Posting</h4>
+                  <div class="v8-posting-fields">
+                    <div><label for="v8Origin-district" class="v8-field-label">Current district</label><output id="v8Origin-district" class="v8-current-value v8-unrecorded">Select employee</output></div>
+                    <div><label for="v8Origin-unitType" class="v8-field-label">Current unit category</label><output id="v8Origin-unitType" class="v8-current-value v8-unrecorded">Select employee</output></div>
+                    <div><label for="v8Origin-unitCode" class="v8-field-label">Current unit code</label><output id="v8Origin-unitCode" class="v8-current-value v8-unrecorded">Select employee</output></div>
+                    <div><label for="v8Origin-station" class="v8-field-label">Current station / office / wing</label><output id="v8Origin-station" class="v8-current-value v8-unrecorded">Select employee</output></div>
+                    <div><label for="v8Origin-division" class="v8-field-label">Current division</label><output id="v8Origin-division" class="v8-current-value v8-unrecorded">Select employee</output></div>
+                    <div><label for="v8Origin-tehsil" class="v8-field-label">Current tehsil</label><output id="v8Origin-tehsil" class="v8-current-value v8-unrecorded">Select employee</output></div>
+                  </div>
+                </section>
+                <section class="v8-posting-panel" aria-labelledby="v8ToTitle">
+                  <h4 id="v8ToTitle">Transfer To — New Posting</h4>
+                  <div class="v8-posting-fields">
+                    <div><label for="v4District">Destination district *</label><input id="v4District" list="punjabDistrictsList" required maxlength="100"></div>
+                    <div><label for="v4Unit">Destination unit *</label><select id="v4Unit"><option>District</option><option value="HQ">Headquarters</option><option>Academy</option></select></div>
+                    <div><label for="v4UnitCode">Destination unit code *</label><input id="v4UnitCode" required maxlength="30"></div>
+                    <div><label for="v4Station">Destination station / office / wing *</label><input id="v4Station" required maxlength="150"></div>
+                    <div><label for="v4Division">Destination division (optional)</label><input id="v4Division" maxlength="100"></div>
+                    <div><label for="v4Tehsil">Destination tehsil (optional)</label><input id="v4Tehsil" maxlength="100"></div>
+                  </div>
+                </section>
+              </div>
+              <div class="v5-wide"><label for="v4Reason">Internal transfer reason / remarks (fictional only) *</label><textarea id="v4Reason" rows="2" required maxlength="500"></textarea></div>
               <div class="v5-wide v6-vice-fields" id="v6ViceFields" hidden>
                 <h4>Second employee — destination</h4>
                 <p class="v2-note">For a vice transfer, the two recorded assignments are used as destination defaults. Review the exact unit, station and district before saving.</p>
                 <div class="v5-grid">
-                  <div><label for="v6ViceUnit">Unit</label><select id="v6ViceUnit"><option>District</option><option value="HQ">Headquarters</option><option>Academy</option></select></div>
-                  <div><label for="v6ViceDistrict">District</label><input id="v6ViceDistrict" list="punjabDistrictsList" maxlength="100"></div>
-                  <div><label for="v6ViceCode">Unit code</label><input id="v6ViceCode" maxlength="30"></div>
-                  <div><label for="v6ViceStation">Station / office</label><input id="v6ViceStation" maxlength="150"></div>
+                  <div><label for="v6ViceUnit">Unit *</label><select id="v6ViceUnit"><option>District</option><option value="HQ">Headquarters</option><option>Academy</option></select></div>
+                  <div><label for="v6ViceDistrict">District *</label><input id="v6ViceDistrict" list="punjabDistrictsList" maxlength="100"></div>
+                  <div><label for="v6ViceCode">Unit code *</label><input id="v6ViceCode" maxlength="30"></div>
+                  <div><label for="v6ViceStation">Station / office *</label><input id="v6ViceStation" maxlength="150"></div>
                   <div><label for="v6ViceDivision">Division</label><input id="v6ViceDivision" maxlength="100"></div>
                   <div><label for="v6ViceTehsil">Tehsil</label><input id="v6ViceTehsil" maxlength="100"></div>
                   <div class="v5-wide"><label for="v6ViceReason">Second employee remarks (optional)</label><textarea id="v6ViceReason" rows="2" maxlength="500"></textarea></div>
@@ -756,7 +787,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <div class="v5-wide"><label for="v6Forward">Copy forwarding recipients (one per line; leave blank for automatic list)</label><textarea id="v6Forward" rows="5" maxlength="2500" placeholder="Automatically generate recipients based on origin and destination districts"></textarea></div>
               <div><label for="v6ForwardSign">Forwarding officer title (register only)</label><input id="v6ForwardSign" maxlength="120"></div>
               <div class="v5-wide"><label for="v5Directions">Additional reporting instructions (optional)</label><textarea id="v5Directions" rows="2" maxlength="500"></textarea></div>
-              <div class="v5-wide v5-actions"><button type="submit" id="v5PrepareDraft">Save Draft &amp; Preview Order</button><span id="v4OrderMsg" class="v2-note" role="status"></span></div>
+              <div class="v5-wide v5-actions"><button type="submit" id="v5PrepareDraft">Save Draft &amp; Preview Order</button><button type="button" class="secondary" id="v8OpenExisting" hidden>Open existing draft</button><span id="v4OrderMsg" class="v2-note" role="status" aria-live="polite"></span></div>
             </form>
           </div>
         </section>
@@ -2943,7 +2974,7 @@ function v6RefreshVice(){
 function v6SetMode(fill=false){
  const paired=v4El("v6Mode").value==="vice";
  for(const id of ["v6ViceSelectBox","v6ViceDetails","v6ViceFields"])v4El(id).hidden=!paired;
- v4El("v6ViceEmployee").required=paired;v6RefreshVice();const code=v4El("v5Employee").value,vice=findEmployeeByCode(v4El("v6ViceEmployee").value),emp=findEmployeeByCode(code);
+ for(const id of ["v6ViceEmployee","v6ViceDistrict","v6ViceCode","v6ViceStation"])v4El(id).required=paired;v6RefreshVice();const code=v4El("v5Employee").value,vice=findEmployeeByCode(v4El("v6ViceEmployee").value),emp=findEmployeeByCode(code);
  const box=v4El("v6ViceDetails");box.replaceChildren();
  if(paired&&vice&&emp){
   box.append(v3Text("div",vice.name+" • "+vice.serviceNo+" • "+vice.designation+" • "+v4Location(v4Current(vice)),"v2-note"));
@@ -2984,19 +3015,29 @@ function v5RefreshEmployeeList(){
  const list=employees.filter(e=>V4_ELIGIBLE.includes(e.status)&&(e.serviceNo===current||!q||v4Norm([e.serviceNo,e.name,e.designation,e.district].join(" ")).includes(q))).sort((a,b)=>String(a.name||"").localeCompare(String(b.name||"")));
  sel.replaceChildren(new Option("Select employee",""),...list.map(e=>new Option([e.serviceNo,e.name,e.designation,e.district].filter(Boolean).join(" • "),e.serviceNo)));sel.value=list.some(e=>e.serviceNo===current)?current:"";
 }
+function v8ShowOrigin(emp){
+ const cur=emp?v4Current(emp):null;
+ for(const key of ["district","unitType","unitCode","station","division","tehsil"]){
+  const el=v4El("v8Origin-"+key),val=cur?.[key];
+  el.textContent=cur?(val?(key==="unitType"&&val==="HQ"?"Headquarters":val):"Not recorded"):"Select employee";
+  el.classList.toggle("v8-unrecorded",!val);
+ }
+}
 function v5EmployeeDetails(){
- const code=v4El("v5Employee").value,emp=findEmployeeByCode(code),btn=v4El("v5PrepareDraft");
+ const code=v4El("v5Employee").value,emp=findEmployeeByCode(code),btn=v4El("v5PrepareDraft"),existingBtn=v4El("v8OpenExisting");
+ v8ShowOrigin(emp);existingBtn.hidden=true;
  if(!emp){v4El("v5EmployeeDetails").replaceChildren();v4El("v5EmployeeNotice").textContent="Select an active or on-leave employee.";btn.disabled=true;return;}
  const cur=v4Current(emp),d=v5Draft(code),open=v4Open(code);
- v2MetricCards("v5EmployeeDetails",[["Service code",emp.serviceNo],["Employee name",emp.name],["Designation / BPS",[emp.designation,emp.bps?"BPS-"+emp.bps:""].filter(Boolean).join(" • ")],["Cadre",emp.cadre],["Current unit / code",[emp.unitType,emp.unitCode].filter(Boolean).join(" • ")],["Current district",emp.district],["Current station / office",emp.posting],["Current posting since",cur.start||"Not recorded"],["Employment status",emp.status],["Tenure",v4Tenure(cur.start,v2Date())]]);
+ v2MetricCards("v5EmployeeDetails",[["Service code",emp.serviceNo],["Employee name",emp.name],["Designation / BPS",[emp.designation,emp.bps?"BPS-"+emp.bps:""].filter(Boolean).join(" • ")],["Cadre",emp.cadre],["Current posting since",cur.start||"Not recorded"],["Employment status",emp.status],["Tenure",v4Tenure(cur.start,v2Date())]]);
  btn.disabled=!!open||!!(d&&d.id!==v5Editing);
+ if(btn.disabled){existingBtn.hidden=false;existingBtn.textContent=open?"Open existing order":"Open existing draft";existingBtn.onclick=()=>v5Review(code,(open||d).id);}
  const msg=v4El("v5EmployeeNotice");msg.replaceChildren();
  if(open||d&&d.id!==v5Editing){msg.append(v3Text("span",open?"An issued order is awaiting movement. ":"A draft already exists. "));const b=v3Text("button","Open "+(open?"order":"draft"),"secondary");b.type="button";b.onclick=()=>v5Review(code,(open||d).id);msg.append(b);}
  else msg.textContent="Particulars loaded from the employee register. Current posting stays unchanged until joining.";
 }
 function v5ResetForm(clearEmployee=true){
  v5Editing=null;const code=clearEmployee?"":v4El("v5Employee").value;
- v4El("v4OrderForm").reset();v4El("v4OrderDate").value=v2Date();v4El("v4EffectiveDate").value=v2Date();
+ v4El("v4OrderForm").reset();document.querySelectorAll("#v4OrderForm [aria-invalid]").forEach(el=>el.removeAttribute("aria-invalid"));v4El("v4OrderDate").value=v2Date();v4El("v4EffectiveDate").value=v2Date();
  v4El("v5Employee").disabled=false;v4El("v5EmployeeSearch").disabled=false;
  if(clearEmployee)v4El("v5EmployeeSearch").value="";
  v5RefreshEmployeeList();v4El("v5Employee").value=code;
@@ -3182,9 +3223,27 @@ function v4ActionOpen(code,record,action){
  v4El("v4ActionDate").value=v2Date();v4El("v4ActionNote").required=action==="Cancel";v4El("v4ActionSave").textContent=action==="Cancel"?"Confirm Cancellation":"Save "+(action==="Relieve"?"Relieving":"Joining");
  form.scrollIntoView({behavior:"smooth",block:"nearest"});
 }
+function v8ValidateForm(form){
+ const controls=Array.from(form.querySelectorAll("input,select,textarea")).filter(el=>!el.disabled&&!el.closest("[hidden]"));
+ const invalid=controls.filter(el=>!el.validity.valid||(el.required&&!el.value.trim()));
+ for(const el of controls){if(invalid.includes(el))el.setAttribute("aria-invalid","true");else el.removeAttribute("aria-invalid");}
+ if(invalid.length){
+  const names=invalid.map(el=>(el.labels?.[0]?.textContent||el.id).replace(/\s*\*\s*$/,""));
+  const msg="Please complete or correct: "+names.join(", ")+".";
+  v4El("v4OrderMsg").textContent=msg;
+  alert(msg);invalid[0].focus();return false;
+ }
+ return true;
+}
+v4El("v4OrderForm").oninput=e=>{
+ if(e.target?.removeAttribute)e.target.removeAttribute("aria-invalid");
+ v4El("v4OrderMsg").textContent="";
+};
 v4El("v4OrderForm").onsubmit=e=>{
- e.preventDefault();const code=v4El("v5Employee").value,input=Object.fromEntries(Object.entries(V5_FIELDS).map(([key,id])=>[key,v4El(id).value]));const result=v5SaveDraft(code,v6ReadInput(input),v5Editing);
- if(result.error)return alert(result.error);
+ e.preventDefault();
+ const form=v4El("v4OrderForm");if(!v8ValidateForm(form))return;
+ const code=v4El("v5Employee").value,input=Object.fromEntries(Object.entries(V5_FIELDS).map(([key,id])=>[key,v4El(id).value]));const result=v5SaveDraft(code,v6ReadInput(input),v5Editing);
+ if(result.error){v4El("v4OrderMsg").textContent=result.error;return alert(result.error);}
  v4Persist();v5ResetForm();v4El("v4ReportYear").value="";v4El("v4ReportStatus").value="";v4El("v4ReportSearch").value="";render();v5Review(code,result.record.id);
 };
 v4El("v4ActionClose").onclick=()=>{v4El("v4ActionForm").hidden=true;v4Action=null;};
