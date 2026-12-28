@@ -400,6 +400,9 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .esd-doc .order-watermark{margin:0 0 9px}.esd-foot{font:10px Arial;color:#555!important;border-top:1px solid #ccc;margin-top:16px;padding-top:7px}
 @media(max-width:580px){.v5-paper .esd-header{grid-template-columns:48px 42px 1fr;gap:6px}.esd-header img{max-width:48px;max-height:48px}.esd-heading{font-size:10px}.esd-qr{font-size:7px;padding:5px 2px}.v5-paper .esd-doc{font-size:12px}.v5-paper .esd-title{font-size:13px}}
 
+.v7-preview-wrap{width:100%;max-width:210mm;margin:18px auto;border-radius:3px;background:#fff;overflow:hidden}
+.v7-preview-frame{background:#fff;border:0;display:block;width:100%;height:auto;aspect-ratio:210/297;min-height:420px}
+@media(max-width:540px){.v7-preview-wrap{margin:10px auto}.v7-preview-frame{min-height:330px}}
 </style>
 </head>
 <body>
@@ -700,7 +703,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
       </div>
 
       <div class="panel" id="section-transfers" hidden>
-        <div class="v5-header"><div><h3>Transfer &amp; Posting Management</h3><p class="v2-note">Prepare orders, review and issue, record relieving and joining.</p></div><span class="v5-demo">DEMONSTRATION ONLY</span></div>
+        <div class="v5-header"><div><h3>Transfer &amp; Posting Management</h3><p class="v2-note">Prepare orders, review and issue, record relieving and joining. Order format: ESD paragraph template (A4).</p></div><span class="v5-demo">DEMONSTRATION ONLY</span></div>
         <div class="v5-module-nav" role="group" aria-label="Transfer workspace">
           <button type="button" data-v5-view="prepare" class="active">Prepare New Order</button>
           <button type="button" data-v5-view="register">Order Register</button>
@@ -726,14 +729,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <div><label for="v4Reference">Order reference</label><input id="v4Reference" required maxlength="120"></div>
               <div><label for="v4OrderDate">Proposed order issue date</label><input type="date" id="v4OrderDate" required></div>
               <div><label for="v4EffectiveDate">Effective date</label><input type="date" id="v4EffectiveDate" required></div>
-              <div><label for="v4Authority">Issuing authority (demo)</label><input id="v4Authority" required maxlength="120"></div>
+              <div><label for="v4Authority">Issuing authority (register only)</label><input id="v4Authority" required maxlength="120"></div>
               <div><label for="v4Unit">Destination unit</label><select id="v4Unit"><option>District</option><option value="HQ">Headquarters</option><option>Academy</option></select></div>
               <div><label for="v4District">Destination district</label><input id="v4District" list="punjabDistrictsList" required maxlength="100"></div>
               <div><label for="v4UnitCode">Destination unit code</label><input id="v4UnitCode" required maxlength="30"></div>
               <div><label for="v4Station">Destination station / office / wing</label><input id="v4Station" required maxlength="150"></div>
               <div><label for="v4Division">Destination division (optional)</label><input id="v4Division" maxlength="100"></div>
               <div><label for="v4Tehsil">Destination tehsil (optional)</label><input id="v4Tehsil" maxlength="100"></div>
-              <div class="v5-wide"><label for="v4Reason">Transfer reason / remarks (fictional only)</label><textarea id="v4Reason" rows="2" required maxlength="500"></textarea></div>
+              <div class="v5-wide"><label for="v4Reason">Internal transfer reason / remarks (fictional only)</label><textarea id="v4Reason" rows="2" required maxlength="500"></textarea></div>
               <div class="v5-wide v6-vice-fields" id="v6ViceFields" hidden>
                 <h4>Second employee — destination</h4>
                 <p class="v2-note">For a vice transfer, the two recorded assignments are used as destination defaults. Review the exact unit, station and district before saving.</p>
@@ -747,9 +750,11 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
                   <div class="v5-wide"><label for="v6ViceReason">Second employee remarks (optional)</label><textarea id="v6ViceReason" rows="2" maxlength="500"></textarea></div>
                 </div>
               </div>
+              <div><label for="v7Ground">Wording at end of order paragraph</label><select id="v7Ground"><option value="none">Standard wording</option><option value="vacant">Against vacant post (confirm vacancy)</option><option value="administrative">On administrative grounds</option><option value="request">On own request</option><option value="custom">Custom wording</option></select></div>
+              <div class="v5-wide" id="v7GroundBox" hidden><label for="v7GroundText">Additional wording (without final full stop)</label><input id="v7GroundText" maxlength="350" placeholder="e.g. against vacant post"></div>
               <div class="v5-wide"><label for="v6Clause">Authority clause (from supplied template; editable)</label><textarea id="v6Clause" rows="2" maxlength="500"></textarea><p class="v2-note">The template wording is not a verified legal determination. Review before any future official use.</p></div>
               <div class="v5-wide"><label for="v6Forward">Copy forwarding recipients (one per line; leave blank for automatic list)</label><textarea id="v6Forward" rows="5" maxlength="2500" placeholder="Automatically generate recipients based on origin and destination districts"></textarea></div>
-              <div><label for="v6ForwardSign">Forwarding officer title (demo)</label><input id="v6ForwardSign" maxlength="120"></div>
+              <div><label for="v6ForwardSign">Forwarding officer title (register only)</label><input id="v6ForwardSign" maxlength="120"></div>
               <div class="v5-wide"><label for="v5Directions">Additional reporting instructions (optional)</label><textarea id="v5Directions" rows="2" maxlength="500"></textarea></div>
               <div class="v5-wide v5-actions"><button type="submit" id="v5PrepareDraft">Save Draft &amp; Preview Order</button><span id="v4OrderMsg" class="v2-note" role="status"></span></div>
             </form>
@@ -767,9 +772,9 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <div id="v5Review" class="v5-card" hidden>
             <div class="v3-section-title"><h4 id="v5ReviewTitle">Order Review</h4><button type="button" id="v5CloseReview" class="secondary">Close Review</button></div>
             <div id="v5ReviewMeta" class="v2-metrics"></div>
-            <div id="v5Preview" class="v5-paper"></div>
+            <div class="v7-preview-wrap"><iframe id="v5Preview" class="v7-preview-frame" title="Departmental A4 transfer order preview" sandbox="allow-same-origin"></iframe></div>
             <div id="v5ReviewActions" class="v5-actions"></div>
-            <p class="v2-note">Layout uses the supplied departmental sample. Review the authority clause, recipients and signatory titles. All copies remain demonstrations with no QR, signature or legal effect.</p>
+            <p class="v2-note">The preview and download use the supplied departmental A4 paragraph layout. Review authority clause, wording and recipients. Signatory designations are retained; QR and signatures are omitted. Demonstration only.</p>
             <div id="v5MovementLog" class="v4-orders"></div>
             <form id="v4ActionForm" class="v2-form-section" hidden>
               <h4 id="v4ActionTitle">Record movement</h4><div class="v5-grid">
@@ -2862,18 +2867,18 @@ function v6Pair(code,r){
 function v6Districts(records){return [...new Set(records.flatMap(x=>[x.origin?.district,x.destination?.district]).map(v4Clean).filter(Boolean))];}
 function v6DefaultRecipients(records){
  const districts=[...new Set(records.flatMap(x=>[x.origin,x.destination]).filter(x=>x?.unitType==="District").map(x=>v4Clean(x.district)).filter(Boolean))];
- return ["Head of Law and Admin (Law & Admin Wing), Emergency Services Department",
+ return ["Head of Law and Admin (Law & admin Wing), Emergency Services Department",
  ...(districts.length?["District Accounts Officers, "+districts.join(" & ")+"."]:[]),
  "Deputy Director Finance (Finance Wing), Emergency Services Department",
- "Head of Communications (Communications Wing), Emergency Services Department",
- ...districts.map(d=>"District Emergency Officer ("+d+"), Emergency Services Department"),
+ "Head of Communications (Communications wing), Emergency Services Department",
+ ...districts.map(d=>"District Emergency Officer ("+d+") ("+d+"), Emergency Services Department"),
  ...(records.some(x=>x.origin?.unitType==="HQ"||x.destination?.unitType==="HQ")?["Head of concerned Headquarters Wing, Emergency Services Department"]:[]),
  ...(records.some(x=>x.origin?.unitType==="Academy"||x.destination?.unitType==="Academy")?["Head of concerned Academy unit, Emergency Services Department"]:[]),
- "Deputy Director Coordination (Coordination), Emergency Services Department","Officials concerned."];
+ "Deputy Director Coordination (Coordination), Emergency Services Department",records.length===2?"Officials concerned.":"Official concerned."];
 }
 function v6Metadata(input,records){
  const raw=v4Clean(input.forward),recipients=raw?raw.split(/\r?\n/).map(v4Clean).filter(Boolean):v6DefaultRecipients(records);
- return {clause:v4Clean(input.clause),forwardRecipients:recipients,forwardAuto:!raw,forwardSign:v4Clean(input.forwardSign)||V6_FORWARD_SIGN,templateVersion:"department-1"};
+ return {clause:v4Clean(input.clause),forwardRecipients:recipients,forwardAuto:!raw,forwardSign:v4Clean(input.forwardSign)||V6_FORWARD_SIGN,groundMode:["none","vacant","administrative","request","custom"].includes(input.groundMode)?input.groundMode:"none",groundText:v4Clean(input.groundText),templateVersion:"department-A4-2"};
 }
 function v6NewId(code){return "TR-"+code+"-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,7);}
 function v5SaveDraft(code,input,id=null){
@@ -2894,6 +2899,8 @@ function v5SaveDraft(code,input,id=null){
   b=v5Candidate(viceCode,second,oldGroup[1]?.r.id||null);if(b.error)return {error:"Second employee: "+b.error};
   if(v4Norm(a.values.destination.district)!==v4Norm(b.values.origin.district)||v4Norm(b.values.destination.district)!==v4Norm(a.values.origin.district))return {error:"Vice transfer destinations must be in the other employee's recorded district. For unrelated transfers, prepare separate orders."};
  }
+ if(paired&&input.groundMode==="vacant")return {error:"Vacant-post wording is only for a single transfer. For a vice transfer use standard or custom wording."};
+ if(input.groundMode==="custom"&&!v4Clean(input.groundText))return {error:"Enter the custom wording for the order."};
  const meta=v6Metadata(input,b?[a.values,b.values]:[a.values]);const now=new Date().toISOString();
  const r1=existing||{id:v6NewId(code),status:"Draft",createdAt:now};
  const r2=paired?(oldGroup[1]?.r||{id:v6NewId(viceCode),status:"Draft",createdAt:now}):null;
@@ -2905,6 +2912,7 @@ function v5SaveDraft(code,input,id=null){
 function v5Issue(code,id){
  const r=v5Record(code,id);if(r?.status!=="Draft")return {error:"Only a saved draft can be issued."};
  const group=v6Pair(code,r);if(!group||group.some(x=>x.r.status!=="Draft"))return {error:"The full linked draft is not available for issuance."};
+ if(group.some(x=>x.r.templateVersion!=="department-A4-2"))return {error:"This draft uses an older template. Select Edit Draft and Save Draft & Preview Order to verify the updated format before issuance."};
  // Validate both movements against the current register before changing either status.
  for(const item of group){
   const c=v5Candidate(item.code,{...item.r,...item.r.destination},item.r.id);if(c.error)return c;
@@ -2946,19 +2954,20 @@ function v6SetMode(fill=false){
 }
 function v6ResetFields(){
  v4El("v6Mode").disabled=false;v4El("v6Mode").value="single";v4El("v6ViceEmployee").disabled=false;v4El("v6ViceEmployee").value="";
- v4El("v6Clause").value=V6_CLAUSE;v4El("v6Forward").value="";v4El("v6ForwardSign").value=V6_FORWARD_SIGN;
+ v4El("v7Ground").value="none";v4El("v7GroundText").value="";v4El("v7GroundBox").hidden=true;v4El("v6Clause").value=V6_CLAUSE;v4El("v6Forward").value="";v4El("v6ForwardSign").value=V6_FORWARD_SIGN;
  v4El("v4Authority").value="SECRETARY, EMERGENCY SERVICES DEPARTMENT";v6SetMode();
 }
 function v6ReadInput(input){
- return {...input,mode:v4El("v6Mode").value,viceCode:v4El("v6ViceEmployee").value,viceDestination:Object.fromEntries(Object.entries(V6_VICE_FIELDS).map(([k,id])=>[k,v4El(id).value])),viceReason:v4El("v6ViceReason").value,clause:v4El("v6Clause").value,forward:v4El("v6Forward").value,forwardSign:v4El("v6ForwardSign").value};
+ return {...input,mode:v4El("v6Mode").value,viceCode:v4El("v6ViceEmployee").value,viceDestination:Object.fromEntries(Object.entries(V6_VICE_FIELDS).map(([k,id])=>[k,v4El(id).value])),viceReason:v4El("v6ViceReason").value,clause:v4El("v6Clause").value,groundMode:v4El("v7Ground").value,groundText:v4El("v7GroundText").value,forward:v4El("v6Forward").value,forwardSign:v4El("v6ForwardSign").value};
 }
 function v6RestoreDraft(code,r,group){
  v4El("v6Mode").value=group.length===2?"vice":"single";v4El("v6Mode").disabled=true;v6SetMode();
  if(group.length===2){const second=group[1];v4El("v6ViceEmployee").value=second.code;v4El("v6ViceEmployee").disabled=true;v6SetMode();for(const [k,id] of Object.entries(V6_VICE_FIELDS))v4El(id).value=second.r.destination?.[k]||"";v4El("v6ViceReason").value=second.r.reason||"";}
- v4El("v6Clause").value=r.clause??V6_CLAUSE;v4El("v6Forward").value=r.forwardAuto||!Array.isArray(r.forwardRecipients)?"":r.forwardRecipients.join("\n");v4El("v6ForwardSign").value=r.forwardSign||V6_FORWARD_SIGN;
+ v4El("v7Ground").value=r.groundMode||"none";v4El("v7GroundText").value=r.groundText||"";v4El("v7GroundBox").hidden=v4El("v7Ground").value!=="custom";v4El("v6Clause").value=r.clause??V6_CLAUSE;v4El("v6Forward").value=r.forwardAuto||!Array.isArray(r.forwardRecipients)?"":r.forwardRecipients.join("\n");v4El("v6ForwardSign").value=r.forwardSign||V6_FORWARD_SIGN;
 }
 v4El("v6Mode").onchange=()=>v6SetMode(true);
 v4El("v6ViceEmployee").onchange=()=>v6SetMode(true);
+v4El("v7Ground").onchange=()=>{v4El("v7GroundBox").hidden=v4El("v7Ground").value!=="custom";};
 
 function v5Mode(on){
  const section=v4El("section-transfers"),container=section.parentElement;container.classList.toggle("v5-transfer-mode",on);section.hidden=!on;
@@ -3007,39 +3016,131 @@ function v6DateLabel(date){
  if(!v2ValidDate(date))return "Not recorded";
  const month=["January","February","March","April","May","June","July","August","September","October","November","December"][Number(date.slice(5,7))-1];return Number(date.slice(8,10))+" "+month+", "+date.slice(0,4);
 }
-function v6DocEmployee(code,r){
- const e=r.employee||(findEmployeeByCode(code)?v5Snapshot(findEmployeeByCode(code)):{code,name:"Not recorded"});
- const relation=e.fatherName?(e.gender==="Male"?" s/o ":e.gender==="Female"?" d/o ":" child of ")+esc(e.fatherName):"";
- const prefix=e.gender==="Male"?"Mr. ":e.gender==="Female"?"Ms. ":"";
- return prefix+esc(e.name||"Not recorded")+relation+" <strong>("+esc(e.code||code)+")</strong>, "+esc(e.designation||"Designation not recorded")+(e.bps?", BS-"+esc(e.bps):"")+", "+esc([r.origin?.station,r.origin?.district].filter(Boolean).join(", ")||"Current posting not recorded")+(r.origin?.unitCode?" <strong>("+esc(r.origin.unitCode)+")</strong>":"");
+const V7_TEMPLATE="ESD paragraph format • A4";
+const V7_GROUNDS={"none":"","vacant":"against vacant post","administrative":"on administrative grounds","request":"on own request"};
+function v7GroundFor(r){
+ const mode=r.groundMode||"none";
+ if(mode==="custom")return v4Clean(r.groundText).replace(/^[\s,.;]+|[\s.;]+$/g,"");
+ if(Object.hasOwn(V7_GROUNDS,mode))return V7_GROUNDS[mode];
+ return "";
 }
-function v6Destination(d){
- if(!d)return "destination not recorded";
- return esc([d.unitType==="HQ"?"Headquarters":d.unitType==="Academy"?"Emergency Services Academy":d.unitType==="District"?"District "+d.district:"",d.station,d.unitCode?"("+d.unitCode+")":""].filter(Boolean).join(", ")||d.district||"Not recorded");
+function v7DateText(d){
+ if(!v2ValidDate(d))return "Not recorded";
+ const day=Number(d.slice(8,10)),suffix=day%100>=11&&day%100<=13?"th":({1:"st",2:"nd",3:"rd"}[day%10]||"th");
+ const month=["January","February","March","April","May","June","July","August","September","October","November","December"][Number(d.slice(5,7))-1];
+ return day+"<sup>"+suffix+"</sup> "+month+", "+d.slice(0,4);
+}
+function v7Reference(r){
+ const ref=v4Clean(r.reference).replace(/^No\.\s*/i,"").replace(/\.$/,"");
+ if(/^\d+$/.test(ref)&&v2ValidDate(r.orderDate))return ref+"(HR)/"+r.orderDate.slice(2,4)+"(ESD)";
+ return ref||"Not recorded";
+}
+function v7Logo(){
+ // Reuse the loaded same-origin Punjab emblem so an exported HTML can work offline.
+ try{const img=document.querySelector('img[src="punjab-logo.png"]');if(img?.complete&&img.naturalWidth&&img.naturalHeight){const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);return c.toDataURL("image/png");}}catch(_){}
+ return V6_LOGO;
+}
+function v7Locality(loc,other){
+ if(!loc)return "Not recorded";
+ if(loc.unitType==="District"){
+  if(other?.unitType==="District"&&v4Norm(loc.district)===v4Norm(other.district)&&loc.station)return [loc.station,loc.district].filter(Boolean).join(", ");
+  return loc.district||loc.station||"Not recorded";
+ }
+ const unit=loc.unitType==="HQ"?"Headquarters":loc.unitType==="Academy"?"Emergency Services Academy":loc.unitType;
+ return [unit,loc.station,loc.district].filter(Boolean).join(", ")||"Not recorded";
+}
+function v6DocEmployee(code,r,paired=false){
+ const e=r.employee||(findEmployeeByCode(code)?v5Snapshot(findEmployeeByCode(code)):{code,name:"Not recorded"}),name=v4Clean(e.name)||"Not recorded";
+ const relation=e.fatherName?(e.gender==="Male"?" s/o ":e.gender==="Female"?" d/o ":" child of ")+esc(e.fatherName):"";
+ const prefix=/^(Mr\.?|Ms\.?|Mrs\.?|Dr\.?)\s/i.test(name)?"":e.gender==="Male"?"Mr. ":e.gender==="Female"?"Ms. ":"";
+ return prefix+esc(name)+relation+" <strong>("+esc(e.code||code)+")</strong>, "+esc(e.designation||"Designation not recorded")+", "+esc(v7Locality(r.origin,r.destination))+(paired&&r.origin?.unitCode?" <strong>("+esc(r.origin.unitCode)+")</strong>":"");
+}
+function v7RecipientMarkup(value){
+ const text=v4Clean(value);let safe=esc(text).replace(/,\s*Emergency Services Department$/i,"<br>Emergency Services Department");
+ if(/^District Accounts Officers?\b/i.test(text)||/^Officials? concerned\.?$/i.test(text))safe='<span class="esd-blue">'+safe+'</span>';
+ return '<li>'+safe+'</li>';
+}
+function v7Copies(r,all){
+ // Auto/legacy orders follow the supplied eight-item circulation format.
+ if(r.forwardAuto===false&&Array.isArray(r.forwardRecipients)&&r.forwardRecipients.length)return r.forwardRecipients;
+ return v6DefaultRecipients(all);
 }
 function v5OrderMarkup(code,r){
- const group=v6Pair(code,r);if(!group)return '<p class="order-watermark">INCOMPLETE LINKED ORDER — DO NOT ISSUE</p>';
- const a=group[0].r,b=group[1]?.r,all=group.map(x=>x.r),draft=all.every(x=>x.status==="Draft"),cancelled=all.every(x=>x.status==="Cancelled"),label=draft?"DRAFT — NOT AN OFFICIAL ORDER":cancelled?"CANCELLED — DEMONSTRATION ONLY":"DEMONSTRATION COPY — NOT AN OFFICIAL ORDER";
- const clause=a.clause?esc(a.clause.replace(/[,\s.]+$/,""))+", ":"";
- const verb=" is hereby transferred / posted to ";
- const body=clause+v6DocEmployee(group[0].code,a)+verb+v6Destination(a.destination)+(b?" vice "+v6DocEmployee(group[1].code,b)+", who"+verb+v6Destination(b.destination):"")+".";
- const destinations=[...new Set(all.map(x=>x.destination?.unitType==="District"?"District Emergency Officer ("+x.destination.district+")":x.destination?.unitType==="HQ"?"concerned Head of Headquarters Wing":"concerned Head of Academy unit"))];
+ const group=v6Pair(code,r);if(!group)return '<main class="esd-doc"><p class="demo-mark">INCOMPLETE LINKED ORDER — DO NOT ISSUE</p></main>';
+ const a=group[0].r,b=group[1]?.r,all=group.map(x=>x.r),draft=all.every(x=>x.status==="Draft"),cancelled=all.every(x=>x.status==="Cancelled"),label=draft?"DRAFT • DEMONSTRATION ONLY":cancelled?"CANCELLED • DEMONSTRATION ONLY":"DEMONSTRATION ONLY • NOT AN OFFICIAL ORDER";
+ // Drafts saved before the departmental-format release use the supplied sample clause for preview; edit to verify it before issue.
+ const legalText=a.clause===undefined?(draft?V6_CLAUSE:""):a.clause;
+ const clause=legalText?esc(legalText.replace(/[,\s.]+$/,""))+", ":"";
+ const verb=x=>x.type==="Posting on promotion"||x.type==="Other posting"?" is hereby posted to ":" is hereby transferred to ";
+ const dest=x=>esc(v7Locality(x.destination,x.origin));
+ const ground=v7GroundFor(a);
+ const para=clause+v6DocEmployee(group[0].code,a,!!b)+verb(a)+dest(a)+(b?" vice "+v6DocEmployee(group[1].code,b,true)+", who"+verb(b)+dest(b):"")+(ground?" "+esc(ground):"")+".";
+ const targets=[...new Set(all.map(x=>x.destination?.unitType==="District"?"District Emergency Officer, "+x.destination.district:x.destination?.unitType==="HQ"?"concerned Head of Headquarters Wing":"concerned Head of Academy unit"))];
+ const allDistrict=all.every(x=>x.destination?.unitType==="District");
+ const destDistricts=[...new Set(all.map(x=>x.destination?.district).filter(Boolean))];
+ const target=b&&allDistrict?"their concerned District Emergency Officers ("+destDistricts.join(" & ")+")":(b?"the concerned officers: ":"the ")+targets.join(" & ");
+ const e=a.employee||(findEmployeeByCode(group[0].code)?v5Snapshot(findEmployeeByCode(group[0].code)):{});
+ const subject=e.gender==="Male"?"he is":e.gender==="Female"?"she is":"the official is";
  const when=a.effectiveDate===a.orderDate?"with immediate effect":"with effect from "+v6DateLabel(a.effectiveDate);
- const report="Accordingly, "+(b?"both officials are":"the official is")+" directed to report to "+(destinations.length>1?"their respective ":"the ")+destinations.map(esc).join(" &amp; ")+" for duty "+esc(when)+".";
- const recipients=Array.isArray(a.forwardRecipients)&&a.forwardRecipients.length?a.forwardRecipients:v6DefaultRecipients(all);
- const reasons=all.map((x,i)=>x.reason?'<p class="esd-paragraph"><strong>Remarks'+(b?" ("+esc(x.employee?.name||group[i].code)+")":"")+':</strong> '+esc(x.reason)+'</p>':"").join("");
- return '<div class="esd-doc"><div class="order-watermark">'+label+'</div><div class="esd-header"><img src="'+V6_LOGO+'" alt="Punjab Government emblem"><div class="esd-qr">QR verification<br>not issued<br>(demo)</div><div class="esd-heading">GOVERNMENT OF THE PUNJAB<br>EMERGENCY SERVICES DEPARTMENT<br>(HUMAN RESOURCE WING)<div class="esd-date">Dated: '+esc(v6DateLabel(a.orderDate))+'</div></div></div>'+
- '<div class="esd-title">ORDER</div><p class="esd-paragraph"><strong>No. '+esc(a.reference)+'.</strong> '+body+'</p>'+reasons+
- '<p class="esd-paragraph" style="text-indent:2em">'+report+'</p>'+(a.directions?'<p class="esd-paragraph">'+esc(a.directions)+'</p>':'')+
- '<div class="esd-sign">'+esc(a.authority||"SECRETARY, EMERGENCY SERVICES DEPARTMENT")+'<span class="esd-unsigned">SIGNATURE NOT APPLIED — DEMO</span></div>'+
- '<div class="esd-forward"><h4>NO. &amp; DATE</h4><p class="esd-paragraph" style="text-indent:2em">A copy is forwarded for information and necessary action to the:-</p><ol>'+recipients.map(x=>'<li>'+esc(x)+'</li>').join("")+'</ol></div>'+
- '<div class="esd-sign">'+esc(a.forwardSign||V6_FORWARD_SIGN)+'<span class="esd-unsigned">SIGNATURE NOT APPLIED — DEMO</span></div>'+
- (cancelled?'<p class="esd-paragraph"><strong>Cancelled:</strong> '+esc(a.cancelled?.reference||"")+" • "+esc(v6DateLabel(a.cancelled?.date))+'</p>':'')+
- '<p class="esd-foot">Demonstration only — no legal or administrative effect. '+(a.employee?"Employee particulars are captured with the saved draft.":"Legacy record: current employee particulars used for reconstruction.")+' Authority clause reproduced from supplied sample, subject to official review. No QR code, digital signature or transmission has been generated.</p></div>';
+ const report=(b?"Accordingly, both officials are":"Therefore, "+subject)+" directed to report to "+target+" for duty "+when+".";
+ const recipients=v7Copies(a,all);
+ // Preserve the sample's signatory titles; no signature image or barcode is included.
+ return '<main class="esd-doc"><div class="demo-mark">'+label+'</div><header class="esd-letterhead"><div class="esd-emblem"><img src="'+esc(v7Logo())+'" alt="Punjab Government emblem"></div><div class="esd-blank" aria-hidden="true"></div><div class="esd-heading">GOVERNMENT OF THE PUNJAB<br>EMERGENCY SERVICES DEPARTMENT<br>(HUMAN RESOURCE WING)<div class="esd-date">Dated: '+v7DateText(a.orderDate)+'</div></div></header>'+
+ '<section class="esd-order"><h1>O R D E R</h1><p class="esd-body"><strong>No.'+esc(v7Reference(a))+'.</strong> '+para+'</p><p class="esd-report">'+esc(report)+'</p>'+
+ (a.directions?'<p class="esd-report">'+esc(a.directions)+'</p>':'')+
+ '<div class="esd-secretary"><strong>SECRETARY<br>EMERGENCY SERVICES<br>DEPARTMENT</strong></div></section>'+
+ '<section class="esd-forward"><h2>NO. &amp; DATE</h2><p class="esd-copy-intro">A copy is forwarded for information and necessary action to the:-</p><ol>'+recipients.map(v7RecipientMarkup).join("")+'</ol></section>'+
+ '<div class="esd-ddhr"><strong>DEPUTY DIRECTOR HR (HR WING)</strong></div>'+
+ (cancelled?'<p class="esd-cancel">Cancelled: '+esc(a.cancelled?.reference||"")+' • '+esc(v6DateLabel(a.cancelled?.date))+'</p>':'')+
+ '</main>';
 }
+const V7_DOCUMENT_CSS=`
+@page{size:A4 portrait;margin:7mm 19mm 11mm}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#fff;color:#000}
+body{font:normal clamp(9px,2.1vw,16.67px)/1.49 Arial,Helvetica,sans-serif;overflow-wrap:break-word}
+.esd-doc{width:100%;max-width:210mm;margin:0 auto;aspect-ratio:210/297;padding:3% 9.25% 5%;position:relative}
+.demo-mark{font:700 .57em/1.2 Arial,sans-serif;letter-spacing:.065em;text-align:right;color:#8c3b34;margin:0 0 .8em}
+.esd-letterhead{display:grid;grid-template-columns:17% 29% 54%;align-items:center;min-height:4.9em;margin:0 0 4.2em}
+.esd-emblem{display:flex;align-items:center;justify-content:flex-start}
+.esd-emblem img{display:block;max-width:100%;width:5.7em;height:5.1em;object-fit:contain;object-position:left center}
+.esd-blank{min-width:0}
+.esd-heading{text-align:center;font-size:.90em;font-weight:700;line-height:1.4;white-space:normal}
+.esd-date{font-weight:400}.esd-date sup{font-size:.72em;line-height:0}
+.esd-order h1{font:700 1em/1.3 Arial,sans-serif;text-decoration:underline;text-underline-offset:.15em;margin:0 0 .35em;letter-spacing:.02em}
+.esd-body,.esd-report,.esd-copy-intro{margin:0;text-align:justify;white-space:pre-wrap}
+.esd-report{margin:1.2em 0 0;text-indent:4.1em}
+.esd-secretary{font-size:.89em;text-align:center;width:52%;margin:.65em 0 0 auto;line-height:1.5;break-inside:avoid}
+.esd-forward{margin:3em 0 0}
+.esd-forward h2{font:700 .9em/1.4 Arial,sans-serif;margin:0 0 .8em}
+.esd-copy-intro{text-indent:4.1em;margin:0 0 .2em}
+.esd-forward ol{margin:.2em 0 0;padding-left:4.7em}
+.esd-forward li{padding-left:.55em;margin:0 0 .62em;break-inside:avoid}
+.esd-blue{font-weight:700;font-style:italic;color:#163da0}
+.esd-ddhr{width:62%;margin:2.5em 0 0 auto;text-align:right;font-size:.88em;font-weight:700;break-inside:avoid}
+.esd-cancel{color:#8c3b34;font-weight:bold;font-size:.85em;text-align:right}
+@media print{
+ body{font:normal 12pt/1.49 Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .esd-doc{width:auto;max-width:none;aspect-ratio:auto;padding:0;margin:0}
+ .demo-mark{font-size:7pt;margin:0 0 1.6mm}
+ .esd-letterhead{min-height:22mm;margin-bottom:17mm}
+ .esd-emblem img{width:25mm;height:23mm}
+ .esd-forward{margin-top:12mm}
+ .esd-ddhr{margin-top:10mm}
+ .esd-secretary,.esd-forward li,.esd-ddhr{break-inside:avoid}
+}
+`;
 function v5OrderDocument(code,r){
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(r.reference)+' — Demo Transfer Order</title><style>@page{size:A4;margin:16mm 18mm}body{margin:22px;font-family:Arial,Helvetica,sans-serif;color:#222}main{max-width:760px;margin:auto}.esd-doc{font:11pt/1.42 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}.esd-header{display:grid;grid-template-columns:80px minmax(64px,1fr) minmax(0,2.7fr);gap:12px;align-items:center;margin:8px 0 22px}.esd-header img{width:80px;max-height:80px;object-fit:contain}.esd-qr{font-size:9px;text-align:center;color:#666;border:1px dashed #aaa;padding:8px 4px}.esd-heading{font:bold 11pt/1.35 Arial;text-align:center}.esd-date{font-weight:400}.esd-title{font:bold 13pt Arial;letter-spacing:.18em;text-decoration:underline;margin:15px 0 6px}.esd-paragraph{text-align:justify;white-space:pre-wrap;margin:8px 0 12px}.esd-sign{text-align:right;font-weight:700;white-space:pre-wrap;margin:18px 0 26px;break-inside:avoid}.esd-forward h4{margin:0 0 8px}.esd-forward ol{margin:8px 0 0;padding-left:25px}.esd-forward li{padding:4px 0;break-inside:avoid;white-space:pre-wrap}.esd-unsigned{display:block;font-size:10px;font-weight:400;color:#666}.order-watermark{border:1px solid #cba19b;color:#923329;text-align:center;font:700 10px Arial;letter-spacing:.1em;padding:7px;margin-bottom:9px}.esd-foot{font:10px Arial;color:#555;border-top:1px solid #ccc;padding-top:6px;margin-top:15px}@media print{body{margin:0}}</style></head><body><main>'+v5OrderMarkup(code,r)+'</main></body></html>';
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(v7Reference(r))+' — Demonstration Transfer Order</title><style>'+V7_DOCUMENT_CSS+'</style></head><body>'+v5OrderMarkup(code,r)+'</body></html>';
 }
+function v7ResizePreview(){
+ const frame=v4El("v5Preview");
+ try{const page=frame.contentDocument?.querySelector("main");if(page){const height=Math.ceil(Math.max(page.getBoundingClientRect().height,page.scrollHeight||0))+4;if(height>0&&frame.style.height!==height+"px")frame.style.height=height+"px";}}catch(_){}
+}
+function v7RenderPreview(code,r){
+ const frame=v4El("v5Preview");frame.onload=v7ResizePreview;frame.srcdoc=v5OrderDocument(code,r);
+}
+if(typeof window!=="undefined")window.addEventListener("resize",v7ResizePreview);
 
 function v5DownloadOrder(code,r){const ref=v4Clean(r.reference).replace(/[^a-zA-Z0-9_-]/g,"-")||"order";downloadFile("DEMO-"+ref+"-"+code+".html",v5OrderDocument(code,r),"text/html;charset=utf-8");}
 function v5PrintOrder(code,r){
@@ -3053,7 +3154,7 @@ function v5Review(code,id,scroll=true){
  const {code:primaryCode,r}=group[0];v5Selected={code:primaryCode,id:r.id};v4Action=null;v4El("v4ActionForm").hidden=true;v5SetView("register");
  const panel=v4El("v5Review");panel.hidden=false;v4El("v5ReviewTitle").textContent="Order Review — "+r.reference;
  v2MetricCards("v5ReviewMeta",group.flatMap(x=>[[x.r.employee?.name||findEmployeeByCode(x.code)?.name||x.code,x.r.status],["Origin",v4Location(x.r.origin)],["Destination",v4Location(x.r.destination)]]));
- v4El("v5Preview").innerHTML=v5OrderMarkup(primaryCode,r);
+ v7RenderPreview(primaryCode,r);
  const actions=v4El("v5ReviewActions");actions.replaceChildren();
  if(group.every(x=>x.r.status==="Draft")){
   v5Button(actions,"Confirm & Issue (Demo)",()=>{if(!confirm("Confirm issuance of the complete demonstration order for "+group.length+" employee(s)? No official portal transmission will occur."))return;const result=v5Issue(primaryCode,r.id);if(result.error)return alert(result.error);v4Persist();render();v5Review(primaryCode,r.id,false);});
