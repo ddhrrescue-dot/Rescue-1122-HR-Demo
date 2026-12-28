@@ -787,7 +787,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
               <div class="v5-wide"><label for="v6Forward">Copy forwarding recipients (one per line; leave blank for automatic list)</label><textarea id="v6Forward" rows="5" maxlength="2500" placeholder="Automatically generate recipients based on origin and destination districts"></textarea></div>
               <div><label for="v6ForwardSign">Forwarding officer title (register only)</label><input id="v6ForwardSign" maxlength="120"></div>
               <div class="v5-wide"><label for="v5Directions">Additional reporting instructions (optional)</label><textarea id="v5Directions" rows="2" maxlength="500"></textarea></div>
-              <div class="v5-wide v5-actions"><button type="submit" id="v5PrepareDraft">Save Draft &amp; Preview Order</button><button type="button" class="secondary" id="v8OpenExisting" hidden>Open existing draft</button><span id="v4OrderMsg" class="v2-note" role="status" aria-live="polite"></span></div>
+              <div class="v5-wide v5-actions"><button type="submit" id="v5PrepareDraft">Save Draft &amp; Preview Order</button><span id="v9DraftContext" class="v2-note" role="status"></span><span id="v4OrderMsg" class="v2-note" role="status" aria-live="polite"></span></div>
             </form>
           </div>
         </section>
@@ -3023,17 +3023,23 @@ function v8ShowOrigin(emp){
   el.classList.toggle("v8-unrecorded",!val);
  }
 }
+function v9ExistingOrder(code){
+ const open=v4Open(code),draft=v5Draft(code);
+ return open||(draft&&draft.id!==v5Editing?draft:null);
+}
 function v5EmployeeDetails(){
- const code=v4El("v5Employee").value,emp=findEmployeeByCode(code),btn=v4El("v5PrepareDraft"),existingBtn=v4El("v8OpenExisting");
- v8ShowOrigin(emp);existingBtn.hidden=true;
+ const code=v4El("v5Employee").value,emp=findEmployeeByCode(code),btn=v4El("v5PrepareDraft"),context=v4El("v9DraftContext");
+ v8ShowOrigin(emp);btn.textContent="Save Draft & Preview Order";context.textContent="";
  if(!emp){v4El("v5EmployeeDetails").replaceChildren();v4El("v5EmployeeNotice").textContent="Select an active or on-leave employee.";btn.disabled=true;return;}
- const cur=v4Current(emp),d=v5Draft(code),open=v4Open(code);
+ const cur=v4Current(emp),existing=v9ExistingOrder(code);
  v2MetricCards("v5EmployeeDetails",[["Service code",emp.serviceNo],["Employee name",emp.name],["Designation / BPS",[emp.designation,emp.bps?"BPS-"+emp.bps:""].filter(Boolean).join(" • ")],["Cadre",emp.cadre],["Current posting since",cur.start||"Not recorded"],["Employment status",emp.status],["Tenure",v4Tenure(cur.start,v2Date())]]);
- btn.disabled=!!open||!!(d&&d.id!==v5Editing);
- if(btn.disabled){existingBtn.hidden=false;existingBtn.textContent=open?"Open existing order":"Open existing draft";existingBtn.onclick=()=>v5Review(code,(open||d).id);}
- const msg=v4El("v5EmployeeNotice");msg.replaceChildren();
- if(open||d&&d.id!==v5Editing){msg.append(v3Text("span",open?"An issued order is awaiting movement. ":"A draft already exists. "));const b=v3Text("button","Open "+(open?"order":"draft"),"secondary");b.type="button";b.onclick=()=>v5Review(code,(open||d).id);msg.append(b);}
- else msg.textContent="Particulars loaded from the employee register. Current posting stays unchanged until joining.";
+ btn.disabled=false;
+ if(existing){
+  const isDraft=existing.status==="Draft";
+  btn.textContent=isDraft?"Review Saved Draft":"Review Existing Order";
+  context.textContent=isDraft?"A draft already exists. Review it to edit or discard it before preparing a new order.": "An issued order is awaiting movement. Review it before preparing another order.";
+ }
+ v4El("v5EmployeeNotice").textContent="Particulars loaded from the employee register. Current posting stays unchanged until joining.";
 }
 function v5ResetForm(clearEmployee=true){
  v5Editing=null;const code=clearEmployee?"":v4El("v5Employee").value;
@@ -3241,8 +3247,12 @@ v4El("v4OrderForm").oninput=e=>{
 };
 v4El("v4OrderForm").onsubmit=e=>{
  e.preventDefault();
+ const code=v4El("v5Employee").value;
+ if(!findEmployeeByCode(code)){v4El("v4OrderMsg").textContent="Select an employee first.";return;}
+ const existing=v9ExistingOrder(code);
+ if(existing){v5Review(code,existing.id);return;}
  const form=v4El("v4OrderForm");if(!v8ValidateForm(form))return;
- const code=v4El("v5Employee").value,input=Object.fromEntries(Object.entries(V5_FIELDS).map(([key,id])=>[key,v4El(id).value]));const result=v5SaveDraft(code,v6ReadInput(input),v5Editing);
+ const input=Object.fromEntries(Object.entries(V5_FIELDS).map(([key,id])=>[key,v4El(id).value]));const result=v5SaveDraft(code,v6ReadInput(input),v5Editing);
  if(result.error){v4El("v4OrderMsg").textContent=result.error;return alert(result.error);}
  v4Persist();v5ResetForm();v4El("v4ReportYear").value="";v4El("v4ReportStatus").value="";v4El("v4ReportSearch").value="";render();v5Review(code,result.record.id);
 };
