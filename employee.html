@@ -244,10 +244,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
   #leaveSavedMsg,
   #extrasSavedMsg,
   #eduSavedMsg{display:none !important}
-  #profileModal .tab-panel textarea,
-  #profileModal .tab-panel input,
-  #profileModal .tab-panel select,
-  #profileModal .tab-panel button{display:none !important}
+  #profileModal,
   #profileModal.open{
     display:block !important;position:static !important;inset:auto !important;
     background:#fff !important;backdrop-filter:none !important;padding:0 !important;
@@ -259,12 +256,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     width:100% !important;max-width:100% !important;padding:0 !important;margin:0 !important;
     border-radius:0 !important;background:#fff !important;color:#111 !important;border:0 !important;
   }
-  .modal-header{margin-bottom:5px;padding-bottom:4px;border-color:#ccc}
+  .modal-header{display:flex !important;margin-bottom:5px;padding-bottom:4px;border-color:#ccc}
   .modal-header h3{color:#111}
   .summary-banner{display:flex !important}
   .print-att-totals{display:grid !important;grid-template-columns:repeat(4,1fr);gap:6px}
   .tab-panel,.tab-panel[hidden]{display:none !important}
-  #tab-overview[hidden]{display:block !important}
+  #tab-overview,#tab-overview[hidden]{display:block !important}
+  #tab-overview *,#profileTop,#profileTop *,#profileDetails,#profileDetails *,#completeTrackRecord,#completeTrackRecord *{visibility:visible !important}
+  .dossier-grid{display:grid !important;grid-template-columns:repeat(2,1fr);gap:6px}
   h4{margin:7px 0 3px;font-size:10px;color:#075b36;page-break-after:avoid;break-after:avoid}
   .profile-top,.profile-item,.dossier-card,.history-list li{background:#f7f9f8 !important;color:#111 !important;border-color:#d5ddd8 !important}
   .profile-item,.dossier-card{break-inside:avoid}
@@ -969,7 +968,7 @@ function normalizeEmployees(list){
     const unitCode = normalizeUnitCode(emp.unitCode, unitType, emp.district);
     const cadre = inferCadre(emp);
     const discipline = inferDiscipline(emp, cadre);
-    return { ...emp, cnic: formatCnic(emp.cnic || ""), cadre, discipline, unitType, unitCode };
+    return { ...emp, serviceNo: String(emp.serviceNo || "").trim(), cnic: formatCnic(emp.cnic || ""), cadre, discipline, unitType, unitCode };
   });
 }
 
@@ -1231,7 +1230,10 @@ document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
     if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
   };
 });
-document.getElementById("sideOpenFirstBtn").onclick = () => { if(employees[0]) openEmployeeSummary(employees[0].serviceNo); };
+document.getElementById("sideOpenFirstBtn").onclick = () => {
+  const first = (lastFilteredEmployees[0] || employees[0]);
+  if(first) openEmployeeSummary(first.serviceNo);
+};
 
 function digitsOnly(v){ return String(v || "").replace(/\D/g, ""); }
 function esc(s){ return String(s || "-").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -1691,9 +1693,28 @@ function renderProfileAttendanceTotals(serviceNo){
   renderCards("printAttTotals");
 }
 
+function findEmployeeByCode(serviceNo){
+  const target = String(serviceNo || "").trim();
+  return employees.find(e => String(e.serviceNo || "").trim() === target)
+    || lastFilteredEmployees[0]
+    || employees[0]
+    || null;
+}
+
 function openProfile(serviceNo){
-  const emp = employees.find(e => e.serviceNo === serviceNo);
-  if(!emp) return;
+  const emp = findEmployeeByCode(serviceNo);
+  const modal = document.getElementById("profileModal");
+  if(!emp){
+    activeProfileServiceNo = null;
+    document.getElementById("modalTitle").textContent = "Employee Summary";
+    document.getElementById("profileTop").innerHTML = `<div class="profile-value">No employee record found for code "${esc(serviceNo)}".</div>`;
+    document.getElementById("profileDetails").replaceChildren();
+    document.getElementById("completeTrackRecord").replaceChildren();
+    setActiveTab("overview");
+    modal.classList.add("open");
+    return;
+  }
+  serviceNo = emp.serviceNo;
   activeProfileServiceNo = serviceNo;
   const ex = getExtras(serviceNo);
   const latestGrade = ex.performanceHistory[0]?.grade || "-";
@@ -1706,9 +1727,9 @@ function openProfile(serviceNo){
     const img = document.createElement("img"); img.src = emp.photoUrl; img.alt = emp.name; avatar.appendChild(img);
   } else avatar.textContent = getInitials(emp.name);
   const intro = document.createElement("div");
-  intro.innerHTML = `<div style="font-size:18px;font-weight:700;">${emp.name} <span class="grade-pill grade-${latestGrade}">Grade: ${latestGrade}</span></div>
-    <div style="color:#a69c95;font-size:13px;">${emp.designation} • ${emp.cadre} (${emp.discipline}) • BPS-${emp.bps}</div>
-    <div style="color:#ffb480;font-size:13px;margin-top:2px;">${emp.unitType} (${emp.unitCode}) • ${emp.district} • CNIC: ${emp.cnic || "-"}</div>`;
+  intro.innerHTML = `<div style="font-size:18px;font-weight:700;">${esc(emp.name)} <span class="grade-pill grade-${latestGrade}">Grade: ${esc(latestGrade)}</span></div>
+    <div style="color:#a69c95;font-size:13px;">${esc(emp.designation)} • ${esc(emp.cadre)} (${esc(emp.discipline)}) • BPS-${esc(emp.bps)}</div>
+    <div style="color:#ffb480;font-size:13px;margin-top:2px;">${esc(emp.unitType)} (${esc(emp.unitCode)}) • ${esc(emp.district)} • CNIC: ${esc(emp.cnic || "-")}</div>`;
   top.append(avatar, intro);
 
   const details = document.getElementById("profileDetails"); details.replaceChildren();
@@ -1722,7 +1743,7 @@ function openProfile(serviceNo){
   renderProfileAttendanceTotals(serviceNo);
   renderCompleteTrackRecord(serviceNo);
   renderHistory(serviceNo); renderPerformance(serviceNo); renderDiscipline(serviceNo); renderExtrasTabs(serviceNo);
-  setActiveTab("overview"); document.getElementById("profileModal").classList.add("open");
+  setActiveTab("overview"); modal.classList.add("open");
 }
 
 function openEmployeeSummary(serviceNo, options = {}){
@@ -1730,11 +1751,12 @@ function openEmployeeSummary(serviceNo, options = {}){
   openProfile(serviceNo);
   setActiveTab("overview");
   if(print){
-    requestAnimationFrame(() => setTimeout(() => window.print(), 120));
+    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => window.print(), 120)));
   }
 }
 document.getElementById("openMatchedSummaryBtn").onclick = () => {
-  if(matchedSingleServiceNo) openEmployeeSummary(matchedSingleServiceNo);
+  const targetNo = matchedSingleServiceNo || (lastFilteredEmployees[0] && lastFilteredEmployees[0].serviceNo);
+  if(targetNo) openEmployeeSummary(targetNo);
 };
 
 function renderHistory(serviceNo){
@@ -1788,11 +1810,12 @@ function renderExtrasTabs(serviceNo){
 document.querySelectorAll(".tab-btn").forEach(btn => btn.onclick = () => setActiveTab(btn.dataset.tab));
 document.getElementById("printSummaryBtn").onclick = () => {
   if(!activeProfileServiceNo) return;
-  const emp = employees.find(e => e.serviceNo === activeProfileServiceNo);
+  const emp = findEmployeeByCode(activeProfileServiceNo);
+  setActiveTab("overview");
   renderProfileAttendanceTotals(activeProfileServiceNo);
   renderCompleteTrackRecord(activeProfileServiceNo);
   document.getElementById("printMeta").textContent = `Employee Summary: ${emp ? emp.name+" ("+emp.serviceNo+")" : ""} • Printed ${new Date().toISOString().slice(0,10)}`;
-  window.print();
+  requestAnimationFrame(() => window.print());
 };
 document.getElementById("saveExtrasTabBtn").onclick = () => {
   if(!activeProfileServiceNo) return;
