@@ -50,11 +50,6 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .logo-fallback{font-size:10px;font-weight:800;color:#075b36;text-align:center;line-height:1.15;padding:3px}
 
 .container{max-width:1280px;width:100%;margin:auto;padding:20px}
-.hero-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-radius:18px;background:linear-gradient(135deg,rgba(255,90,31,.18),rgba(17,13,11,.94) 55%);border:1px solid var(--border-strong);box-shadow:var(--glow);margin-bottom:18px}
-.hero-strip h2{margin:0;font-size:23px;font-weight:700}
-.hero-strip p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
-.hero-chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{padding:7px 12px;border-radius:999px;background:#18120f;border:1px solid var(--border);color:#f3dfd2;font-size:12.5px}
 
 /* KPI Strip */
 .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:18px}
@@ -79,9 +74,7 @@ header{background:linear-gradient(90deg,#0c0908 0%,#1d110b 50%,#0c0908 100%);bor
 .analytics-field label{font-size:11px;font-weight:700;color:#e8dcd3;text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px}
 .analytics-controls select,.analytics-controls input{width:100%;padding:8px 10px;font-size:13px}
 .analytics-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px;padding:10px 12px;border-radius:12px;background:#15100d;border:1px solid var(--border)}
-.found-employees-detail{flex:1;min-width:260px;font-size:12.5px;color:#e7d9cf;line-height:1.45}
-.found-employees-detail strong{color:#ffb480}
-.found-emp-pill{display:inline-flex;align-items:center;gap:6px;margin:2px 6px 2px 0;padding:3px 9px;border-radius:999px;background:#1e1612;border:1px solid var(--border-strong);font-size:12px}
+.analytics-scope-note{font-size:12.5px;color:#d6cbc3}
 
 /* Multi-select ticked dropdown */
 .ms-wrap{position:relative}
@@ -121,7 +114,7 @@ h4{color:#ffb37c;margin:14px 0 8px;font-weight:700}
 
 .form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .form-grid .full{grid-column:1 / -1}
-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:4px}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
 input,select,textarea{width:100%;padding:10px 12px;margin:0;border:1px solid rgba(255,255,255,.14);border-radius:10px;font-size:14px;font-family:inherit;background:#0c0908;color:var(--text);outline:none}
 input:focus,select:focus,textarea:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(255,90,31,.2)}
 
@@ -146,8 +139,8 @@ button:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,90,31,.28
 .tab-btn{background:#17110e;color:#e7d9cf;border:1px solid var(--border);font-weight:600}
 .tab-btn.active{background:linear-gradient(135deg,#ff5a1f,#d84315);color:#fff;border-color:transparent}
 
-/* Screenshot-matched Found Employees Table */
-.table-box{overflow-x:auto;background:#120d0a;padding:0;border-radius:14px;margin-bottom:18px;border:1px solid rgba(255,112,38,.28);box-shadow:var(--glow)}
+/* Found Employees Table */
+.table-box{overflow-x:auto;background:#120d0a;padding:0;border-radius:14px;margin-top:14px;border:1px solid rgba(255,112,38,.28)}
 table{border-collapse:collapse;width:100%;min-width:980px}
 th,td{padding:14px 12px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;vertical-align:top;font-size:13.5px;line-height:1.35}
 th{background:#1b120d;color:#e89b5c;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
@@ -310,8 +303,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     </div>
 
     <div class="nav-group-label">Workspace</div>
-    <button type="button" class="nav-btn active" data-nav="analytics">Attendance Record</button>
-    <button type="button" class="nav-btn" data-nav="filters">Found Employees</button>
+    <button type="button" class="nav-btn active" data-nav="analytics">Attendance &amp; Leave Record</button>
+    <button type="button" class="nav-btn" data-nav="records">Found Employees</button>
     <button type="button" class="nav-btn" data-nav="form">Add New Employee</button>
 
     <div class="nav-group-label">Utilities</div>
@@ -342,18 +335,6 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
     </header>
 
     <div class="container">
-      <div class="hero-strip">
-        <div>
-          <h2>Attendance &amp; Leave Record</h2>
-          <p>Filter by Employee Code or CNIC first, select Units (Districts, HQs, Academy), and inspect found employees before adding new records.</p>
-        </div>
-        <div class="hero-chips">
-          <span class="chip" id="heroCountChip">0 Records</span>
-          <span class="chip">41 Punjab Districts</span>
-          <span class="chip">Fictional Demo</span>
-        </div>
-      </div>
-
       <!-- KPI Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -383,7 +364,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
       </div>
 
-      <!-- Attendance Charts Panel -->
+      <!-- Single Attendance & Leave Record Panel -->
       <div class="panel" id="section-analytics">
         <div class="analytics-toolbar">
           <h3 style="margin:0">Attendance &amp; Leave Record</h3>
@@ -496,7 +477,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
 
         <div class="analytics-actions">
-          <div class="found-employees-detail" id="foundEmployeesDetail"><strong>Found Employees Detail:</strong> Loading...</div>
+          <div class="analytics-scope-note" id="analyticsScopeNote">Matched records appear in <strong>Found Employees &amp; Filters</strong> directly below.</div>
           <button type="button" id="resetAnalyticsFiltersBtn" class="secondary">Reset Scope (All Units)</button>
         </div>
 
@@ -534,8 +515,8 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         </div>
       </div>
 
-      <!-- Found Employees Filters & Toolbar (BEFORE Add New Employee) -->
-      <div class="panel" id="section-filters">
+      <!-- Single Found Employees & Filters Section (with all options + table downward) -->
+      <div class="panel" id="section-records">
         <h3>Found Employees &amp; Filters</h3>
         <div class="toolbar">
           <p id="totalEmployees" style="margin:0 8px 0 0;font-weight:700">Total Employees: 0</p>
@@ -559,28 +540,27 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
           <div><label for="filterJoining">Same Joining Date</label><select id="filterJoining"><option value="">All Joining Dates</option></select></div>
           <div><label for="filterPromotion">Same Promotion Date</label><select id="filterPromotion"><option value="">All Promotion Dates</option></select></div>
         </div>
-      </div>
 
-      <!-- Found Employees Table (BEFORE Add New Employee) -->
-      <div class="table-box" id="section-records">
-        <table>
-          <thead>
-            <tr>
-              <th>CODE</th>
-              <th>CNIC</th>
-              <th>NAME</th>
-              <th>DESIGNATION / CADRE</th>
-              <th>JOINING</th>
-              <th>BPS</th>
-              <th>UNIT / CODE</th>
-              <th>DISTRICT</th>
-              <th>ATTENDANCE TOTALS</th>
-              <th>STATUS</th>
-              <th>ACTIONS</th>
-            </tr>
-          </thead>
-          <tbody id="employeeTable"></tbody>
-        </table>
+        <div class="table-box">
+          <table>
+            <thead>
+              <tr>
+                <th>CODE</th>
+                <th>CNIC</th>
+                <th>NAME</th>
+                <th>DESIGNATION / CADRE</th>
+                <th>JOINING</th>
+                <th>BPS</th>
+                <th>UNIT / CODE</th>
+                <th>DISTRICT</th>
+                <th>ATTENDANCE TOTALS</th>
+                <th>STATUS</th>
+                <th>ACTIONS</th>
+              </tr>
+            </thead>
+            <tbody id="employeeTable"></tbody>
+          </table>
+        </div>
       </div>
 
       <!-- Add New Employee Form -->
@@ -1294,19 +1274,6 @@ function getEmployeeCounts(serviceNo, year){
   return {present,leave,absent,off,total:present+leave+absent+off};
 }
 
-function renderFoundEmployeesDetail(foundList){
-  const box = document.getElementById("foundEmployeesDetail");
-  if(!foundList.length){
-    box.innerHTML = `<strong>Found Employees Detail:</strong> No matching employee records.`;
-    return;
-  }
-  const pills = foundList.slice(0, 6).map(e =>
-    `<span class="found-emp-pill"><button type="button" class="name-link" onclick="openEmployeeSummary('${esc(e.serviceNo)}')">${esc(e.name)}</button><span>${esc(e.serviceNo)} • ${esc(e.cnic || "-")} • ${esc(e.designation)} • ${esc(e.unitType)} (${esc(e.unitCode)}) • ${esc(e.district)}</span></span>`
-  ).join("");
-  const extra = foundList.length > 6 ? ` <span>+${foundList.length - 6} more below</span>` : "";
-  box.innerHTML = `<strong>Found Employees Detail (${foundList.length}):</strong> ${pills}${extra}`;
-}
-
 function renderAnalytics(foundList){
   const opts = getAnalyticsOpts();
   const year = document.getElementById("analyticsYear").value || "2026";
@@ -1358,7 +1325,10 @@ function renderAnalytics(foundList){
 
   document.getElementById("kpiScopeLabel").textContent = opts.designation !== "ALL" ? opts.designation : (opts.unitTypes.length === 1 ? opts.unitTypes[0] : (opts.unitTypes.length === 0 ? "None" : "Combined"));
   document.getElementById("meterPeriodTag").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} • ${year}`;
-  renderFoundEmployeesDetail(foundList || scopedEmps);
+
+  const count = (foundList || scopedEmps).length;
+  document.getElementById("analyticsScopeNote").innerHTML =
+    `<strong>${count}</strong> employee record${count === 1 ? "" : "s"} matched — shown in <strong>Found Employees &amp; Filters</strong> directly below.`;
 
   const maxVal = Math.max(1, ...series.map(s => s.total));
   const w = 620, h = 190, padL = 36, padB = 26, padT = 10;
@@ -1598,7 +1568,6 @@ function render(){
   const hasScope = opts.unitTypes.length < 3 || opts.codeOrCnic || opts.district !== "ALL" || opts.designation !== "ALL" || opts.gender !== "ALL" || opts.cadre !== "ALL" || opts.discipline !== "ALL" || opts.joiningFrom || opts.joiningTo;
   document.getElementById("totalEmployees").textContent = `Total Employees: ${employees.length} (Showing: ${filtered.length})`;
   document.getElementById("recordsScopeHint").textContent = hasScope ? "Synced with Attendance & Leave scope" : "Showing all units";
-  document.getElementById("heroCountChip").textContent = `${employees.length} Records`;
 
   if(!filtered.length){
     const tr = document.createElement("tr");
