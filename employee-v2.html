@@ -438,6 +438,7 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
 .v10-table th:first-child,.v10-table td:first-child{text-align:left}
 .v10-table .v10-total-row td{font-weight:700;color:#ffd1b3;background:#21160f;border-top:1px solid #75472d}
 .v10-table .v10-edit-button{padding:6px 10px;margin:0;font-size:12px}
+.v10-table .v13-unreported td:not(:first-child){color:var(--muted)}
 .v10-history-heading{margin-top:24px}
 #v10EditStats{margin:0}
 #v10EditMessage:not(:empty),#v10ImportMessage:not(:empty){color:#fbd19b}
@@ -918,12 +919,13 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:12.5px}
         <section id="v10-view-view">
           <div class="v3-section-title"><h4>Staff Strength Register</h4><button type="button" id="v10Export" class="secondary">Export CSV</button></div>
           <div class="v10-filter-grid">
-            <div><label for="v10Group">View by</label><select id="v10Group"><option value="district">District / unit</option><option value="designation">Designation</option><option value="detail">District &amp; designation</option></select></div>
+            <div><label for="v10Group">View by</label><select id="v10Group"><option value="district">District / unit</option><option value="designation" selected>Designation</option><option value="detail">District &amp; designation</option></select></div>
             <div><label for="v10FilterUnit">Unit</label><select id="v10FilterUnit"><option value="">All Units</option><option value="District">Districts</option><option value="HQ">Headquarters</option><option value="Academy">Academy</option></select></div>
             <div><label for="v10FilterDistrict">District</label><select id="v10FilterDistrict"><option value="">All Districts</option></select></div>
             <div><label for="v10FilterDesignation">Designation</label><select id="v10FilterDesignation"><option value="">All Designations</option></select></div>
           </div>
           <p id="v10Scope" class="v2-note" role="status"></p>
+          <p class="v2-note">The designation-wise view includes all listed posts. “Not entered” means no strength record is available in the selected scope; it does not mean zero staff. Existing non-matching designation names remain separate.</p>
           <div id="v10StrengthTable" class="v3-table v10-table"></div>
           <p class="v2-note">Assigned strength includes Active and On Leave employees. Relieved employees remain assigned to their origin until joining is recorded; awaiting joining is included in the assigned total. Unreported groups include only individually registered staff; missing aggregate figures are not assumed to be zero.</p>
         </section>
@@ -3487,6 +3489,158 @@ function v5RegisterTable(data){
    Joined transfers already update the employee assignment; computing counts from that register
    avoids duplicate transfer events and preserves the province-wide headcount. */
 const V10_MAX=1000000,V10_HISTORY_LIMIT=20000;
+/* Master posts transcribed from the supplied Post of ESD.pdf, in source order.
+   Exact repeated labels are included once. This catalog never creates headcounts. */
+const V13_ESD_DESIGNATIONS=Object.freeze([
+  "Secretary / Director General",
+  "Director General/ Principal",
+  "Administrator",
+  "Deputy Director (P&D)",
+  "Director (Com & Dispatch)",
+  "Director (Medical)",
+  "Director (inquiry)",
+  "Director (Feet & Transport)",
+  "Registrar",
+  "Controller Examination",
+  "Deputy Director (Info & Com)",
+  "Deputy Director (Finance)",
+  "Deputy Director (Operations)",
+  "Deputy Director (HR)",
+  "Deputy Director (Fire & Rescue)",
+  "Deputy Director (R&M)",
+  "Deputy Director (Research)",
+  "Deputy Director (Audit)",
+  "District Emergency Officer",
+  "Provincial Monitoring Officer",
+  "Deputy Director (Monitoring Enforcement)",
+  "Deputy Director (Project Evaluation)",
+  "Senior Medical Officer",
+  "Emergency Officer (Law)",
+  "Repair & Maintenance Officer",
+  "Social Welfare Officer",
+  "Assistant Director (Medical)",
+  "Assistant Director (Rescue)",
+  "Assistant Director (Fire)",
+  "Budget & Accounts Officer",
+  "Emergency Officer (Training)",
+  "Admin Officer",
+  "Air Medical Officer",
+  "Computer Programmer",
+  "Emergency Officer",
+  "Emergency Officer (Procurement)",
+  "Emergency Officer (R&M)",
+  "Emergency Officer (Fire & Rescue)",
+  "Emergency Officer (RCC)",
+  "Emergency Officer (Research)",
+  "Emergency Officer (Safety)",
+  "Emergency Officer (Store & Logistics)",
+  "Emergency Officer (Technical)",
+  "Emergency Officer (Fire Safety)",
+  "Enforcement Officer",
+  "Emergency Officer (Medical)",
+  "Computer Programmer (Adroid &php)",
+  "Emergency Officer (HR)",
+  "Assistant Controller Exmination",
+  "Superintendent",
+  "Planning Officer",
+  "Public Relation Officer",
+  "Librarian",
+  "Purchase officer",
+  "Pharmacist",
+  "Senior Accountant",
+  "Assistant Planning Officer",
+  "Assistant Accounts Officer",
+  "Assistant HR Officer",
+  "Assistant Law Officer",
+  "Assistant Purchase officer",
+  "Assistant Store officer",
+  "Assistant",
+  "Assistant Librarian",
+  "Rescue & Safety Officer",
+  "Control Room Incharge",
+  "Senior Instructor (Fire)",
+  "Senior Instructor (Nursing)",
+  "Senior Instructor (RCC) (Planning)",
+  "Senior Instructor (Rescue)",
+  "Graphic Designer",
+  "Senior Auditor",
+  "Auditor",
+  "Accountant",
+  "Rescue Technician",
+  "Store Supervisor",
+  "Audio Video Cameraman",
+  "Auto Electric Supervisor",
+  "Electric Supervisor",
+  "Instructor (CA& Training)",
+  "Instructor CERTs",
+  "Lead Instructor (Fire)",
+  "Lead Instructor (Nursing)",
+  "Lead Instructor (Rescue)",
+  "Maintenance Supervisor",
+  "Senior Office Clerk",
+  "Station Coordinator",
+  "Transport Maintenance Inspector",
+  "Lead Instructor (Wireless Tech)",
+  "Lead Instructor (Comm)",
+  "Lead Instructor (IT)",
+  "Computer / IT Technician",
+  "PA/ Stenograher",
+  "Auto Electrician Instructor",
+  "Drill & Physical Instructor",
+  "Driving Instructor",
+  "Fire Drill Instructor",
+  "Fire Instructor",
+  "I. T Instructor",
+  "Instructor training",
+  "Junior Computer Operator",
+  "Lead Fire Rescuer",
+  "Nursing Instructor",
+  "Physical Instructor",
+  "Rescue Drill Instructor",
+  "Rescue Instructor",
+  "Hostel Warden (Female)",
+  "Lead EMTs",
+  "Specialized Vehicle Operator",
+  "Wireless Technician",
+  "Purchase Assistant",
+  "Electrical / Tubewell Technician",
+  "Fire/ DERT Rescuer",
+  "Auto Electrician",
+  "Electrician",
+  "Emergency Medical Technician",
+  "Junior Clerk",
+  "Maintenance Technician",
+  "Recovery Vehicle Operator",
+  "Tube well Technician",
+  "Sanitary Supervisor",
+  "Mess Supervisor",
+  "Security Supervisor",
+  "Store Keeper",
+  "Jr. Store Keeper",
+  "Head Cook",
+  "Photocopier Operator",
+  "Auto Dentor/ Painter",
+  "Carpenter",
+  "Driver (HTV)",
+  "Mason",
+  "Plumber",
+  "Record Keeper",
+  "Assistant Hostel Warden (Female)",
+  "Rescue Driver (LTV)",
+  "Telephone Operators",
+  "Life Guards",
+  "Drummer",
+  "Head Mali",
+  "Tower Man",
+  "Cook Helper",
+  "Attendent (Female)",
+  "Field Worker / Naib Qasid",
+  "Flute Player",
+  "Mali",
+  "Mess Attendant",
+  "Sanitary Worker",
+  "Security Guard"
+]);
 const v10Clean=x=>String(x??"").trim().replace(/\s+/g," ");
 const v10Norm=x=>v10Clean(x).toLowerCase();
 const v10UnitLabel=x=>x==="HQ"?"Headquarters":x;
@@ -3579,24 +3733,39 @@ function v10Filters(rows){
 }
 const V10_COLS=["Individually registered","Additional staff","Assigned total","Awaiting joining"];
 function v10Sum(rows){return [rows.reduce((n,r)=>n+r.registered,0),rows.reduce((n,r)=>n+r.extra,0),rows.reduce((n,r)=>n+r.total,0),rows.reduce((n,r)=>n+r.awaiting,0)];}
-function v10Report(rows,mode){
+function v10Report(rows,mode,designationFilter=""){
  if(mode==="detail")return {headers:["Unit","District","Designation",...V10_COLS],items:rows.map(r=>({cells:[v10UnitLabel(r.unit),r.district,r.designation,r.registered,r.extra,r.total,r.awaiting],group:r})),prefix:3};
  const districtMode=mode!=="designation",groups=new Map();
  for(const r of rows){
+  if(!districtMode&&designationFilter&&v10Norm(r.designation)!==v10Norm(designationFilter))continue;
   const labels=districtMode?[v10UnitLabel(r.unit),r.district]:[r.designation],key=JSON.stringify(labels.map(v10Norm));
   if(!groups.has(key))groups.set(key,{labels,rows:[]});groups.get(key).rows.push(r);
  }
- return {headers:[...(districtMode?["Unit","District"]:["Designation"]),...V10_COLS],items:[...groups.values()].sort((a,b)=>a.labels.join(" ").localeCompare(b.labels.join(" "))).map(g=>({cells:[...g.labels,...v10Sum(g.rows)]})),prefix:districtMode?2:1};
+ const items=[];
+ if(!districtMode){
+  // Display the source catalog even when no staff data has been entered for a post.
+  // Match case-insensitively only, preserving existing stored designation identities.
+  for(const designation of V13_ESD_DESIGNATIONS){
+   if(designationFilter&&v10Norm(designation)!==v10Norm(designationFilter))continue;
+   const key=JSON.stringify([v10Norm(designation)]),g=groups.get(key);
+   items.push(g?{cells:[designation,...v10Sum(g.rows)]}:{cells:[designation,"—","—","Not entered","—"],unreported:true});
+   groups.delete(key);
+  }
+ }
+ // Retain existing/custom designation labels and all district-mode totals.
+ for(const g of [...groups.values()].sort((a,b)=>a.labels.join(" ").localeCompare(b.labels.join(" "))))items.push({cells:[...g.labels,...v10Sum(g.rows)]});
+ return {headers:[...(districtMode?["Unit","District"]:["Designation"]),...V10_COLS],items,prefix:districtMode?2:1};
 }
 function v10RenderTable(){
- const rows=v10Filters(v10Rows()),mode=v4El("v10Group").value||"district",report=v10Report(rows,mode),root=v4El("v10StrengthTable");
- const sums=v10Sum(rows);v4El("v10Scope").textContent=rows.length?"Showing "+rows.length+" district/designation group(s) • Assigned total: "+sums[2].toLocaleString():"No reported or individually registered staff match these filters.";
+ const rows=v10Filters(v10Rows()),mode=v4El("v10Group").value||"district",report=v10Report(rows,mode,v4El("v10FilterDesignation").value),root=v4El("v10StrengthTable");
+ const sums=v10Sum(rows);
+ v4El("v10Scope").textContent=mode==="designation"?report.items.length+" designation(s) shown • "+report.items.filter(x=>x.unreported).length+" with no recorded strength in this scope • Recorded assigned total: "+sums[2].toLocaleString():rows.length?"Showing "+rows.length+" district/designation group(s) • Assigned total: "+sums[2].toLocaleString():"No reported or individually registered staff match these filters.";
  root.replaceChildren();
  if(!report.items.length){root.append(v3Text("p","No matching strength records.","v2-note"));return;}
  const t=document.createElement("table"),head=document.createElement("thead"),tr=document.createElement("tr"),body=document.createElement("tbody");
  for(const h of [...report.headers,...(mode==="detail"?["Action"]:[])])tr.append(v3Text("th",h));head.append(tr);
  for(const item of report.items){
-  const line=document.createElement("tr");for(const val of item.cells)line.append(v3Text("td",String(val)));
+  const line=document.createElement("tr");if(item.unreported)line.className="v13-unreported";for(const val of item.cells)line.append(v3Text("td",String(val)));
   if(mode==="detail"){
    const td=document.createElement("td"),b=v3Text("button","Edit","secondary v10-edit-button");b.type="button";b.onclick=()=>v10OpenEdit(item.group);td.append(b);line.append(td);
   }
@@ -3623,8 +3792,9 @@ function v10MovementRows(){
 function v10EditGroup(){return v10Group(v4El("v10EditUnit").value,v4El("v10EditDistrict").value,v4El("v10EditDesignation").value);}
 function v10EditStats(fillTotal=false){
  const row=v10Lookup(v10EditGroup());
- v2MetricCards("v10EditStats",[["Individually registered",row?.registered??"—"],["Additional staff",row?.extra??"—"],["Current assigned total",row?.total??"—"]]);
- if(fillTotal)v4El("v10EditTotal").value=row?String(row.total):"";
+ const recorded=!!row&&(row.reported||row.registered>0);
+ v2MetricCards("v10EditStats",[["Individually registered",row?.registered??"—"],["Additional staff",row?.reported?row.extra:"Not entered"],["Recorded assigned total",recorded?row.total:"Not entered"]]);
+ if(fillTotal)v4El("v10EditTotal").value=recorded?String(row.total):"";
  if(row)v4El("v10EditTotal").min=String(row.registered);else v4El("v10EditTotal").min="0";
 }
 function v10OpenEdit(group){
@@ -3636,11 +3806,11 @@ function v10OpenEdit(group){
 function v10Render(){
  const rows=v10Rows(),sums=v10Sum(rows);
  const districts=new Set(rows.filter(x=>x.unit==="District"&&x.district!=="Not recorded"&&x.total>0).map(x=>v10Norm(x.district)));
- v2MetricCards("v10Overview",[["Total recorded strength",sums[2]],["Individually registered",sums[0]],["Additional staff",sums[1]],["Districts represented",districts.size],["Awaiting joining",sums[3]]]);
+ v2MetricCards("v10Overview",[["Total recorded strength",sums[2]],["Individually registered",sums[0]],["Additional staff",sums[1]],["Districts represented",districts.size],["Awaiting joining",sums[3]],["Listed designations",V13_ESD_DESIGNATIONS.length]]);
  const represented=v10State.rows.length;
  v4El("v10Coverage").textContent=v10StorageInvalid?"Staff strength storage could not be read. Restore a valid backup.":represented?"Manual figures entered for "+represented+" district/designation group(s). Province-wide completeness depends on the supplied figures.":"Only demo employee records are counted so far. District/designation totals have not yet been supplied.";
  v10SetOptions("v10FilterDistrict",v10Unique([...PUNJAB_DISTRICTS,...rows.map(x=>x.district)]),"All Districts");
- const designations=v10Unique([...employees.map(x=>x.designation),...rows.map(x=>x.designation)]);
+ const designations=v10Unique([...V13_ESD_DESIGNATIONS,...employees.map(x=>x.designation),...rows.map(x=>x.designation)]);
  v10SetOptions("v10FilterDesignation",designations,"All Designations");
  const datalist=v4El("v10Designations");datalist.replaceChildren(...designations.map(x=>new Option(x,x)));
  if(v10View==="view")v10RenderTable();
@@ -3668,14 +3838,14 @@ v4El("v10EditForm").onsubmit=e=>{
  e.preventDefault();const group=v10EditGroup(),raw=v4El("v10EditTotal").value,reason=v4El("v10EditReason").value;
  const result=group&&raw!==""?v10StrengthPlan([{...group,total:Number(raw)}],reason):{error:"Enter a unit, district, designation and total."};
  if(result.error){v4El("v10EditMessage").textContent=result.error;return;}
- const before=v10Lookup(group).total;
+ const existing=v10Lookup(group),before=existing.reported||existing.registered>0?existing.total:"Not entered";
  if(!confirm("Set "+group.district+" • "+group.designation+" strength from "+before+" to "+raw+"?"))return;
  if(!v10Commit(result.next))return;
  v10Render();v10EditStats(true);v4El("v10EditReason").value="";v4El("v10EditMessage").textContent="Strength saved. The register has been updated.";
 };
 v4El("v10Clear").onclick=()=>{v4El("v10EditForm").reset();v4El("v10EditMessage").textContent="";v10EditStats(true);};
 v4El("v10Export").onclick=()=>{
- const rows=v10Filters(v10Rows()),report=v10Report(rows,v4El("v10Group").value||"district"),total=["Total",...Array(report.prefix-1).fill(""),...v10Sum(rows)];
+ const rows=v10Filters(v10Rows()),report=v10Report(rows,v4El("v10Group").value||"district",v4El("v10FilterDesignation").value),total=["Total",...Array(report.prefix-1).fill(""),...v10Sum(rows)];
  v3DownloadCsv("rescue1122-staff-strength.csv",[report.headers,...report.items.map(x=>x.cells),total]);
 };
 v4El("v10ExportHistory").onclick=()=>v3DownloadCsv("rescue1122-strength-adjustments.csv",[V10_HISTORY_HEADERS,...v10HistoryRows()]);
