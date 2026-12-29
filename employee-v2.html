@@ -760,6 +760,43 @@ footer{color:#81788e}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 }
 </style>
+<style id="v20-refinement">
+@media screen{
+.v20-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;padding:0;border:0;margin:-1px}
+header{background:#fff;backdrop-filter:none}
+.analytics-toolbar{align-items:stretch;margin-bottom:18px;gap:0}
+.analytics-controls{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:13px}
+#section-records .results-title-wrap{text-align:left}
+#section-records .results-title{font-size:18px}
+.v20-report-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.v20-report-actions button{margin:0}
+.col-posting{min-width:130px;max-width:215px}
+#section-records .table-box table{min-width:1230px}
+.v15-toolbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:center;margin:8px 0 18px}
+.v15-toolbar select,.v20-trigger{min-height:43px;width:100%;font-size:13px}
+.v20-dropdown{position:relative;min-width:0}
+.v20-trigger>span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v20-trigger>span:last-child{flex-shrink:0}
+.v20-popover{position:absolute;top:calc(100% + 6px);left:0;right:auto;width:max(100%,235px);padding:11px;background:#fff;border:1px solid #d9d2e8;border-radius:12px;box-shadow:0 12px 32px #3d2f5e28;z-index:32;max-width:calc(100vw - 38px)}
+.v20-desig-popover{width:min(480px,calc((100vw - 290px)*.65));left:auto;right:0}
+.v20-pop-title{font-weight:700;color:#554183;display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:9px}
+.v20-pop-actions{display:flex;flex-wrap:wrap;gap:5px;margin:7px 0}
+.v20-pop-actions button{font-size:12px;padding:7px 9px;margin:0;min-height:33px}
+.v20-hint{font-size:12px;color:#6d657c;margin:4px 0 8px}
+.v20-scale-options,#v16Options{max-height:260px;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:1fr;gap:4px;padding:3px}
+.v20-scale-options label,#v16Options label{display:flex;gap:10px;align-items:center;min-height:40px;border:1px solid #e8e3f0;margin:0;background:#faf9fd;color:#504660;font-size:13px;font-weight:550;padding:8px 9px;border-radius:6px}
+.v20-scale-options label:has(input:checked),#v16Options label:has(input:checked){background:#eee9fa;border-color:#c2b0e6}
+.v20-scale-options input[type=checkbox],#v16Options input[type=checkbox]{width:17px;height:17px;flex:0 0 17px;min-height:0;margin:0}
+#v20DesignationMenu #v16Search{font-size:13px;width:100%}
+#v20DesignationMenu .v16-count{font-size:11px;white-space:nowrap}
+#v10Coverage:empty{display:none}
+@media(min-width:1280px){.v15-toolbar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:920px){.v20-desig-popover{width:min(480px,calc(100vw - 44px));left:auto;right:0}}
+@media(max-width:680px){.v15-toolbar{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.v20-report-actions{justify-content:stretch}.v20-report-actions button{flex:1}.v20-desig-popover{left:0;right:auto;width:min(420px,calc(100vw - 44px))}.v20-dropdown:nth-child(4) .v20-popover{left:auto;right:0}#v20DesignationMenu #v16Search{font-size:16px}.v20-popover{max-width:calc(100vw - 38px)}}
+@media(max-width:380px){.v15-toolbar{grid-template-columns:1fr}.v20-dropdown:nth-child(4) .v20-popover{left:0;right:auto}.analytics-controls{grid-template-columns:1fr}}
+}
+
+</style>
 </head>
 <body>
 
@@ -789,10 +826,10 @@ footer{color:#81788e}
     </div>
 
     <div class="nav-group-label">Workspace</div>
-    <button type="button" class="nav-btn active" data-nav="home"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span></button>
-    <button type="button" class="nav-btn" data-nav="analytics"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg><span>Attendance &amp; Leave Record</span></button>
-    <button type="button" class="nav-btn" data-nav="records"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M17 4a4 4 0 0 1 0 8M21 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9.5" cy="8" r="4"/></svg><span>Found Employees</span></button>
-    <button type="button" class="nav-btn" data-nav="leavereport"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H5V3zM14 3v6h5M8 13h8M8 17h5"/></svg><span>Leave Management Report</span></button>
+    
+    <button type="button" class="nav-btn active" data-nav="analytics"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg><span>Attendance &amp; Leave Record</span></button>
+    
+    <button type="button" class="nav-btn" data-nav="leavereport"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H5V3zM14 3v6h5M8 13h8M8 17h5"/></svg><span>Leave Management</span></button>
     <button type="button" class="nav-btn" data-nav="transfers"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg><span>Transfer &amp; Posting</span></button>
     <button type="button" class="nav-btn" data-nav="strength"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h17M5 16v-5h3v5M11 16V7h3v9M17 16V3h3v13"/></svg><span>Staff Strength</span></button>
     <button type="button" class="nav-btn" data-nav="organogram"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="9" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v10M5 17v-5h14v5"/></svg><span>HR Organogram</span></button>
@@ -827,17 +864,8 @@ footer{color:#81788e}
       </div>
     </header>
 
-    <div class="container v19-home-mode">
-      <section id="section-home" aria-labelledby="v19HomeTitle">
-  <div class="v19-hero">
-    <div class="v19-hero-mark"><img src="rescue-logo.png" alt="Rescue 1122" onerror="this.style.display='none';this.nextElementSibling.style.display='block';"><span style="display:none">1122</span></div>
-    <h2 id="v19HomeTitle">Human Resource Management</h2>
-    <p>Manage the workforce of the Punjab Emergency Services Department.</p>
-    <span class="v19-demo-label">Demonstration workspace</span>
-  </div>
-  <div class="v19-module-heading"><h3>HR Management Modules</h3></div>
-  <div class="v19-module-grid"><button type="button" class="v19-module-card" data-v19-target="records"><span class="v19-module-icon"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M17 4a4 4 0 0 1 0 8M21 21v-2a4 4 0 0 0-3-3.9"/><circle cx="9.5" cy="8" r="4"/></svg></span><span class="v19-module-text"><strong>Employee Profiles</strong><span>Search service records and view individual employee profiles.</span></span><span class="v19-module-arrow" aria-hidden="true">›</span></button><button type="button" class="v19-module-card" data-v19-target="analytics"><span class="v19-module-icon"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 15l2.5 2.5L16 12"/></svg></span><span class="v19-module-text"><strong>Attendance &amp; Leave Record</strong><span>Review attendance, leave and daily workforce records.</span></span><span class="v19-module-arrow" aria-hidden="true">›</span></button><button type="button" class="v19-module-card" data-v19-target="leavereport"><span class="v19-module-icon"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H5V3zM14 3v6h5M8 13h8M8 17h5"/></svg></span><span class="v19-module-text"><strong>Leave Management</strong><span>View district-wise leave balances and reports.</span></span><span class="v19-module-arrow" aria-hidden="true">›</span></button><button type="button" class="v19-module-card" data-v19-target="transfers"><span class="v19-module-icon"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg></span><span class="v19-module-text"><strong>Transfer &amp; Posting</strong><span>Prepare transfer orders, review and track joining.</span></span><span class="v19-module-arrow" aria-hidden="true">›</span></button><button type="button" class="v19-module-card" data-v19-target="strength"><span class="v19-module-icon"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h17M5 16v-5h3v5M11 16V7h3v9M17 16V3h3v13"/></svg></span><span class="v19-module-text"><strong>Staff Strength</strong><span>View sanctioned, active and vacant posts by district, designation and scale.</span></span><span class="v19-module-arrow" aria-hidden="true">›</span></button><button type="button" class="v19-module-card" data-v19-target="organogram"><span class="v19-module-icon"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="9" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v10M5 17v-5h14v5"/></svg></span><span class="v19-module-text"><strong>HR Organogram</strong><span>View and edit the departmental organizational structure.</span></span><span class="v19-module-arrow" aria-hidden="true">›</span></button><button type="button" class="v19-module-card" data-v19-target="form"><span class="v19-module-icon"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M19 9v6m-3-3h6"/></svg></span><span class="v19-module-text"><strong>Add New Employee</strong><span>Create a new employee service record.</span></span><span class="v19-module-arrow" aria-hidden="true">›</span></button></div>
-</section>
+    <div class="container">
+      
       <!-- KPI Cards -->
       <div class="kpi-grid">
         <div class="kpi-card">
@@ -872,17 +900,13 @@ footer{color:#81788e}
         <div class="analytics-toolbar">
           <h3>Attendance &amp; Leave Record</h3>
 
-          <div class="period-tabs" role="tablist" aria-label="Attendance timeframe">
-            <button type="button" class="period-btn active" data-period="monthly">By Month</button>
-            <button type="button" class="period-btn" data-period="quarterly">By Quarter</button>
-            <button type="button" class="period-btn" data-period="annually">By Half-Year</button>
-          </div>
+          
         </div>
 
         <div class="analytics-controls">
           <div class="analytics-field">
             <label for="analyticsCodeOrCnic">Employee Code, CNIC or Name</label>
-            <input id="analyticsCodeOrCnic" placeholder="e.g. 10001, 35202-..., or EMT">
+            <input id="analyticsCodeOrCnic" placeholder="Code, name, designation or station">
           </div>
 
           <div class="analytics-field">
@@ -913,16 +937,7 @@ footer{color:#81788e}
 
           <div class="analytics-field">
             <label for="analyticsDesignation">Designation</label>
-            <select id="analyticsDesignation" aria-label="Filter by designation">
-              <option value="ALL">All Designations</option>
-              <option value="Director General">Director General</option>
-              <option value="Directors">Directors</option>
-              <option value="District Emergency Officers">District Emergency Officers</option>
-              <option value="Emergency Officers">Emergency Officers</option>
-              <option value="EMTs">EMTs</option>
-              <option value="FDRs">FDRs</option>
-              <option value="Drivers">Drivers</option>
-            </select>
+            <select id="analyticsDesignation" aria-label="Filter by designation"><option value="ALL">All Designations</option></select>
           </div>
 
           <div class="analytics-field">
@@ -935,29 +950,11 @@ footer{color:#81788e}
             </select>
           </div>
 
-          <div class="analytics-field">
-            <label for="analyticsCadre">Cadre / Profession</label>
-            <select id="analyticsCadre" aria-label="Filter by cadre">
-              <option value="ALL">All Cadres</option>
-              <option value="Doctor">Doctors</option>
-              <option value="Engineer">Engineers</option>
-              <option value="Emergency">Emergency / Rescue</option>
-              <option value="Admin">Admin / Support</option>
-            </select>
-          </div>
+          
 
           <div class="analytics-field">
-            <label for="analyticsDiscipline">Discipline (Eng / Med)</label>
-            <select id="analyticsDiscipline" aria-label="Filter by discipline">
-              <option value="ALL">All Disciplines</option>
-              <option value="Electrical">Electrical Engineering</option>
-              <option value="Mechanical">Mechanical Engineering</option>
-              <option value="Civil">Civil Engineering</option>
-              <option value="Biomedical">Biomedical Engineering</option>
-              <option value="General Medicine">General Medicine (MBBS)</option>
-              <option value="Emergency Medicine">Emergency Medicine</option>
-              <option value="Operations">Operations / Rescue</option>
-            </select>
+            <label for="analyticsDiscipline">Specialization</label>
+            <select id="analyticsDiscipline" aria-label="Filter by specialization"><option value="ALL">All Specializations</option></select>
           </div>
 
           <div class="analytics-field">
@@ -1021,7 +1018,7 @@ footer{color:#81788e}
         <div class="results-section" id="section-records">
           <div class="results-header">
             <div class="results-title-wrap">
-              <h3 class="results-title">Found Employees</h3>
+              <h4 class="results-title">Found Employees</h4>
             </div>
             <div class="results-meta">
               <div>
@@ -1032,7 +1029,7 @@ footer{color:#81788e}
             </div>
             <div class="results-actions">
               <button type="button" id="openMatchedSummaryBtn" class="view" hidden>Open 1-Page Summary</button>
-              <button type="button" id="exportCsvBtn" class="secondary">Export CSV</button>
+              <button type="button" id="v20LoadProfiles" class="secondary" hidden>Add Sample Employees</button><button type="button" id="exportCsvBtn" class="secondary">Export CSV</button>
               <button type="button" id="exportAttendanceCsvBtn" class="secondary">Attendance CSV</button>
               <button type="button" id="exportJsonBtn" class="secondary">Export JSON</button>
               <button type="button" id="importJsonBtn" class="edit">Import JSON</button>
@@ -1048,11 +1045,12 @@ footer{color:#81788e}
                   <th>CODE</th>
                   <th>CNIC</th>
                   <th>NAME</th>
-                  <th>DESIGNATION / CADRE</th>
+                  <th>DESIGNATION</th>
                   <th>JOINING</th>
                   <th>BPS</th>
                   <th>UNIT / CODE</th>
                   <th>DISTRICT</th>
+                  <th>STATION / POSTING</th>
                   <th>ATTENDANCE TOTALS</th>
                   <th>STATUS</th>
                   <th>ACTIONS</th>
@@ -1066,7 +1064,7 @@ footer{color:#81788e}
 
       <div class="panel" id="section-leavereport">
         <div class="v3-section-title">
-          <div><h3>Leave Management — District-wise Report</h3><p class="v2-note" id="v3ReportScope">Uses the selected year and filters above.</p></div>
+          <div><h3>Leave Management</h3><p class="v2-note" id="v3ReportScope">Uses the selected year and filters above.</p></div>
           <button type="button" id="v3ExportReport" class="secondary">Export Leave Report CSV</button>
         </div>
         <div id="v3ReportMetrics" class="v2-metrics"></div>
@@ -1181,7 +1179,7 @@ footer{color:#81788e}
       </div>
 
       <div class="panel" id="section-strength" hidden>
-        <div class="v5-header"><div><h3>Staff Strength Management</h3><p class="v2-note">Punjab Emergency Services Department — districts, headquarters and academy.</p></div><span class="v5-demo">DEMONSTRATION ONLY</span></div>
+        <div class="v5-header"><h3>Staff Strength</h3></div>
         <div id="v10Overview" class="v2-metrics"></div>
         <div id="v18FillRate" class="v18-fillrate" hidden>
           <div class="v18-fill-head"><span>Recorded sanctioned posts filled</span><strong id="v18FillPct"></strong></div>
@@ -1189,32 +1187,32 @@ footer{color:#81788e}
           <div class="v18-fill-labels"><span id="v18Filled"></span><span id="v18Vacant"></span></div>
         </div>
         <p id="v10Coverage" class="v2-note" role="status"></p>
-        <div class="v5-actions"><button type="button" id="v14LoadDemo">Load Fictitious Demo Data</button><span class="v2-note">Invented figures for demonstration only. Loading replaces existing aggregate strength figures, not employee profiles.</span></div>
-        <p id="v14DemoMessage" class="v2-note" role="status"></p>
+        
         <div class="v5-module-nav" role="group" aria-label="Staff strength workspace">
           <button type="button" data-v10-view="view" class="active" aria-pressed="true">View Strength</button>
           <button type="button" data-v10-view="edit" aria-pressed="false">Edit Strength</button>
           <button type="button" data-v10-view="history" aria-pressed="false">Change History</button>
         </div>
         <section id="v10-view-view">
-          <div class="v3-section-title"><h4>Staff Strength Register</h4><button type="button" id="v15Export" class="secondary">Export selected CSV</button></div>
+          <div class="v20-report-actions"><button type="button" id="v15Export" class="secondary">Export Selected CSV</button><button type="button" id="v20Print">Print Report / Save PDF</button></div>
           <div class="v15-toolbar">
-            <div><label for="v17ViewMode">View by</label><select id="v17ViewMode"><option value="matrix" selected>District &amp; designation</option><option value="designation">Designation totals</option><option value="district">District totals</option><option value="scale">Pay-scale totals</option></select></div>
-            <div><label for="v15Unit">Unit</label><select id="v15Unit"><option value="District" selected>All Districts</option><option value="">All Units</option><option value="HQ">Headquarters</option><option value="Academy">Academy</option></select></div>
-            <div><label for="v16District">District / Location</label><select id="v16District"><option value="">All Districts</option></select></div>
-            <div><label for="v17ScaleFilter">Basic Pay Scale (demo)</label><select id="v17ScaleFilter"><option value="">All Scales</option></select></div>
-            <div><label for="v15Metric">Strength figures</label><select id="v15Metric"><option value="all">Sanctioned, Active, Vacant &amp; Excess</option><option value="sanctioned">Sanctioned only</option><option value="total">Active only</option><option value="vacant">Vacant only</option><option value="excess">Excess only</option></select></div>
-          </div>
-          <div class="v16-selector" role="group" aria-labelledby="v16Title">
-            <div class="v16-selector-header"><h4 id="v16Title">Tick one or more designations</h4><span id="v16Count" class="v16-count" role="status"></span></div>
-            <div class="v16-controls">
-              <input type="search" id="v16Search" aria-label="Search designations" placeholder="Search designations (full name)">
-              <button type="button" id="v16SelectAll" class="secondary">Select all in scale</button>
-              <button type="button" id="v17SelectMatching" class="secondary" hidden>Select matching only</button>
-              <button type="button" id="v16ClearAll" class="secondary">Clear all</button>
+            <div><label class="v20-sr" for="v17ViewMode">View by</label><select id="v17ViewMode"><option value="matrix" selected>District &amp; designation</option><option value="designation">Designation totals</option><option value="district">District totals</option><option value="scale">Pay-scale totals</option></select></div>
+            <div><label class="v20-sr" for="v15Unit">Unit</label><select id="v15Unit"><option value="District" selected>District Units</option><option value="">All Units</option><option value="HQ">Headquarters</option><option value="Academy">Academy</option></select></div>
+            <div><label class="v20-sr" for="v16District">District / Location</label><select id="v16District"><option value="">All Districts</option></select></div>
+            <div class="v20-dropdown" id="v20ScaleDropdown">
+              <button type="button" class="ms-trigger v20-trigger" id="v20ScaleTrigger" aria-expanded="false" aria-controls="v20ScaleMenu" aria-label="Select Basic Pay Scales"><span id="v20ScaleLabel">All Scales</span><span aria-hidden="true">▾</span></button>
+              <div class="v20-popover" id="v20ScaleMenu" hidden><div class="v20-pop-title">Basic Pay Scales</div><div class="v20-pop-actions"><button type="button" class="secondary" id="v20AllScales">All Scales</button><button type="button" class="secondary" id="v20ClearScales">Clear selection</button></div><p class="v20-hint">Tick one or more scales.</p><div id="v20ScaleOptions" class="v20-scale-options"></div></div>
             </div>
-            <p class="v17-selected-summary" id="v17SelectedSummary"></p>
-            <div id="v16Options" class="v16-checklist" aria-label="Designation checklist"></div>
+            <div class="v20-dropdown" id="v20DesignationDropdown">
+              <button type="button" class="ms-trigger v20-trigger" id="v20DesignationTrigger" aria-expanded="false" aria-controls="v20DesignationMenu" aria-label="Select Designations"><span id="v20DesignationLabel">Designations</span><span aria-hidden="true">▾</span></button>
+              <div id="v20DesignationMenu" class="v20-popover v20-desig-popover" hidden>
+                <div class="v20-pop-title">Designations <span id="v16Count" class="v16-count" role="status"></span></div>
+                <input type="search" id="v16Search" aria-label="Search designations" placeholder="Search designation or scale">
+                <div class="v20-pop-actions"><button type="button" id="v16SelectAll" class="secondary">Select all</button><button type="button" id="v17SelectMatching" class="secondary" hidden>Select matching</button><button type="button" id="v16ClearAll" class="secondary">Clear all</button></div>
+                <div id="v16Options" class="v16-checklist" aria-label="Designation checklist"></div>
+              </div>
+            </div>
+            <div><label class="v20-sr" for="v15Metric">Strength figures</label><select id="v15Metric"><option value="all">Sanctioned, Active, Vacant &amp; Excess</option><option value="sanctioned">Sanctioned only</option><option value="total">Active only</option><option value="vacant">Vacant only</option><option value="excess">Excess only</option></select></div>
           </div>
           <div class="v17-scope-metrics" id="v17ScopeMetrics" aria-label="Selected strength totals"></div>
           <p id="v17Coverage" class="v2-note" role="status"></p>
@@ -1223,7 +1221,7 @@ footer{color:#81788e}
             <div class="v15-arrows" id="v16PageControls"><button type="button" id="v15Prev" class="secondary">Previous designations</button><button type="button" id="v15Next" class="secondary">Next designations</button></div>
           </div>
           <div class="v3-table v15-matrix" id="v15Matrix" tabindex="0" aria-label="District and designation strength matrix"></div>
-          <p class="v2-note">A dash means no figure recorded; zero means a recorded zero. Pay scales are illustrative designation-level demo mappings, not verified official sanctioned grades. Correct them under Edit Strength. Selecting a pay scale selects all designations at that scale. Vacancies and excess cover known sanctioned groups only. CSV exports the selected scope, including later pages.</p>
+          <p class="v2-note">A dash means no figure recorded; zero means recorded zero. Pay scales can be corrected under Edit Strength. Vacancies and excess cover known sanctioned groups only.</p>
         </section>
         <section id="v10-view-edit" hidden>
           <div class="v5-card">
@@ -1242,18 +1240,18 @@ footer{color:#81788e}
             </form>
           </div>
           <div class="v5-card">
-            <h4>Designation Pay Scales (demo)</h4>
+            <h4>Designation Pay Scales</h4>
             <p class="v2-note">The starting pay scales are illustrative. Select a designation to correct its basic pay scale across all reports. This changes the classification only, not sanctioned or active headcounts.</p>
             <form id="v17ScaleForm" class="v5-grid">
               <div><label for="v17ScaleDesignation">Designation</label><select id="v17ScaleDesignation" required><option value="">Select designation</option></select></div>
               <div><label for="v17ScaleValue">Basic Pay Scale (1–22)</label><input type="number" id="v17ScaleValue" min="1" max="22" step="1" placeholder="Unassigned"></div>
-              <div class="v5-wide v5-actions"><button type="submit">Save Pay Scale</button><button type="button" class="secondary" id="v17ScaleReset">Restore Demo Default</button></div>
+              <div class="v5-wide v5-actions"><button type="submit">Save Pay Scale</button><button type="button" class="secondary" id="v17ScaleReset">Restore Default</button></div>
               <p class="v5-wide v2-note" id="v17ScaleMessage" role="status"></p>
             </form>
           </div>
           <div class="v5-card">
             <h4>Import District-wise Strength</h4>
-            <p class="v2-note">Use Unit, District, Designation, Sanctioned and Active columns. The fictional demo CSV may also include Vacant and Data status. Each row updates that exact group; other groups remain unchanged. The older four-column Total format is still supported.</p>
+            <p class="v2-note">Use Unit, District, Designation, Sanctioned and Active columns. Each row updates that exact group; other groups remain unchanged. The older four-column Total format is still supported.</p>
             <div class="v5-actions"><button type="button" class="secondary" id="v10Template">Download CSV Template</button><button type="button" class="secondary" id="v10ChooseCSV">Import CSV</button><input type="file" id="v10Import" accept=".csv,text/csv" hidden></div>
             <p id="v10ImportMessage" class="v2-note" role="status"></p>
           </div>
@@ -1351,16 +1349,9 @@ footer{color:#81788e}
             </select>
           </div>
           <div>
-            <label for="discipline">Discipline (Engineering / Medical / Ops)</label>
-            <select id="discipline">
-              <option value="Operations">Operations / Rescue</option>
-              <option value="Electrical">Electrical Engineering</option>
-              <option value="Mechanical">Mechanical Engineering</option>
-              <option value="Civil">Civil Engineering</option>
-              <option value="Biomedical">Biomedical Engineering</option>
-              <option value="General Medicine">General Medicine (MBBS)</option>
-              <option value="Emergency Medicine">Emergency Medicine</option>
-            </select>
+            <label for="discipline">Specialization</label>
+            <input id="discipline" list="v20Specializations" placeholder="Select or type specialization">
+            <datalist id="v20Specializations"><option value="Operations / Rescue"><option value="Electrical Engineering"><option value="Mechanical Engineering"><option value="Civil Engineering"><option value="Biomedical Engineering"><option value="General Medicine"><option value="Emergency Medicine"><option value="Emergency Medical Care"><option value="Fire &amp; Rescue"><option value="Human Resource Management"><option value="Information Technology"><option value="Finance &amp; Accounts"><option value="Transport Operations"></datalist>
           </div>
           <div><label for="bps">Basic Pay Scale</label><input id="bps" type="number" min="1" required></div>
           <div>
@@ -1900,7 +1891,7 @@ if(!profileExtras || typeof profileExtras !== "object") profileExtras = {};
 let attendanceLogs = dedupeAttendanceLogs(loadJson(attendanceKey, buildDefaultAttendance()));
 
 let editing = null, activeProfileServiceNo = null, uploadedPhotoData = "";
-let analyticsPeriod = "monthly";
+
 let logScopeServiceNos = null;
 let matchedSingleServiceNo = null;
 let lastFilteredEmployees = [];
@@ -2001,7 +1992,6 @@ function resetAnalyticsScope(){
   document.getElementById("analyticsDistrict").value = "ALL";
   document.getElementById("analyticsDesignation").value = "ALL";
   document.getElementById("analyticsGender").value = "ALL";
-  document.getElementById("analyticsCadre").value = "ALL";
   document.getElementById("analyticsDiscipline").value = "ALL";
   document.getElementById("analyticsJoiningFrom").value = "";
   document.getElementById("analyticsJoiningTo").value = "";
@@ -2047,11 +2037,11 @@ document.getElementById("sideExportBtn").onclick = exportJson;
 function exportEmployeesCsv(){
   const list = lastFilteredEmployees;
   const year = document.getElementById("analyticsYear").value || "2026";
-  const headers = ["Code","CNIC","Name","Designation","Cadre","Discipline","Joining","BPS","UnitType","UnitCode","District","Status","Present","Leave","Absent","Off"];
+  const headers = ["Code","CNIC","Name","Designation","Cadre","Specialization","Joining","BPS","UnitType","UnitCode","District","Status","Present","Leave","Absent","Off"];
   const lines = [headers.map(csvCell).join(",")];
   list.forEach(e => {
     const c = getEmployeeCounts(e.serviceNo, year);
-    lines.push([e.serviceNo,e.cnic,e.name,e.designation,e.cadre,e.discipline,e.joiningDate,e.bps,e.unitType,e.unitCode,e.district,e.status,c.present,c.leave,c.absent,c.off].map(csvCell).join(","));
+    lines.push([e.serviceNo,e.cnic,e.name,e.designation,e.cadre,v20Specialization(e.discipline),e.joiningDate,e.bps,e.unitType,e.unitCode,e.district,e.status,c.present,c.leave,c.absent,c.off].map(csvCell).join(","));
   });
   const day = new Date().toISOString().slice(0,10);
   downloadFile(`rescue1122-employees-${day}.csv`, lines.join("\n"), "text/csv;charset=utf-8");
@@ -2119,9 +2109,8 @@ document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
     v5Mode(btn.dataset.nav==="transfers");
     v10Mode(btn.dataset.nav==="strength");
     v11Mode(btn.dataset.nav==="organogram");
-    document.querySelector(".container").classList.toggle("v19-home-mode",btn.dataset.nav==="home");
     const target = document.getElementById("section-" + btn.dataset.nav);
-    if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
+    if(btn.dataset.nav==="analytics")window.scrollTo({top:0,behavior:"smooth"});else if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
   };
 });
 document.getElementById("sideOpenFirstBtn").onclick = () => {
@@ -2139,7 +2128,6 @@ function getAnalyticsOpts(){
     district: document.getElementById("analyticsDistrict").value || "ALL",
     designation: document.getElementById("analyticsDesignation").value || "ALL",
     gender: document.getElementById("analyticsGender").value || "ALL",
-    cadre: document.getElementById("analyticsCadre").value || "ALL",
     discipline: document.getElementById("analyticsDiscipline").value || "ALL",
     joiningFrom: document.getElementById("analyticsJoiningFrom").value,
     joiningTo: document.getElementById("analyticsJoiningTo").value
@@ -2150,10 +2138,9 @@ function matchesEmployeeFilters(e, opts){
   if(!opts) return true;
   if(!opts.unitTypes.length || !opts.unitTypes.includes(e.unitType)) return false;
   if(opts.district !== "ALL" && (e.district || "").toLowerCase() !== opts.district.toLowerCase()) return false;
-  if(!matchesDesignationBucket(e.designation, opts.designation)) return false;
+  if(opts.designation!=="ALL" && v17Code(v17DesignationLabel(e.designation))!==v17Code(opts.designation))return false;
   if(opts.gender !== "ALL" && (e.gender || "") !== opts.gender) return false;
-  if(opts.cadre !== "ALL" && e.cadre !== opts.cadre) return false;
-  if(opts.discipline !== "ALL" && (e.discipline || "").toLowerCase() !== opts.discipline.toLowerCase()) return false;
+  if(opts.discipline!=="ALL" && v20Specialization(e.discipline).toLowerCase()!==opts.discipline.toLowerCase())return false;
   if(opts.joiningFrom && (!e.joiningDate || e.joiningDate < opts.joiningFrom)) return false;
   if(opts.joiningTo && (!e.joiningDate || e.joiningDate > opts.joiningTo)) return false;
   if(opts.codeOrCnic){
@@ -2161,7 +2148,7 @@ function matchesEmployeeFilters(e, opts){
     const qDigits = digitsOnly(q);
     const svcMatch = (e.serviceNo || "").toLowerCase().includes(q);
     const cnicMatch = (e.cnic || "").toLowerCase().includes(q) || (qDigits.length >= 4 && digitsOnly(e.cnic).includes(qDigits));
-    const textMatch = `${e.name || ""} ${e.designation || ""} ${e.unitCode || ""} ${e.district || ""}`.toLowerCase().includes(q);
+    const textMatch = `${e.name || ""} ${e.designation || ""} ${v17Display(e.designation||"")} ${e.unitCode || ""} ${e.district || ""} ${e.posting||""} ${v20Specialization(e.discipline)}`.toLowerCase().includes(q) || (!!V17_MATCH.get(v17Norm(q)) && v17Code(V17_MATCH.get(v17Norm(q)))===v17Code(e.designation));
     if(!svcMatch && !cnicMatch && !textMatch) return false;
   }
   return true;
@@ -2215,7 +2202,7 @@ function getEmployeeCounts(serviceNo, year){
 function renderAnalytics(foundList){
   const opts = getAnalyticsOpts();
   const year = document.getElementById("analyticsYear").value || "2026";
-  const buckets = getBuckets(analyticsPeriod);
+  const buckets = getBuckets("monthly");
   const scopedEmps = getScopedEmployees();
 
   const series = buckets.map(b => {
@@ -2263,7 +2250,7 @@ function renderAnalytics(foundList){
   document.getElementById("kpiTotalLogs").textContent = `${totals.total} valid recorded days (${year})${conflicts?" • "+conflicts+" conflicts/invalid statuses excluded":""}`;
 
   document.getElementById("kpiScopeLabel").textContent = opts.designation !== "ALL" ? opts.designation : (opts.unitTypes.length === 1 ? opts.unitTypes[0] : (opts.unitTypes.length === 0 ? "None" : "Combined"));
-  document.getElementById("meterPeriodTag").textContent = `${analyticsPeriod[0].toUpperCase()+analyticsPeriod.slice(1)} • ${year}`;
+  document.getElementById("meterPeriodTag").textContent = `${year}`;
 
   const count = (foundList || scopedEmps).length;
   document.getElementById("analyticsScopeNote").innerHTML =
@@ -2330,15 +2317,7 @@ function renderAnalytics(foundList){
   }).join("");
 }
 
-document.querySelectorAll(".period-btn").forEach(btn => {
-  btn.onclick = () => {
-    document.querySelectorAll(".period-btn").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    analyticsPeriod = btn.dataset.period;
-    render();
-  };
-});
-["analyticsDistrict","analyticsDesignation","analyticsGender","analyticsCadre","analyticsDiscipline"].forEach(id => {
+["analyticsDistrict","analyticsDesignation","analyticsGender","analyticsDiscipline"].forEach(id => {
   document.getElementById(id).onchange = render;
 });
 ["analyticsCodeOrCnic","analyticsJoiningFrom","analyticsJoiningTo"].forEach(id => {
@@ -2465,6 +2444,8 @@ function setActiveTab(tabName){
   document.querySelectorAll(".tab-panel").forEach(panel => panel.hidden = panel.id !== "tab-" + tabName);
 }
 function render(){
+  v20PopulateEmployeeFilters();
+  v20UpdateSampleButton();
   const table = document.getElementById("employeeTable");
   const opts = getAnalyticsOpts();
   const year = document.getElementById("analyticsYear").value || "2026";
@@ -2483,19 +2464,19 @@ function render(){
     summaryBtn.hidden = true;
   }
 
-  const hasScope = opts.unitTypes.length < 3 || opts.codeOrCnic || opts.district !== "ALL" || opts.designation !== "ALL" || opts.gender !== "ALL" || opts.cadre !== "ALL" || opts.discipline !== "ALL" || opts.joiningFrom || opts.joiningTo;
+  const hasScope = opts.unitTypes.length < 3 || opts.codeOrCnic || opts.district !== "ALL" || opts.designation !== "ALL" || opts.gender !== "ALL" || opts.discipline !== "ALL" || opts.joiningFrom || opts.joiningTo;
   document.getElementById("totalEmployees").textContent = `Total Employees: ${employees.length} (Showing: ${filtered.length})`;
   document.getElementById("recordsScopeHint").textContent = hasScope ? "Filtered from Attendance & Leave scope" : "Showing all units";
 
   if(!filtered.length){
     const tr = document.createElement("tr");
-    const td = document.createElement("td"); td.colSpan = 11; td.textContent = "No employees match the active search or scope.";
+    const td = document.createElement("td"); td.colSpan = 12; td.textContent = "No employees match the active search or scope.";
     tr.appendChild(td); table.appendChild(tr);
   } else {
     filtered.forEach(e => {
       const row = document.createElement("tr");
       const c = getEmployeeCounts(e.serviceNo, year);
-      const desigSummary = `${e.designation || "-"} • ${e.cadre}`;
+      const desigSummary = v17Display(e.designation||"-");
       const unitSummary = `${e.unitType} • ${e.unitCode}`;
       const attSummary = `P:${c.present} • L:${c.leave} • A:${c.absent} • O:${c.off}`;
 
@@ -2516,6 +2497,7 @@ function render(){
       const tdBps = document.createElement("td"); tdBps.className = "col-bps"; tdBps.textContent = e.bps || "-";
       const tdUnit = document.createElement("td"); tdUnit.className = "col-unit"; tdUnit.textContent = unitSummary;
       const tdDist = document.createElement("td"); tdDist.className = "col-district"; tdDist.textContent = e.district || "-";
+      const tdPosting = document.createElement("td"); tdPosting.className="col-posting";tdPosting.textContent=e.posting||"-";
       const tdAtt = document.createElement("td"); tdAtt.className = "col-att"; tdAtt.textContent = attSummary;
       const tdStatus = document.createElement("td"); tdStatus.className = "col-status"; tdStatus.textContent = e.status || "-";
 
@@ -2527,7 +2509,7 @@ function render(){
       wrap.append(view, edit, del);
       actions.appendChild(wrap);
 
-      row.append(tdCode, tdCnic, tdName, tdDesig, tdJoin, tdBps, tdUnit, tdDist, tdAtt, tdStatus, actions);
+      row.append(tdCode, tdCnic, tdName, tdDesig, tdJoin, tdBps, tdUnit, tdDist, tdPosting, tdAtt, tdStatus, actions);
       table.appendChild(row);
     });
   }
@@ -2644,12 +2626,12 @@ function openProfile(serviceNo){
   } else avatar.textContent = getInitials(emp.name);
   const intro = document.createElement("div");
   intro.innerHTML = `<div style="font-size:18px;font-weight:700;">${esc(emp.name)} <span class="grade-pill grade-${["A","B","C","D"].includes(latestGrade)?latestGrade:""}">Grade: ${esc(latestGrade)}</span></div>
-    <div style="color:#a69c95;font-size:13px;">${esc(emp.designation)} • ${esc(emp.cadre)} (${esc(emp.discipline)}) • BPS-${esc(emp.bps)}</div>
+    <div style="color:#a69c95;font-size:13px;">${esc(emp.designation)} • ${esc(emp.cadre)} (${esc(v20Specialization(emp.discipline))}) • BPS-${esc(emp.bps)}</div>
     <div style="color:#ffb480;font-size:13px;margin-top:2px;">${esc(emp.unitType)} (${esc(emp.unitCode)}) • ${esc(emp.district)} • CNIC: ${esc(emp.cnic || "-")}</div>`;
   top.append(avatar, intro);
 
   const details = document.getElementById("profileDetails"); details.replaceChildren();
-  [["Code",emp.serviceNo],["CNIC",emp.cnic],["Designation",emp.designation],["Cadre",emp.cadre],["Discipline",emp.discipline],["Unit Category",emp.unitType],["Specific Code",emp.unitCode],["District",emp.district],["Current Station",emp.posting],["Employment Status",emp.status],["Employment Type",emp.employmentType],["Joining Date",emp.joiningDate],["Last Promotion",emp.promotionDate],["Retirement Date",emp.retirementDate],["Medical Fitness",emp.medicalFitness],["Date of Birth",emp.dob],["Gender",emp.gender],["Blood Group",emp.bloodGroup],["Height",emp.height],["Mobile",emp.mobile],["In-Service Death Date",emp.deathDate],["Death / Survivor Notes",emp.deathNotes]].forEach(([label,val]) => {
+  [["Code",emp.serviceNo],["CNIC",emp.cnic],["Designation",emp.designation],["Cadre",emp.cadre],["Specialization",v20Specialization(emp.discipline)],["Unit Category",emp.unitType],["Specific Code",emp.unitCode],["District",emp.district],["Current Station",emp.posting],["Employment Status",emp.status],["Employment Type",emp.employmentType],["Joining Date",emp.joiningDate],["Last Promotion",emp.promotionDate],["Retirement Date",emp.retirementDate],["Medical Fitness",emp.medicalFitness],["Date of Birth",emp.dob],["Gender",emp.gender],["Blood Group",emp.bloodGroup],["Height",emp.height],["Mobile",emp.mobile],["In-Service Death Date",emp.deathDate],["Death / Survivor Notes",emp.deathNotes]].forEach(([label,val]) => {
     const card = document.createElement("div"); card.className = "profile-item";
     const l = document.createElement("div"); l.className = "profile-label"; l.textContent = label;
     const v = document.createElement("div"); v.className = "profile-value"; v.textContent = val || "-";
@@ -2824,7 +2806,6 @@ document.getElementById("employeeForm").onsubmit = function(e){
   saveRecords(); saveAttendance(); resetFormState(); render(); alert("Employee record saved successfully.");
 };
 function editEmployee(serviceNo){
-  document.querySelector(".container").classList.remove("v19-home-mode");
   document.querySelectorAll(".nav-btn[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav==="form"));
   v5Mode(false);
   const emp = employees.find(e => e.serviceNo === serviceNo); if(!emp) return;
@@ -4109,8 +4090,10 @@ function v15Designations(rows){
  for(const d of [...V17_MASTER,...rows.map(r=>r.designation)]){const canonical=v17DesignationLabel(d),key=v17Code(canonical);if(key&&!seen.has(key))seen.set(key,canonical);}
  return [...seen.values()].sort(v17Sort);
 }
-function v17MatchesScale(d,scale){return !scale||(scale==="unknown"?v17Scale(d)==null:String(v17Scale(d))===scale);}
-function v17DesignationsInScale(rows){const scale=v4El("v17ScaleFilter").value;return v15Designations(rows).filter(d=>v17MatchesScale(d,scale));}
+let v20ScaleSelection=null;
+const v20ScaleKey=d=>v17Scale(d)==null?"unknown":String(v17Scale(d));
+function v17MatchesScale(d,scale){return !scale||(scale instanceof Set?scale.has(v20ScaleKey(d)):v20ScaleKey(d)===String(scale));}
+function v17DesignationsInScale(rows){return v15Designations(rows).filter(d=>v17MatchesScale(d,v20ScaleSelection));}
 function v16UpdateDistricts(rows){
  const unit=v4El("v15Unit").value,values=[];
  if(!unit||unit==="District")values.push(...PUNJAB_DISTRICTS);
@@ -4118,9 +4101,23 @@ function v16UpdateDistricts(rows){
  v10SetOptions("v16District",v10Unique(values),unit==="District"?"All Districts":"All Locations");
 }
 function v17UpdateScales(rows){
- const select=v4El("v17ScaleFilter"),prev=select.value,vals=[...new Set(v15Designations(rows).map(v17Scale).filter(x=>x!=null))].sort((a,b)=>b-a);
- select.replaceChildren(new Option("All Scales",""),...vals.map(n=>new Option("BS-"+String(n).padStart(2,"0"),String(n))),new Option("Unassigned scale","unknown"));
- select.value=vals.map(String).includes(prev)||prev==="unknown"?prev:"";
+ const vals=[...new Set(v15Designations(rows).map(v17Scale).filter(x=>x!=null))].sort((a,b)=>b-a).map(String);
+ vals.push("unknown");
+ if(v20ScaleSelection){for(const n of [...v20ScaleSelection])if(!vals.includes(n))v20ScaleSelection.delete(n);}
+ const root=v4El("v20ScaleOptions");root.replaceChildren();
+ for(const n of vals){
+  const label=document.createElement("label"),box=document.createElement("input");box.type="checkbox";box.checked=!!v20ScaleSelection?.has(n);box.value=n;
+  const caption=n==="unknown"?"Unassigned scale":"BS-"+n.padStart(2,"0");
+  box.onchange=()=>{if(v20ScaleSelection===null)v20ScaleSelection=new Set();if(box.checked)v20ScaleSelection.add(n);else v20ScaleSelection.delete(n);v20ApplyScales();};
+  label.append(box,v3Text("span",caption));root.append(label);
+ }
+ const selected=v20ScaleSelection?[...v20ScaleSelection].sort((a,b)=>Number(b)-Number(a)):null;
+ v4El("v20ScaleLabel").textContent=selected===null?"All Scales":selected.length===0?"No Scales":selected.length<=2?selected.map(n=>n==="unknown"?"Unassigned":"BS-"+n.padStart(2,"0")).join(", "):selected.length+" Scales Selected";
+}
+function v20ApplyScales(){
+ const rows=v17ReportRows();
+ v16Selected.clear();for(const d of v17DesignationsInScale(rows))v16Selected.add(v17Code(d));
+ v17UpdateScales(rows);v16RenderOptions(rows);v16RefreshMatrix();
 }
 function v17Matching(rows=v17ReportRows()){
  const q=v17Norm(v4El("v16Search").value),all=v17DesignationsInScale(rows);
@@ -4130,9 +4127,10 @@ function v17Matching(rows=v17ReportRows()){
 }
 function v16UpdateCount(designations){
  const selected=designations.filter(d=>v16Selected.has(v17Code(d)));
- v4El("v16Count").textContent=selected.length+" of "+designations.length+" selected";
- v4El("v17SelectedSummary").textContent=selected.length?selected.slice(0,5).map(v17Display).join(" • ")+(selected.length>5?" • +"+(selected.length-5)+" more":""):"No designation selected. Tick one or more below.";
- v4El("v16ClearAll").disabled=!v16Selected.size;
+ v4El("v16Count").textContent=selected.length+" of "+designations.length;
+ v4El("v20DesignationLabel").textContent=selected.length===0?"Select Designations":selected.length===designations.length&&designations.length>1?"All Designations ("+selected.length+")":selected.length===1?v17Display(selected[0])+" — "+v17ScaleLabel(selected[0]):selected.length+" Designations Selected";
+ v4El("v20DesignationTrigger").title=selected.map(d=>v17Display(d)+" — "+v17ScaleLabel(d)).join(", ");
+ v4El("v16ClearAll").disabled=!selected.length;
  v4El("v16SelectAll").disabled=!designations.length||selected.length===designations.length;
 }
 function v16RenderOptions(rows=v17ReportRows()){
@@ -4144,7 +4142,7 @@ function v16RenderOptions(rows=v17ReportRows()){
   const k=v17Code(d),label=document.createElement("label"),input=document.createElement("input");
   input.type="checkbox";input.checked=v16Selected.has(k);input.value=d;
   input.onchange=()=>{if(input.checked)v16Selected.add(k);else v16Selected.delete(k);v16UpdateCount(designations);v16RefreshMatrix();};
-  label.append(input,v3Text("span",v17ScaleLabel(d),"v17-scale-label"),v3Text("span",v17Display(d),"v17-option-name"));list.append(label);
+  label.append(input,v3Text("span",v17Display(d)+" — "+v17ScaleLabel(d),"v17-option-name"));list.append(label);
  }
  if(!filtered.length)list.append(v3Text("p","No matching designations.","v2-note v16-empty"));
  v16UpdateCount(designations);
@@ -4183,7 +4181,7 @@ function v15MatrixData(rows,unit,district,selected,metric,mode="matrix",scale=""
  return {locations:locs,designations,fields,cell,totals,label,single,combined,mode,summary,selectedRows};
 }
 function v15SelectedMatrix(){
- return v15MatrixData(v17ReportRows(),v4El("v15Unit").value,v4El("v16District").value,v16Selected,v4El("v15Metric").value||"all",v4El("v17ViewMode").value||"matrix",v4El("v17ScaleFilter").value);
+ return v15MatrixData(v17ReportRows(),v4El("v15Unit").value,v4El("v16District").value,v16Selected,v4El("v15Metric").value||"all",v4El("v17ViewMode").value||"matrix",v20ScaleSelection);
 }
 function v15MatrixExport(data){
  if(data.summary){
@@ -4208,9 +4206,9 @@ function v15Render(){
  const locationLabel=data.single?data.label(data.locations[0]):data.locations.length+" district/unit row(s)";
  v4El("v15Scope").textContent=locationLabel+" • "+(ds.length?(pages===1?ds.length+" selected designation(s)":"Designations "+(start+1)+"–"+(start+ds.length)+" of "+data.designations.length+" • Page "+(v15Page+1)+" of "+pages):"No designations selected");
  v4El("v15Prev").disabled=v15Page===0;v4El("v15Next").disabled=v15Page>=pages-1;v4El("v16PageControls").hidden=pages<=1;
- v4El("v15Export").disabled=!data.locations.length||!data.designations.length;root.classList.toggle("v16-single",!!data.summary);
+ v4El("v15Export").disabled=v4El("v20Print").disabled=!data.locations.length||!data.designations.length;root.classList.toggle("v16-single",!!data.summary);
  root.replaceChildren();v17RenderScope(data);
- if(!ds.length){root.append(v3Text("p","Tick one or more designations above to view strength.","v2-note"));return;}
+ if(!ds.length){root.append(v3Text("p","Select one or more designations or pay scales to view strength.","v2-note"));return;}
  if(!data.locations.length){root.append(v3Text("p","No strength groups match this location.","v2-note"));return;}
  const table=document.createElement("table"),thead=document.createElement("thead"),top=document.createElement("tr"),sub=document.createElement("tr"),body=document.createElement("tbody");
  const addCell=(tr,n,f,i)=>{const cls=(n===null?"v15-missing":f[2])+(i===data.fields.length-1?" v15-end":"");tr.append(v3Text("td",n===null?"—":n.toLocaleString(),cls));};
@@ -4235,7 +4233,8 @@ function v15Render(){
 function v16RefreshMatrix(){v15Page=0;v15Render();v4El("v15Matrix").scrollLeft=0;}
 v4El("v15Unit").onchange=()=>{v16UpdateDistricts(v17ReportRows());v16RefreshMatrix();};
 for(const id of ["v16District","v15Metric","v17ViewMode"])v4El(id).onchange=v16RefreshMatrix;
-v4El("v17ScaleFilter").onchange=()=>{const rows=v17ReportRows();if(v4El("v17ScaleFilter").value){for(const d of v17DesignationsInScale(rows))v16Selected.add(v17Code(d));}v16RenderOptions(rows);v16RefreshMatrix();};
+v4El("v20AllScales").onclick=()=>{v20ScaleSelection=null;v20ApplyScales();};
+v4El("v20ClearScales").onclick=()=>{v20ScaleSelection=new Set();v20ApplyScales();};
 v4El("v16Search").oninput=()=>v16RenderOptions();
 v4El("v16SelectAll").onclick=()=>{for(const d of v17DesignationsInScale(v17ReportRows()))v16Selected.add(v17Code(d));v16RenderOptions();v16RefreshMatrix();};
 v4El("v17SelectMatching").onclick=()=>{const matching=v17Matching();v16Selected.clear();for(const d of matching)v16Selected.add(v17Code(d));v16RenderOptions();v16RefreshMatrix();};
@@ -4274,7 +4273,7 @@ function v10Render(){
  const districts=new Set(rows.filter(x=>x.unit==="District"&&PUNJAB_DISTRICTS.some(d=>v10Norm(d)===v10Norm(x.district))&&x.total>0).map(x=>v10Norm(x.district)));
  v2MetricCards("v10Overview",[["Sanctioned strength (recorded)",sums[0]],["Active strength",sums[1]],["Vacant posts (known)",sums[2]],["Excess staff (known)",sums[3]],["Listed districts represented",districts.size],["Awaiting joining",sums[6]],["Listed designations",V13_ESD_DESIGNATIONS.length+V14_EXTRA_DESIGNATIONS.length]]);
  const represented=v10State.rows.length;
- v4El("v10Coverage").textContent=v10StorageInvalid?"Staff strength storage could not be read. Restore a valid backup.":represented?"Demonstration figures entered for "+represented+" district/designation group(s); "+rows.filter(r=>r.sanctioned!=null).length+" groups have sanctioned figures. All figures are fictional, not official staffing data.":"Only demo employee records are counted so far. Load the fictitious dataset or import your own fictitious CSV.";
+ v4El("v10Coverage").textContent=v10StorageInvalid?"Staff strength storage could not be read. Restore a valid backup.":represented?represented.toLocaleString()+" recorded district/designation groups · "+rows.filter(r=>r.sanctioned!=null).length.toLocaleString()+" with sanctioned figures":"No aggregate strength figures entered. Use Edit Strength to enter figures or import CSV.";
  const reportRows=v17ReportRows(rows),designations=v15Designations(reportRows);
  const datalist=v4El("v10Designations");datalist.replaceChildren(...designations.map(d=>new Option(v17ScaleLabel(d)+" • "+v17Display(d),v17Display(d))));
  if(v10View==="view"){v16UpdateDistricts(reportRows);v17UpdateScales(reportRows);v16RenderOptions(reportRows);v15Render();}
@@ -4333,7 +4332,7 @@ v4El("v17ScaleReset").onclick=()=>{
  if(!d||v10StorageInvalid)return;
  const overrides={...v10State.scaleOverrides};delete overrides[v17Code(d)];
  if(!v10Commit({...v10State,scaleOverrides:overrides}))return;
- v10Render();msg.textContent=v17Display(d)+" — demo default restored.";
+ v10Render();msg.textContent=v17Display(d)+" — default restored.";
 };
 v4El("v10ExportHistory").onclick=()=>v3DownloadCsv("rescue1122-strength-adjustments.csv",[V10_HISTORY_HEADERS,...v10HistoryRows()]);
 v4El("v10Template").onclick=()=>v3DownloadCsv("staff-strength-template.csv",[["Unit","District","Designation","Sanctioned","Active"]]);
@@ -4365,15 +4364,6 @@ function v10CSVPlan(text){
  }
  return {...v10StrengthPlan(entries,demo?"Fictitious staff strength CSV import":"District/designation strength CSV import",demo?"Fictitious demo":"CSV"),count:entries.length};
 }
-v4El("v14LoadDemo").onclick=()=>{
- const msg=v4El("v14DemoMessage"),entries=V14_FICTITIOUS_STRENGTH.map(([unit,district,designation,sanctioned,total])=>({unit,district,designation,sanctioned,total}));
- if(!confirm("Load "+entries.length+" entirely fictional staff strength groups? This REPLACES all existing aggregate strength figures, but leaves employee profiles, transfers and adjustment history intact. Export a JSON backup first if you want to keep existing strength figures."))return;
- const plan=v10StrengthPlan(entries,"Load independently generated fictional staff dataset","Fictitious demo",true);
- if(plan.error){msg.textContent=plan.error;return;}
- if(!v10Commit(plan.next))return;
- v4El("v17ViewMode").value="matrix";v4El("v15Unit").value="District";v4El("v16District").value="";v4El("v17ScaleFilter").value="";v4El("v16Search").value="";v16Selected.clear();v16Selected.add(v17Code("Emergency Medical Technician"));v15Page=0;
- v10SetView("view");msg.textContent=entries.length+" fictitious staff strength groups loaded. All figures are demonstration data only.";
-};
 v4El("v10Import").onchange=async function(){
  const file=this.files?.[0],msg=v4El("v10ImportMessage");if(!file)return;
  try{
@@ -4498,6 +4488,219 @@ v4El("v12ResetDesignations").onclick=v12RestoreDraft;
 v12RenderLabels();
 if(!v12Loaded)v4El("v12EditStatus").textContent="Saved labels could not be read; showing original wording. Restore a valid backup or save corrected labels.";
 
+/* Version 20: dynamic employee scope, additive sample profiles, compact multi-selects and complete printable report. */
+function v20Specialization(value){
+ const raw=String(value||"").trim(),k=raw.toLowerCase();
+ return ({"electrical":"Electrical Engineering","mechanical":"Mechanical Engineering","civil":"Civil Engineering","biomedical":"Biomedical Engineering","operations":"Operations / Rescue","general medicine (mbbs)":"General Medicine"})[k]||raw||"Not recorded";
+}
+function v20PopulateEmployeeFilters(){
+ const designation=v4El("analyticsDesignation"),special=v4El("analyticsDiscipline");
+ const ds=new Map(),ss=new Map();
+ for(const emp of employees){
+  const d=v17DesignationLabel(emp.designation||"Not recorded"),k=v17Code(d);if(k&&!ds.has(k))ds.set(k,d);
+  const value=v20Specialization(emp.discipline);if(!ss.has(value.toLowerCase()))ss.set(value.toLowerCase(),value);
+ }
+ const selectedD=designation.value||"ALL",selectedS=special.value||"ALL";
+ const dvals=[...ds.values()].sort(v17Sort),svals=[...ss.values()].sort((a,b)=>a.localeCompare(b));
+ designation.replaceChildren(new Option("All Designations","ALL"),...dvals.map(d=>new Option(v17Display(d),d)));
+ designation.value=dvals.includes(selectedD)?selectedD:"ALL";
+ special.replaceChildren(new Option("All Specializations","ALL"),...svals.map(x=>new Option(x,x)));
+ special.value=svals.includes(selectedS)?selectedS:"ALL";
+}
+const V20_SAMPLE_MARK="rescue1122_sample_profiles_v20";
+const V20_SAMPLE_ROLES=[
+ ["Deputy Director (HR)",1],["Deputy Director (Finance)",1],["Deputy Director (Operations)",1],["Director (Medical)",1],["Director (Feet & Transport)",1],
+ ["District Emergency Officer",10],["Emergency Officer",10],["Rescue & Safety Officer",8],["Station Coordinator",10],
+ ["Lead EMTs",5],["Lead Fire Rescuer",5],["Emergency Medical Technician",20],["Fire/ DERT Rescuer",10],["Rescue Driver (LTV)",8],["Driver (HTV)",4],
+ ["Accountant",1],["Admin Officer",1],["Computer / IT Technician",1],["Junior Computer Operator",1],["Assistant HR Officer",1]
+].flatMap(([d,n])=>Array(n).fill(d));
+const V20_FIRST_NAMES=["Aamir","Bilal","Danish","Farhan","Hamza","Haris","Imran","Junaid","Kashif","Mansoor","Noman","Omar","Qasim","Rashid","Saad","Salman","Tahir","Usman","Waqas","Yasir"];
+const V20_LAST_NAMES=["Awan","Baig","Chaudhry","Farooq","Gill","Haq","Iqbal","Javed","Khan","Malik","Mirza","Nawaz","Qureshi","Raza","Saeed","Shah","Tariq","Waseem","Younis","Zafar"];
+const V20_FEMALE_NAMES=["Ayesha","Hira","Sana","Maryam","Nadia","Fatima","Iqra","Sadia","Zainab","Rabia"];
+const v20Code=i=>"DEMO-"+String(1001+i);
+const v20Cnic=i=>"00000-"+String(1000001+i)+"-0";
+const v20Date=(y,m,d)=>String(y)+"-"+String(m).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+function v20MissingCount(){
+ const codes=new Set(employees.map(x=>x.serviceNo));return V20_SAMPLE_ROLES.reduce((n,_,i)=>n+(!codes.has(v20Code(i))?1:0),0);
+}
+function v20UpdateSampleButton(){
+ const b=v4El("v20LoadProfiles");if(!b)return;const missing=v20MissingCount();b.hidden=missing===0;
+ b.textContent=missing===100?"Add 100 Sample Employees":"Add Missing Sample Employees ("+missing+")";
+}
+function v20SpecialtyFor(designation,i){
+ const d=v17Display(designation).toLowerCase();
+ if(d.includes("medical")||d.includes("lead emergency"))return d.includes("director")?"Emergency Medicine":"Emergency Medical Care";
+ if(d.includes("fire"))return "Fire & Rescue";
+ if(d.includes("driver")||d.includes("fleet"))return "Transport Operations";
+ if(d.includes("account")||d.includes("finance"))return "Finance & Accounts";
+ if(d.includes("computer"))return "Information Technology";
+ if(d.includes("human resource")||d.includes("admin")||d.includes("hr officer"))return "Human Resource Management";
+ return ["Operations / Rescue","Emergency Management","Electrical Engineering","Mechanical Engineering","Civil Engineering"][i%5];
+}
+function v20BuildProfilePlan(state,existing,oldHistory,oldExtras,oldLogs,today=v2Date()){
+ // Keep every existing employee and associated record. Replace one already-counted
+ // aggregate slot by one individually registered employee whenever such a slot exists.
+ const rows=state.rows.map(r=>({...r})),keySet=new Set(rows.map(v10Key)),byKey=new Map(rows.map(r=>[v10Key(r),r]));
+ const codes=new Set(existing.map(e=>e.serviceNo)),cnics=new Set(existing.map(e=>e.cnic).filter(Boolean));
+ const history={...oldHistory},extras={...oldExtras},logs={...oldLogs},added=[],adjustments=new Map();
+ const year=Number(today.slice(0,4)),baseYear=year-1;
+ let represented=0,conflicts=0;
+ for(const [i,role] of V20_SAMPLE_ROLES.entries()){
+  const code=v20Code(i),cnic=v20Cnic(i);
+  if(codes.has(code))continue;
+  if(cnics.has(cnic)||Object.hasOwn(history,code)||Object.hasOwn(extras,code)||Object.hasOwn(logs,code)){conflicts++;continue;}
+  const candidates=rows.filter(r=>r.extra>0&&v17Code(r.designation)===v17Code(role)).sort((a,b)=>a.district.localeCompare(b.district)||a.unit.localeCompare(b.unit));
+  let selected=null,allocation=null;
+  // The lookup is the same one used by staff-strength totals; no hidden double-count.
+  for(let j=0;j<candidates.length;j++){
+   const r=candidates[(i*7+j)%candidates.length],g=v14ProfileGroup({unitType:r.unit,district:r.district,designation:v17Display(role)},keySet),actual=byKey.get(v10Key(g));
+   if(actual?.extra>0){selected=r;allocation=actual;break;}
+  }
+  if(!selected){
+   const defaults=V14_FICTITIOUS_STRENGTH.filter(r=>v17Code(r[2])===v17Code(role)&&r[4]>0);
+   const fallback=defaults.length?defaults[(i*7)%defaults.length]:["District",PUNJAB_DISTRICTS[(i*7)%PUNJAB_DISTRICTS.length],role];
+   selected={unit:fallback[0],district:fallback[1],designation:role};
+  }
+  const district=selected.district,unit=selected.unit,design=v17Display(role),bps=String(v17Scale(role)??11),female=i%7===2||i===3;
+  const first=female?V20_FEMALE_NAMES[(i*3)%V20_FEMALE_NAMES.length]:V20_FIRST_NAMES[i%V20_FIRST_NAMES.length];
+  const surname=V20_LAST_NAMES[(Math.floor(i/10)*3+i*7)%V20_LAST_NAMES.length];
+  const specialist=v20SpecialtyFor(role,i),joinYear=year-((Number(bps)>=18?13:5)+(i%8)),joining=v20Date(joinYear,1+i%10,5+i%15);
+  const birthYear=joinYear-(23+i%6),dob=v20Date(birthYear,1+(i*3)%12,1+i%24);
+  const posting=unit==="HQ"?"Headquarters — "+specialist:unit==="Academy"?"Emergency Services Academy — "+specialist:district+" "+(design.includes("District Emergency Officer")?"District Office":"Rescue Station "+(1+i%4));
+  const unitCode=unit==="HQ"?"HQ-"+String(i+1).padStart(3,"0"):unit==="Academy"?"ACA-"+String(i+1).padStart(3,"0"):district.replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase()+"-"+String(1+i%4).padStart(2,"0");
+  const promotion=v20Date(year-3,1+i%10,5+i%15),fatherName=V20_FIRST_NAMES[(i+9)%20]+" "+surname;
+  const emp={serviceNo:code,cnic,name:first+" "+surname,designation:design,cadre:specialist.includes("Medicine")?"Doctor":specialist.includes("Engineering")?"Engineer":/Finance|Human Resource|Information Technology/.test(specialist)?"Admin":"Emergency",discipline:specialist,bps,unitType:unit,unitCode,district,dob,gender:female?"Female":"Male",bloodGroup:["A+","B+","O+","AB+","O-"][i%5],height:String(155+i%30)+" cm",medicalFitness:"Fit for Duty",joiningDate:joining,promotionDate:promotion,retirementDate:v20Date(birthYear+60,1+(i*3)%12,1+i%24),employmentType:"Regular",mobile:"000000"+String(10000+i),posting,status:"Active",deathDate:"",deathNotes:"",photoUrl:""};
+  if(allocation){
+   allocation.extra--;represented++;
+   const k=v10Key(allocation);if(!adjustments.has(k))adjustments.set(k,{row:allocation,n:0});
+   adjustments.get(k).n++;
+  }
+  codes.add(code);cnics.add(cnic);added.push(emp);
+  const posted=v20Date(baseYear,6,15),initial={date:joining,type:"Posting",note:"Initial appointment: "+posting},promoted={date:promotion,type:"Promotion",note:"Posted as "+design+" (BS-"+bps+")"};
+  history[code]=[promoted,initial];
+  const entitlement={"Casual Leave":{mode:"Limited",annual:24,prior:0},"Earned Leave":{mode:"Limited",annual:30,prior:i%4},"Medical Leave":{mode:"Record only"}};
+  const attend=[],requests=[];
+  // Recorded sample dates only, not assumed attendance on unrecorded days.
+  for(let m=1;m<=12;m++){
+   for(let day=1;day<=18;day++){
+    const date=v20Date(year,m,day);if(date>today)break;
+    const status=(day+i)%7===0?"Off":(day+i*3+m)%29===0?"Absent":day===9&&m%3===1?"Leave":"Present";
+    attend.push({date,status,note:status==="Leave"?"Approved leave":status==="Off"?"Rostered rest":status==="Absent"?"Unplanned absence":"Duty"});
+    if(status==="Leave")requests.push({id:"LV-"+code+"-"+m,year:String(year),type:"Casual Leave",applicationDate:v20Date(year,m,7),start:date,end:date,basis:"calendar",dates:[date],reason:"Personal leave",applicationRef:"LV-"+code+"-"+m,status:"Approved",decisionRef:"LV-"+code+"-"+m,decisions:[{status:"Approved",date:v20Date(year,m,8),authority:"Sample HR Officer",reference:"LV-"+code+"-"+m,note:"Approved",recordedAt:date+"T00:00:00Z"}]});
+   }
+  }
+  if(!attend.length)attend.push({date:today,status:"Present",note:"Duty"});
+  logs[code]=attend;
+  const serviceBook={fatherName,domicile:district,emergencyContact:"Family contact (sample)",emergencyPhone:"00000000000",initialDesignation:design,initialBps:bps,appointmentOrder:"DEMO-APT-"+(i+1),appointmentDate:joining,seniorityNo:String(i+1),probation:"Completed",regularizationDate:v20Date(joinYear+2,1+i%10,5+i%15),division:district,tehsil:district,postingDate:posted,postingOrder:"DEMO-POST-"+(i+1),heightCm:155+i%30,weightKg:53+i%33,fitnessDate:v20Date(baseYear,10,1),fitnessDue:v20Date(year+1,10,1),fitnessRemarks:"Fit for duty (sample)",licenceType:design.includes("Driver")?(design.includes("Heavy")||design.includes("HTV")?"HTV":"LTV"):"Not applicable",licenceExpiry:design.includes("Driver")?v20Date(year+2,1,1):"",vehicleCategory:design.includes("Driver")?"Emergency vehicle":"Not applicable",certExpiry:v20Date(year+1,12,1),leaveManagement:{entitlements:{[String(year)]:entitlement},requests},transferOrders:[]};
+  // Completed sample transfers are historical; they do not create a second staffing movement on import.
+  if(i%11===6&&unit==="District"){
+   const originDistrict=PUNJAB_DISTRICTS[(PUNJAB_DISTRICTS.indexOf(district)+7)%PUNJAB_DISTRICTS.length],origin={unitType:"District",district:originDistrict,unitCode:originDistrict.slice(0,3).toUpperCase()+"-01",station:originDistrict+" Rescue Station 1",division:originDistrict,tehsil:originDistrict,start:joining,reference:"DEMO-APT-"+(i+1)};
+   const destination={unitType:unit,district,unitCode,station:posting,division:district,tehsil:district};
+   const reference="DEMO-TR-"+(i+1),orderDate=v20Date(baseYear,6,10),relievedDate=v20Date(baseYear,6,14);
+   const event=(d)=>({date:d,reference,officer:"Sample HR Officer",note:"Historical sample",recordedAt:d+"T00:00:00Z"});
+   serviceBook.transferOrders.push({id:"TR-"+code,reference,type:"Administrative transfer",orderDate,effectiveDate:posted,authority:"Sample HR Wing",reason:"Administrative posting",directions:"",origin,destination,employee:{code,name:emp.name,designation:design,bps,cadre:emp.cadre,employmentType:emp.employmentType,gender:emp.gender,fatherName},status:"Joined",relieved:event(relievedDate),joined:{...event(posted),designation:design},clause:"",forwardAuto:true,templateVersion:"esd-paragraph"});
+   serviceBook.postingOrder=reference;history[code][1].note="Initial appointment: "+origin.station;history[code].unshift({date:posted,type:"Transfer",note:origin.station+" → "+posting+" | "+reference,transferId:"TR-"+code});
+  }
+  extras[code]={leaveBalance:"",attendanceNote:"Recorded sample days",currentAddress:"Sample address — "+district,permanentAddress:"Sample address — "+district,familyDetails:"Sample family record",childrenDetails:"Not recorded",educationInfo:Number(bps)>=16?"Bachelor's / Master's qualification (sample)":"Relevant professional qualification (sample)",coursesDone:"Basic rescue training; refresher course",performanceHistory:[{period:String(baseYear),grade:i%8===0?"B":"A",note:"Annual sample evaluation"},{period:String(baseYear-1),grade:i%5===0?"B":"A",note:"Annual sample evaluation"}],disciplineHistory:[],checklist:[true,true,true,true],serviceBook};
+ }
+ const now=new Date().toISOString(),strengthHistory=[...state.history];
+ // Reconciliation entries: totals unchanged, individually registered count increases.
+ const currentKeys=new Set(state.rows.map(v10Key)),registered=new Map();
+ for(const e of [...existing,...added])if(V4_ELIGIBLE.includes(e.status)){
+  const g=v14ProfileGroup(e,currentKeys),k=v10Key(g);registered.set(k,(registered.get(k)||0)+1);
+ }
+ for(const [key,{row,n}] of adjustments){
+  row.updatedAt=now;const total=row.extra+(registered.get(key)||0);
+  strengthHistory.unshift({unit:row.unit,district:row.district,designation:row.designation,previousTotal:total,newTotal:total,previousSanctioned:row.sanctioned,newSanctioned:row.sanctioned,registered:registered.get(key)||0,reason:"Linked "+n+" sample profile(s) to already-counted active staff.",source:"Manual",at:now});
+ }
+ const next=v10ParseState({rows,history:strengthHistory,scaleOverrides:state.scaleOverrides||{}});
+ return {added,represented,conflicts,next,employees:[...existing,...added],history,extras,logs};
+}
+function v20ClearOrRestore(key,value){if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}
+function v20AddProfiles(automatic=false){
+ if(v10StorageInvalid){if(!automatic)alert("Restore a valid staff strength backup before adding sample employees.");return false;}
+ // A malformed stored employee or attendance backup must not be overwritten.
+ for(const [key,type] of [[storageKey,"array"],[historyKey,"object"],[extrasKey,"object"],[attendanceKey,"object"],[strengthKey,"object"]]){
+  const raw=localStorage.getItem(key);if(raw===null)continue;
+  try{const val=JSON.parse(raw);if(type==="array"?!Array.isArray(val):!val||typeof val!=="object"||Array.isArray(val))throw Error("invalid");}
+  catch(e){if(!automatic)alert("Existing saved records could not be read. Restore a valid backup first.");return false;}
+ }
+ const plan=v20BuildProfilePlan(v10State,employees,serviceHistory,profileExtras,attendanceLogs);
+ if(!plan.next){if(!automatic)alert("The staff strength history limit has been reached. Export a backup first.");return false;}
+ if(!plan.added.length){if(plan.conflicts&&!automatic)alert("Some sample codes already have associated records. They have been left unchanged.");return !plan.conflicts;}
+ if(!automatic&&!confirm("Add "+plan.added.length+" sample profiles without overwriting existing employee records? "+plan.represented+" will be linked to staff already counted in strength."))return false;
+ const entries=[[storageKey,JSON.stringify(plan.employees)],[historyKey,JSON.stringify(plan.history)],[extrasKey,JSON.stringify(plan.extras)],[attendanceKey,JSON.stringify(plan.logs)],[strengthKey,JSON.stringify(plan.next)],[V20_SAMPLE_MARK,"1"]];
+ const old=entries.map(([k])=>[k,localStorage.getItem(k)]),written=[];
+ try{for(const [key,value] of entries){localStorage.setItem(key,value);written.push(key);}}
+ catch(e){for(const key of written.reverse())try{v20ClearOrRestore(key,old.find(([k])=>k===key)[1]);}catch(_){}if(!automatic)alert("Unable to save the sample profiles. Browser storage may be full. Existing records were retained.");return false;}
+ employees=plan.employees;serviceHistory=plan.history;profileExtras=plan.extras;attendanceLogs=plan.logs;v10State=plan.next;
+ if(!automatic){v3UpdateYears();resetAnalyticsScope();alert(plan.added.length+" sample employees added. "+plan.represented+" linked to existing active-strength slots."+(plan.conflicts?" "+plan.conflicts+" conflicting sample IDs skipped.":""));}
+ return true;
+}
+function v20InitializeDemo(){
+ // Reuse the saved/fictitious staff-strength dataset only for a first-time browser.
+ // A present (even empty) saved strength dataset is authoritative and never replaced.
+ if(localStorage.getItem(strengthKey)===null&&!v10StorageInvalid){
+  const current=v10Rows([]),lookup=new Map(current.map(r=>[r.key,r.registered]));
+  const entries=V14_FICTITIOUS_STRENGTH.map(([unit,district,designation,sanctioned,total])=>({unit,district,designation,sanctioned,total:Math.max(total,lookup.get(v10Key({unit,district,designation}))||0)}));
+  const plan=v10StrengthPlan(entries,"Initial demonstration staff-strength figures","Fictitious demo",true);
+  if(!plan.error)v10Commit(plan.next);
+ }
+ if(localStorage.getItem(V20_SAMPLE_MARK)===null){
+  if(v20AddProfiles(true))try{localStorage.setItem(V20_SAMPLE_MARK,"1");}catch(_){}
+ }
+}
+v4El("v20LoadProfiles").onclick=()=>v20AddProfiles(false);
+for(const [trigger,menu] of [["v20ScaleTrigger","v20ScaleMenu"],["v20DesignationTrigger","v20DesignationMenu"]]){
+ const btn=v4El(trigger),panel=v4El(menu);
+ btn.onclick=(e)=>{e.stopPropagation();const opening=panel.hidden;
+  for(const [t,m] of [["v20ScaleTrigger","v20ScaleMenu"],["v20DesignationTrigger","v20DesignationMenu"]]){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");}
+  if(opening){panel.hidden=false;btn.setAttribute("aria-expanded","true");if(trigger==="v20DesignationTrigger")v4El("v16Search").focus();}
+ };
+}
+document.addEventListener("click",e=>{
+ for(const [t,m,root] of [["v20ScaleTrigger","v20ScaleMenu","v20ScaleDropdown"],["v20DesignationTrigger","v20DesignationMenu","v20DesignationDropdown"]]){
+  if(!v4El(root).contains(e.target)){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");}
+ }
+});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;for(const [t,m] of [["v20ScaleTrigger","v20ScaleMenu"],["v20DesignationTrigger","v20DesignationMenu"]])if(!v4El(m).hidden){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");v4El(t).focus();}});
+
+function v20PrintReportHTML(data,scope,logos,generated){
+ const fmt=n=>n==null?"—":typeof n==="number"?n.toLocaleString("en-US"):esc(n);
+ const td=(x,cls="")=>'<td class="'+cls+'">'+fmt(x)+'</td>';
+ const th=x=>'<th>'+esc(x)+'</th>';
+ const reportTitle="STAFF STRENGTH REPORT",scopeText=[scope.unit,scope.district,scope.scales,scope.metric].filter(Boolean).map(esc).join(" · ");
+ const totals='<div class="summary">'+V15_FIELDS.map(f=>'<div><span>'+esc(f[1])+'</span><strong>'+fmt(data.combined(f[0]))+'</strong></div>').join("")+'</div>';
+ const list=data.designations.map(d=>v17Display(d)+" — "+v17ScaleLabel(d));
+ const selected='<p class="selection"><strong>Designations ('+list.length+'): </strong>'+list.map(esc).join("; ")+'</p>';
+ let tables="";
+ if(data.summary){
+  const h=data.summary.headers.length;
+  const row=(r,total=false)=>'<tr'+(total?' class="total"':'')+'>'+r.map((x,i)=>td(x,i<h?"left":data.fields[i-h]?.[2]||"")).join("")+'</tr>';
+  tables='<table><thead><tr>'+[...data.summary.headers,...data.fields.map(f=>f[1])].map(th).join("")+'</tr></thead><tbody>'+data.summary.items.map(r=>row(r)).join("")+row(data.summary.total,true)+'</tbody></table>';
+ }else{
+  const per=data.fields.length===4?2:data.fields.length===1?6:3;
+  for(let i=0;i<data.designations.length;i+=per){
+   const batch=data.designations.slice(i,i+per),titles=batch.map(d=>'<th colspan="'+data.fields.length+'" class="group">'+esc(v17Display(d)+" — "+v17ScaleLabel(d))+'</th>').join("");
+   const heads=batch.map(()=>data.fields.map(f=>'<th class="'+f[2]+'">'+esc(f[1])+'</th>').join("")).join("");
+   const rows=data.locations.map(loc=>'<tr>'+td(data.label(loc),"left")+batch.map(d=>data.fields.map(f=>td(data.cell(loc,d,f[0]),f[2])).join("")).join("")+'</tr>').join("");
+   const total='<tr class="total">'+td("Total (known)","left")+batch.map(d=>data.fields.map(f=>td(data.totals.get(d)[f[0]],f[2])).join("")).join("")+'</tr>';
+   tables+='<section class="report-group'+(i?' new-page':'')+'"><div class="group-title">Designations '+(i+1)+'–'+(i+batch.length)+' of '+data.designations.length+'</div><table><thead><tr><th rowspan="2" class="left">District / Unit</th>'+titles+'</tr><tr>'+heads+'</tr></thead><tbody>'+rows+total+'</tbody></table></section>';
+  }
+ }
+ return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff Strength Report</title><style>'+
+ '@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:16px;color:#241f30;font-size:12px;background:#fff}header{display:grid;grid-template-columns:48px 1fr 48px;gap:12px;align-items:center;border-bottom:2px solid #6552b1;padding:0 0 10px;text-align:center}header img{width:48px;height:48px;object-fit:contain}h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:4px 0;color:#54418d}.meta{margin:9px 0;line-height:1.4;color:#51495d}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.summary div{padding:7px 10px;background:#f4f0fb;border:1px solid #d9d1e7;border-radius:5px}.summary span{display:block;font-size:10px}.summary strong{font-size:16px}.selection{font-size:10px;line-height:1.35}.group-title{font-size:10px;font-weight:700;color:#54418d;margin:9px 0 5px}table{border-collapse:collapse;width:100%;table-layout:auto;font-size:10px;line-height:1.2}th,td{padding:3.5px 5px;border:1px solid #cfc9db;text-align:right;vertical-align:middle}th{background:#eee9f7;color:#4e3c7b;text-align:center;font-weight:700}.left{text-align:left}.group{font-size:10px}tbody tr:nth-child(even){background:#f9f7fc}.total td{background:#eee9f7;font-weight:700}.v15-active{color:#1b7245}.v15-vacant{color:#905a10}.v15-excess{color:#a93240}.report-note{font-size:9px;color:#6c6476;margin-top:10px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}.actions button{border:0;border-radius:7px;background:#6651aa;color:#fff;padding:10px 14px;font-weight:bold;cursor:pointer}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}@media print{body{margin:0}.actions{display:none}.new-page{break-before:page;page-break-before:always}table{font-size:8pt}th,td{padding:2.5px 4px}header,.summary{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
+ '</style></head><body><div class="actions"><button type="button" onclick="window.print()">Print / Save PDF</button></div><header><img src="'+esc(logos.rescue)+'" alt="Rescue 1122"><div><h1>Punjab Emergency Services Department</h1><h2>'+reportTitle+'</h2><div>Human Resource Wing</div></div><img src="'+esc(logos.punjab)+'" alt="Government of Punjab"></header><p class="meta"><strong>Scope: </strong>'+scopeText+'<br><strong>Prepared: </strong>'+esc(generated)+'</p>'+totals+selected+tables+'<p class="report-note">— = no figure recorded. Vacant and excess totals include recorded sanctioned posts only. Demonstration data; not an official staffing return.</p></body></html>';
+}
+v4El("v20Print").onclick=()=>{
+ const data=v15SelectedMatrix();if(!data.locations.length||!data.designations.length)return;
+ const w=window.open("","_blank");if(!w){alert("Allow pop-ups for the HR portal, then choose Print Report again.");return;}
+ const option=id=>{const el=v4El(id);return el.selectedOptions?.[0]?.textContent||el.value;};
+ const scope={unit:option("v15Unit"),district:option("v16District"),scales:v4El("v20ScaleLabel").textContent,metric:option("v15Metric")};
+ const logos={rescue:new URL("rescue-logo.png",location.href).href,punjab:new URL("punjab-logo.png",location.href).href};
+ w.document.open();w.document.write(v20PrintReportHTML(data,scope,logos,new Date().toLocaleString()));w.document.close();
+};
+
 // Provide year choices for stored data and the current year.
 const yearSelect=document.getElementById("analyticsYear");
 const currentYear=new Date().getFullYear();
@@ -4505,12 +4708,13 @@ const allYears=new Set([2025,2026,currentYear,currentYear+1]);
 for(const arr of Object.values(attendanceLogs)) if(Array.isArray(arr)) for(const item of arr) if(item && v2ValidDate(item.date)) allYears.add(Number(item.date.slice(0,4)));
 yearSelect.replaceChildren(...[...allYears].sort((a,b)=>b-a).map(y=>new Option(String(y),String(y))));
 yearSelect.value=String(currentYear);
+v20InitializeDemo();
 v3UpdateYears();
 if(!localStorage.getItem(storageKey)) saveRecords();
 if(!localStorage.getItem(attendanceKey)) saveAttendance();
 loadBackupStamp();
 populatePunjabDistricts();
-updateUnitScopeSummary();
+setSelectedUnitTypes(["District","HQ","Academy"]);
 v5ResetForm();
 render();
 </script>
@@ -4557,9 +4761,6 @@ render();
    });
  }
  // The overview is re-created after edits, imports and transfers. The fill rate reflects the same scope.
- document.querySelectorAll("[data-v19-target]").forEach(card=>card.addEventListener("click",()=>{
-   const nav=document.querySelector('.nav-btn[data-nav="'+card.dataset.v19Target+'"]');if(nav)nav.click();
- }));
  new MutationObserver(renderFill).observe(overview,{childList:true,subtree:false});
  renderFill();
 })();
