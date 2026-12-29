@@ -797,6 +797,22 @@ header{background:#fff;backdrop-filter:none}
 }
 
 </style>
+<style id="v21-strength-filter-style">
+.v21-toolbar.v15-toolbar{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.v21-toolbar .v21-trigger{min-height:62px;width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;gap:8px;padding:10px 13px}
+.v21-toolbar .v21-trigger-content{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;gap:4px;overflow:hidden}
+.v21-control-label{font-size:11px;color:#71677f;font-weight:650;line-height:1.25;white-space:normal}
+.v21-toolbar .v21-control-value{font-size:13px;color:inherit;font-weight:650;line-height:1.4;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.v21-toolbar .v21-popover{width:100%;min-width:min(300px,100vw - 48px);max-width:480px;left:0;right:auto;z-index:80}
+#v21MetricMenu{left:auto;right:0}
+.v21-toolbar .v21-checklist{max-height:290px;overflow-y:auto;overscroll-behavior:contain;display:grid;grid-template-columns:1fr}
+.v21-toolbar .v21-checklist label{min-height:40px}
+.v21-group-label{font-weight:700;font-size:11px;padding:8px 7px 3px;color:#6c5f86;text-transform:uppercase;letter-spacing:.04em}
+.v21-toolbar .v20-pop-actions{flex-wrap:wrap}
+.v17-scope-metrics{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important}
+.v17-scope-card.v15-active strong{color:#237c50}.v17-scope-card.v15-vacant strong{color:#a46d15}
+@media(max-width:800px){.v21-toolbar.v15-toolbar{grid-template-columns:1fr}.v21-toolbar .v21-popover{width:100%;min-width:0;max-width:none;left:0;right:0}}
+</style>
 </head>
 <body>
 
@@ -1195,24 +1211,33 @@ header{background:#fff;backdrop-filter:none}
         </div>
         <section id="v10-view-view">
           <div class="v20-report-actions"><button type="button" id="v15Export" class="secondary">Export Selected CSV</button><button type="button" id="v20Print">Print Report / Save PDF</button></div>
-          <div class="v15-toolbar">
-            <div><label class="v20-sr" for="v17ViewMode">View by</label><select id="v17ViewMode"><option value="matrix" selected>District &amp; designation</option><option value="designation">Designation totals</option><option value="district">District totals</option><option value="scale">Pay-scale totals</option></select></div>
-            <div><label class="v20-sr" for="v15Unit">Unit</label><select id="v15Unit"><option value="District" selected>District Units</option><option value="">All Units</option><option value="HQ">Headquarters</option><option value="Academy">Academy</option></select></div>
-            <div><label class="v20-sr" for="v16District">District / Location</label><select id="v16District"><option value="">All Districts</option></select></div>
-            <div class="v20-dropdown" id="v20ScaleDropdown">
-              <button type="button" class="ms-trigger v20-trigger" id="v20ScaleTrigger" aria-expanded="false" aria-controls="v20ScaleMenu" aria-label="Select Basic Pay Scales"><span id="v20ScaleLabel">All Scales</span><span aria-hidden="true">▾</span></button>
-              <div class="v20-popover" id="v20ScaleMenu" hidden><div class="v20-pop-title">Basic Pay Scales</div><div class="v20-pop-actions"><button type="button" class="secondary" id="v20AllScales">All Scales</button><button type="button" class="secondary" id="v20ClearScales">Clear selection</button></div><p class="v20-hint">Tick one or more scales.</p><div id="v20ScaleOptions" class="v20-scale-options"></div></div>
+          <div class="v15-toolbar v21-toolbar">
+            <div class="v20-dropdown" id="v21DistrictDropdown">
+              <button type="button" class="ms-trigger v20-trigger v21-trigger" id="v21DistrictTrigger" aria-expanded="false" aria-controls="v21DistrictMenu" aria-label="Select districts, headquarters or academy"><span class="v21-trigger-content"><span class="v21-control-label">District / Headquarters / Academy</span><span class="v21-control-value" id="v21DistrictLabel">All Districts</span></span><span aria-hidden="true">▾</span></button>
+              <div class="v20-popover v21-popover" id="v21DistrictMenu" hidden>
+                <div class="v20-pop-title">Locations <span class="v16-count" id="v21DistrictCount" role="status"></span></div>
+                <input type="search" id="v21DistrictSearch" aria-label="Search locations" placeholder="Search district or unit">
+                <div class="v20-pop-actions"><button type="button" class="secondary" id="v21AllDistricts">All Districts</button><button type="button" class="secondary" id="v21AllLocations">All Locations</button><button type="button" class="secondary" id="v21ClearDistricts">Clear all</button></div>
+                <div id="v21DistrictOptions" class="v16-checklist v21-checklist" aria-label="Location checklist"></div>
+              </div>
             </div>
             <div class="v20-dropdown" id="v20DesignationDropdown">
-              <button type="button" class="ms-trigger v20-trigger" id="v20DesignationTrigger" aria-expanded="false" aria-controls="v20DesignationMenu" aria-label="Select Designations"><span id="v20DesignationLabel">Designations</span><span aria-hidden="true">▾</span></button>
-              <div id="v20DesignationMenu" class="v20-popover v20-desig-popover" hidden>
+              <button type="button" class="ms-trigger v20-trigger v21-trigger" id="v20DesignationTrigger" aria-expanded="false" aria-controls="v20DesignationMenu" aria-label="Select designations with basic pay scale"><span class="v21-trigger-content"><span class="v21-control-label">Designation</span><span class="v21-control-value" id="v20DesignationLabel">Select Designations</span></span><span aria-hidden="true">▾</span></button>
+              <div id="v20DesignationMenu" class="v20-popover v21-popover" hidden>
                 <div class="v20-pop-title">Designations <span id="v16Count" class="v16-count" role="status"></span></div>
                 <input type="search" id="v16Search" aria-label="Search designations" placeholder="Search designation or scale">
                 <div class="v20-pop-actions"><button type="button" id="v16SelectAll" class="secondary">Select all</button><button type="button" id="v17SelectMatching" class="secondary" hidden>Select matching</button><button type="button" id="v16ClearAll" class="secondary">Clear all</button></div>
-                <div id="v16Options" class="v16-checklist" aria-label="Designation checklist"></div>
+                <div id="v16Options" class="v16-checklist v21-checklist" aria-label="Designation checklist"></div>
               </div>
             </div>
-            <div><label class="v20-sr" for="v15Metric">Strength figures</label><select id="v15Metric"><option value="all">Sanctioned, Active, Vacant &amp; Excess</option><option value="sanctioned">Sanctioned only</option><option value="total">Active only</option><option value="vacant">Vacant only</option><option value="excess">Excess only</option></select></div>
+            <div class="v20-dropdown" id="v21MetricDropdown">
+              <button type="button" class="ms-trigger v20-trigger v21-trigger" id="v21MetricTrigger" aria-expanded="false" aria-controls="v21MetricMenu" aria-label="Select strength figures"><span class="v21-trigger-content"><span class="v21-control-label">Strength</span><span class="v21-control-value" id="v21MetricLabel">Sanctioned, Active &amp; Vacant</span></span><span aria-hidden="true">▾</span></button>
+              <div class="v20-popover v21-popover" id="v21MetricMenu" hidden>
+                <div class="v20-pop-title">Strength figures</div>
+                <div class="v20-pop-actions"><button type="button" class="secondary" id="v21AllMetrics">Select all</button><button type="button" class="secondary" id="v21ClearMetrics">Clear all</button></div>
+                <div class="v16-checklist v21-checklist" id="v21MetricOptions" aria-label="Strength figures checklist"></div>
+              </div>
+            </div>
           </div>
           <div class="v17-scope-metrics" id="v17ScopeMetrics" aria-label="Selected strength totals"></div>
           <p id="v17Coverage" class="v2-note" role="status"></p>
@@ -4090,37 +4115,66 @@ function v15Designations(rows){
  for(const d of [...V17_MASTER,...rows.map(r=>r.designation)]){const canonical=v17DesignationLabel(d),key=v17Code(canonical);if(key&&!seen.has(key))seen.set(key,canonical);}
  return [...seen.values()].sort(v17Sort);
 }
-let v20ScaleSelection=null;
 const v20ScaleKey=d=>v17Scale(d)==null?"unknown":String(v17Scale(d));
 function v17MatchesScale(d,scale){return !scale||(scale instanceof Set?scale.has(v20ScaleKey(d)):v20ScaleKey(d)===String(scale));}
-function v17DesignationsInScale(rows){return v15Designations(rows).filter(d=>v17MatchesScale(d,v20ScaleSelection));}
-function v16UpdateDistricts(rows){
- const unit=v4El("v15Unit").value,values=[];
- if(!unit||unit==="District")values.push(...PUNJAB_DISTRICTS);
- for(const r of rows)if(!unit||r.unit===unit)values.push(r.district);
- v10SetOptions("v16District",v10Unique(values),unit==="District"?"All Districts":"All Locations");
+const v21LocationKey=(unit,district)=>JSON.stringify([v10Norm(unit),v10Norm(district)]);
+let v21DistrictSelection=null;
+const V21_FIELDS=V15_FIELDS.filter(f=>f[0]!=="excess");
+const v21Metrics=new Set(V21_FIELDS.map(f=>f[0]));
+function v21Locations(rows){
+ const locations=new Map();
+ const add=(unit,district)=>{
+  const k=v21LocationKey(unit,district);
+  if(!locations.has(k))locations.set(k,{unit,district,key:k,label:unit==="District"?district:v10Norm(district)===v10Norm(v10UnitLabel(unit))?v10UnitLabel(unit):v10UnitLabel(unit)+" • "+district});
+ };
+ for(const d of PUNJAB_DISTRICTS)add("District",d);
+ for(const r of rows)add(r.unit,r.district);
+ const rank={District:0,HQ:1,Academy:2};
+ return [...locations.values()].sort((a,b)=>(rank[a.unit]??3)-(rank[b.unit]??3)||a.label.localeCompare(b.label));
 }
-function v17UpdateScales(rows){
- const vals=[...new Set(v15Designations(rows).map(v17Scale).filter(x=>x!=null))].sort((a,b)=>b-a).map(String);
- vals.push("unknown");
- if(v20ScaleSelection){for(const n of [...v20ScaleSelection])if(!vals.includes(n))v20ScaleSelection.delete(n);}
- const root=v4El("v20ScaleOptions");root.replaceChildren();
- for(const n of vals){
-  const label=document.createElement("label"),box=document.createElement("input");box.type="checkbox";box.checked=!!v20ScaleSelection?.has(n);box.value=n;
-  const caption=n==="unknown"?"Unassigned scale":"BS-"+n.padStart(2,"0");
-  box.onchange=()=>{if(v20ScaleSelection===null)v20ScaleSelection=new Set();if(box.checked)v20ScaleSelection.add(n);else v20ScaleSelection.delete(n);v20ApplyScales();};
-  label.append(box,v3Text("span",caption));root.append(label);
+function v21SelectedLocations(locations){
+ return new Set(locations.filter(l=>v21DistrictSelection===null?l.unit==="District":v21DistrictSelection.has(l.key)).map(l=>l.key));
+}
+function v21UpdateDistrictLabel(locations){
+ const selected=v21SelectedLocations(locations),chosen=locations.filter(l=>selected.has(l.key)),districts=locations.filter(l=>l.unit==="District"),onlyDistricts=chosen.every(l=>l.unit==="District"),allDistricts=districts.length&&onlyDistricts&&chosen.length===districts.length;
+ const text=!chosen.length?"Select locations":allDistricts?"All Districts":chosen.length===locations.length?"All Locations":chosen.length===1?chosen[0].label:chosen.length===2?chosen.map(l=>l.label).join(", "):chosen.length+" "+(onlyDistricts?"Districts":"Locations")+" Selected";
+ v4El("v21DistrictLabel").textContent=text;
+ v4El("v21DistrictTrigger").title=chosen.map(l=>l.label).join(", ");
+ v4El("v21DistrictCount").textContent=chosen.length+" of "+locations.length;
+ v4El("v21ClearDistricts").disabled=!chosen.length;
+ v4El("v21AllDistricts").disabled=!!allDistricts;
+ v4El("v21AllLocations").disabled=chosen.length===locations.length;
+}
+function v21RenderDistrictOptions(rows=v17ReportRows()){
+ const locations=v21Locations(rows),chosen=v21SelectedLocations(locations),q=v10Norm(v4El("v21DistrictSearch").value),list=v4El("v21DistrictOptions");
+ list.replaceChildren();let previous=null,shown=0;
+ for(const l of locations){
+  if(q&&!v10Norm(l.label+" "+l.unit).includes(q))continue;
+  const group=l.unit==="District"?"Districts":l.unit==="HQ"?"Headquarters":l.unit==="Academy"?"Academy":"Other locations";
+  if(previous!==group){list.append(v3Text("div",group,"v21-group-label"));previous=group;}
+  const label=document.createElement("label"),box=document.createElement("input");box.type="checkbox";box.value=l.key;box.checked=chosen.has(l.key);
+  box.onchange=()=>{if(v21DistrictSelection===null)v21DistrictSelection=v21SelectedLocations(locations);if(box.checked)v21DistrictSelection.add(l.key);else v21DistrictSelection.delete(l.key);v21UpdateDistrictLabel(locations);v16RefreshMatrix();};
+  label.append(box,v3Text("span",l.label,"v17-option-name"));list.append(label);shown++;
  }
- const selected=v20ScaleSelection?[...v20ScaleSelection].sort((a,b)=>Number(b)-Number(a)):null;
- v4El("v20ScaleLabel").textContent=selected===null?"All Scales":selected.length===0?"No Scales":selected.length<=2?selected.map(n=>n==="unknown"?"Unassigned":"BS-"+n.padStart(2,"0")).join(", "):selected.length+" Scales Selected";
+ if(!shown)list.append(v3Text("p","No matching locations.","v2-note v16-empty"));
+ v21UpdateDistrictLabel(locations);
 }
-function v20ApplyScales(){
- const rows=v17ReportRows();
- v16Selected.clear();for(const d of v17DesignationsInScale(rows))v16Selected.add(v17Code(d));
- v17UpdateScales(rows);v16RenderOptions(rows);v16RefreshMatrix();
+function v21UpdateMetricLabel(){
+ const fields=V21_FIELDS.filter(f=>v21Metrics.has(f[0]));
+ v4El("v21MetricLabel").textContent=fields.length===3?"Sanctioned, Active & Vacant":fields.length?fields.map(f=>f[1]).join(" & "):"Select strength figures";
+ v4El("v21AllMetrics").disabled=fields.length===V21_FIELDS.length;v4El("v21ClearMetrics").disabled=!fields.length;
+}
+function v21RenderMetricOptions(){
+ const list=v4El("v21MetricOptions");list.replaceChildren();
+ for(const f of V21_FIELDS){
+  const label=document.createElement("label"),box=document.createElement("input");box.type="checkbox";box.value=f[0];box.checked=v21Metrics.has(f[0]);
+  box.onchange=()=>{if(box.checked)v21Metrics.add(f[0]);else v21Metrics.delete(f[0]);v21UpdateMetricLabel();v16RefreshMatrix();};
+  label.append(box,v3Text("span",f[1],"v17-option-name"));list.append(label);
+ }
+ v21UpdateMetricLabel();
 }
 function v17Matching(rows=v17ReportRows()){
- const q=v17Norm(v4El("v16Search").value),all=v17DesignationsInScale(rows);
+ const q=v17Norm(v4El("v16Search").value),all=v15Designations(rows);
  if(!q)return all;
  const exact=V17_MATCH.get(q);
  return all.filter(d=>exact?v17Code(d)===v17Code(exact):[v17Norm(d),v17Norm(v17Display(d)),v17Norm(v17ScaleLabel(d)),...Array.from(V17_MATCH).filter(([a,v])=>v17Code(v)===v17Code(d)).map(([a])=>a)].some(x=>x.includes(q)));
@@ -4134,7 +4188,7 @@ function v16UpdateCount(designations){
  v4El("v16SelectAll").disabled=!designations.length||selected.length===designations.length;
 }
 function v16RenderOptions(rows=v17ReportRows()){
- const list=v4El("v16Options"),designations=v17DesignationsInScale(rows),filtered=v17Matching(rows);
+ const list=v4El("v16Options"),designations=v15Designations(rows),filtered=v17Matching(rows);
  v4El("v17SelectMatching").hidden=!v10Clean(v4El("v16Search").value);
  v4El("v17SelectMatching").disabled=!filtered.length;
  list.replaceChildren();
@@ -4150,16 +4204,16 @@ function v16RenderOptions(rows=v17ReportRows()){
 function v17Aggregate(rows,field){
  const vals=rows.map(r=>r[field]).filter(n=>typeof n==="number");return vals.length?vals.reduce((n,x)=>n+x,0):null;
 }
-function v15MatrixData(rows,unit,district,selected,metric,mode="matrix",scale=""){
+function v15MatrixData(rows,unit,district,selected,metric,mode="matrix",scale="",locationKeys=null){
  const locations=new Map(),matchesDistrict=d=>!district||v10Norm(d)===v10Norm(district);
- const add=(u,d)=>{if(matchesDistrict(d)){const k=JSON.stringify([v10Norm(u),v10Norm(d)]);if(!locations.has(k))locations.set(k,{unit:u,district:d});}};
+ const add=(u,d)=>{if(matchesDistrict(d)&&(!locationKeys||locationKeys.has(v21LocationKey(u,d)))){const k=JSON.stringify([v10Norm(u),v10Norm(d)]);if(!locations.has(k))locations.set(k,{unit:u,district:d});}};
  if(!unit||unit==="District")for(const name of PUNJAB_DISTRICTS)add("District",name);
- const scope=rows.filter(r=>(!unit||r.unit===unit)&&matchesDistrict(r.district));
+ const scope=rows.filter(r=>(!unit||r.unit===unit)&&matchesDistrict(r.district)&&(!locationKeys||locationKeys.has(v21LocationKey(r.unit,r.district))));
  for(const r of scope)add(r.unit,r.district);
  const rank={District:0,HQ:1,Academy:2},locs=[...locations.values()].sort((a,b)=>(rank[a.unit]??3)-(rank[b.unit]??3)||a.district.localeCompare(b.district));
  const designations=v15Designations(rows).filter(d=>selected.has(v17Code(d))&&v17MatchesScale(d,scale));
  const allowed=new Set(designations.map(v17Code)),selectedRows=scope.filter(r=>allowed.has(v17Code(r.designation)));
- const fields=V15_FIELDS.filter(f=>metric==="all"||f[0]===metric);
+ const fields=V15_FIELDS.filter(f=>metric instanceof Set?metric.has(f[0]):metric==="all"||f[0]===metric);
  const map=new Map(selectedRows.map(r=>[v10Key(r),r]));
  const cell=(loc,d,f)=>{const r=map.get(v10Key({...loc,designation:d}));return r&&typeof r[f]==="number"?r[f]:null;};
  const byD=new Map(),byL=new Map(),byS=new Map();
@@ -4168,11 +4222,11 @@ function v15MatrixData(rows,unit,district,selected,metric,mode="matrix",scale=""
  for(const r of selectedRows){put(byD,v17Code(r.designation),r);put(byL,locKey(r),r);put(byS,v17ScaleLabel(r.designation),r);}
  const totals=new Map(designations.map(d=>[d,Object.fromEntries(fields.map(f=>[f[0],v17Aggregate(byD.get(v17Code(d))||[],f[0])]))]));
  const label=loc=>loc.unit==="District"?loc.district:v10UnitLabel(loc.unit)+" • "+loc.district;
- const single=Boolean(district)&&locs.length===1,combined=f=>v17Aggregate(selectedRows,f);
+ const single=locs.length===1,combined=f=>v17Aggregate(selectedRows,f);
  const groupMode=mode==="matrix"&&single?"designation":mode;
  let summary=null;
  const make=(headers,items,totalPrefix)=>({headers,items,total:[...totalPrefix,...fields.map(f=>combined(f[0]))]});
- if(groupMode==="designation")summary=make(["Basic Pay Scale","Designation"],designations.map(d=>[v17ScaleLabel(d),v17Display(d),...fields.map(f=>totals.get(d)[f[0]])]),["","Total (known figures)"]);
+ if(groupMode==="designation")summary=make(["Designation"],designations.map(d=>[v17Display(d)+" — "+v17ScaleLabel(d),...fields.map(f=>totals.get(d)[f[0]])]),["Total (known figures)"]);
  if(groupMode==="district")summary=make(["District / Unit"],locs.map(loc=>[label(loc),...fields.map(f=>v17Aggregate(byL.get(locKey(loc))||[],f[0]))]),["Total (known figures)"]);
  if(groupMode==="scale"){
   const scales=[...new Set(designations.map(v17ScaleLabel))].sort((a,b)=>b.localeCompare(a,undefined,{numeric:true})).filter(x=>x!=="Unassigned");if(designations.some(d=>v17Scale(d)==null))scales.push("Unassigned");
@@ -4181,21 +4235,21 @@ function v15MatrixData(rows,unit,district,selected,metric,mode="matrix",scale=""
  return {locations:locs,designations,fields,cell,totals,label,single,combined,mode,summary,selectedRows};
 }
 function v15SelectedMatrix(){
- return v15MatrixData(v17ReportRows(),v4El("v15Unit").value,v4El("v16District").value,v16Selected,v4El("v15Metric").value||"all",v4El("v17ViewMode").value||"matrix",v20ScaleSelection);
+ const rows=v17ReportRows();return v15MatrixData(rows,"","",v16Selected,v21Metrics,"matrix","",v21SelectedLocations(v21Locations(rows)));
 }
 function v15MatrixExport(data){
  if(data.summary){
   const scope=data.single?data.label(data.locations[0]):"Selected locations";
   return [["Scope",...data.summary.headers,...data.fields.map(f=>f[1])],...data.summary.items.map(r=>[scope,...r.map(x=>x??"")]),[scope,...data.summary.total.map(x=>x??"")]];
  }
- const header=["District / Unit",...data.designations.flatMap(d=>data.fields.map(f=>v17ScaleLabel(d)+" "+v17Display(d)+" - "+f[1]))];
+ const header=["District / Unit",...data.designations.flatMap(d=>data.fields.map(f=>v17Display(d)+" — "+v17ScaleLabel(d)+" - "+f[1]))];
  const lines=data.locations.map(loc=>[data.label(loc),...data.designations.flatMap(d=>data.fields.map(f=>data.cell(loc,d,f[0])??""))]);
  const total=["Total (known figures)",...data.designations.flatMap(d=>data.fields.map(f=>data.totals.get(d)[f[0]]??""))];
  return [header,...lines,total];
 }
 function v17RenderScope(data){
  const root=v4El("v17ScopeMetrics");root.replaceChildren();
- for(const f of V15_FIELDS){const card=document.createElement("div");card.className="v17-scope-card";const n=data.combined(f[0]);card.append(v3Text("small","Selected "+f[1]),v3Text("strong",n===null?"—":n.toLocaleString()));root.append(card);}
+ for(const f of data.fields){const card=document.createElement("div");card.className="v17-scope-card "+f[2];const n=data.combined(f[0]);card.append(v3Text("small","Selected "+f[1]),v3Text("strong",n===null?"—":n.toLocaleString()));root.append(card);}
  const aliases=data.selectedRows.filter(r=>r.sourceGroups>1).length;
  v4El("v17Coverage").textContent=data.selectedRows.length?data.selectedRows.length+" matching location/designation groups with records"+(aliases?" • "+aliases+" legacy alias group(s) combined for reporting; review overlapping historical entries if any.":""):"No recorded figures in this selection. A dash does not mean zero.";
 }
@@ -4206,10 +4260,11 @@ function v15Render(){
  const locationLabel=data.single?data.label(data.locations[0]):data.locations.length+" district/unit row(s)";
  v4El("v15Scope").textContent=locationLabel+" • "+(ds.length?(pages===1?ds.length+" selected designation(s)":"Designations "+(start+1)+"–"+(start+ds.length)+" of "+data.designations.length+" • Page "+(v15Page+1)+" of "+pages):"No designations selected");
  v4El("v15Prev").disabled=v15Page===0;v4El("v15Next").disabled=v15Page>=pages-1;v4El("v16PageControls").hidden=pages<=1;
- v4El("v15Export").disabled=v4El("v20Print").disabled=!data.locations.length||!data.designations.length;root.classList.toggle("v16-single",!!data.summary);
+ v4El("v15Export").disabled=v4El("v20Print").disabled=!data.locations.length||!data.designations.length||!data.fields.length;root.classList.toggle("v16-single",!!data.summary);
  root.replaceChildren();v17RenderScope(data);
- if(!ds.length){root.append(v3Text("p","Select one or more designations or pay scales to view strength.","v2-note"));return;}
- if(!data.locations.length){root.append(v3Text("p","No strength groups match this location.","v2-note"));return;}
+ if(!ds.length){root.append(v3Text("p","Select one or more designations to view strength.","v2-note"));return;}
+ if(!data.locations.length){root.append(v3Text("p","Select one or more locations to view staff strength.","v2-note"));return;}
+ if(!data.fields.length){root.append(v3Text("p","Select at least one strength figure.","v2-note"));return;}
  const table=document.createElement("table"),thead=document.createElement("thead"),top=document.createElement("tr"),sub=document.createElement("tr"),body=document.createElement("tbody");
  const addCell=(tr,n,f,i)=>{const cls=(n===null?"v15-missing":f[2])+(i===data.fields.length-1?" v15-end":"");tr.append(v3Text("td",n===null?"—":n.toLocaleString(),cls));};
  if(data.summary){
@@ -4221,7 +4276,7 @@ function v15Render(){
   for(const r of data.summary.items)add(r,false);add(data.summary.total,true);
  }else{
   const district=v3Text("th","District / Unit","v15-first");district.rowSpan=2;district.scope="col";top.append(district);
-  for(const d of ds){const g=v3Text("th",v17ScaleLabel(d)+" • "+v17Display(d),"v15-group v15-end");g.colSpan=data.fields.length;g.scope="colgroup";top.append(g);
+  for(const d of ds){const g=v3Text("th",v17Display(d)+" — "+v17ScaleLabel(d),"v15-group v15-end");g.colSpan=data.fields.length;g.scope="colgroup";top.append(g);
    for(const [i,f] of data.fields.entries()){const h=v3Text("th",f[1],f[2]+(i===data.fields.length-1?" v15-end":""));h.scope="col";sub.append(h);}}
   thead.append(top,sub);
   for(const loc of data.locations){const tr=document.createElement("tr");tr.append(v3Text("td",data.label(loc),"v15-first"));for(const d of ds)data.fields.forEach((f,i)=>addCell(tr,data.cell(loc,d,f[0]),f,i));body.append(tr);}
@@ -4231,17 +4286,19 @@ function v15Render(){
  table.append(thead,body);root.append(table);
 }
 function v16RefreshMatrix(){v15Page=0;v15Render();v4El("v15Matrix").scrollLeft=0;}
-v4El("v15Unit").onchange=()=>{v16UpdateDistricts(v17ReportRows());v16RefreshMatrix();};
-for(const id of ["v16District","v15Metric","v17ViewMode"])v4El(id).onchange=v16RefreshMatrix;
-v4El("v20AllScales").onclick=()=>{v20ScaleSelection=null;v20ApplyScales();};
-v4El("v20ClearScales").onclick=()=>{v20ScaleSelection=new Set();v20ApplyScales();};
+v4El("v21DistrictSearch").oninput=()=>v21RenderDistrictOptions();
+v4El("v21AllDistricts").onclick=()=>{v21DistrictSelection=null;v21RenderDistrictOptions();v16RefreshMatrix();};
+v4El("v21AllLocations").onclick=()=>{v21DistrictSelection=new Set(v21Locations(v17ReportRows()).map(l=>l.key));v21RenderDistrictOptions();v16RefreshMatrix();};
+v4El("v21ClearDistricts").onclick=()=>{v21DistrictSelection=new Set();v21RenderDistrictOptions();v16RefreshMatrix();};
+v4El("v21AllMetrics").onclick=()=>{for(const f of V21_FIELDS)v21Metrics.add(f[0]);v21RenderMetricOptions();v16RefreshMatrix();};
+v4El("v21ClearMetrics").onclick=()=>{v21Metrics.clear();v21RenderMetricOptions();v16RefreshMatrix();};
 v4El("v16Search").oninput=()=>v16RenderOptions();
-v4El("v16SelectAll").onclick=()=>{for(const d of v17DesignationsInScale(v17ReportRows()))v16Selected.add(v17Code(d));v16RenderOptions();v16RefreshMatrix();};
+v4El("v16SelectAll").onclick=()=>{for(const d of v15Designations(v17ReportRows()))v16Selected.add(v17Code(d));v16RenderOptions();v16RefreshMatrix();};
 v4El("v17SelectMatching").onclick=()=>{const matching=v17Matching();v16Selected.clear();for(const d of matching)v16Selected.add(v17Code(d));v16RenderOptions();v16RefreshMatrix();};
 v4El("v16ClearAll").onclick=()=>{v16Selected.clear();v16RenderOptions();v16RefreshMatrix();};
 v4El("v15Prev").onclick=()=>{v15Page--;v15Render();v4El("v15Matrix").scrollLeft=0;};
 v4El("v15Next").onclick=()=>{v15Page++;v15Render();v4El("v15Matrix").scrollLeft=0;};
-v4El("v15Export").onclick=()=>{const data=v15SelectedMatrix();if(data.locations.length&&data.designations.length)v3DownloadCsv("designation-wise-staff-strength.csv",v15MatrixExport(data));};
+v4El("v15Export").onclick=()=>{const data=v15SelectedMatrix();if(data.locations.length&&data.designations.length&&data.fields.length)v3DownloadCsv("designation-wise-staff-strength.csv",v15MatrixExport(data));};
 const V10_HISTORY_HEADERS=["Recorded At","Unit","District","Designation","Previous active","New active","Active change","Previous sanctioned","New sanctioned","Registered","Reason / reference","Source"];
 function v10HistoryRows(){return v10State.history.map(x=>[x.at.replace("T"," ").slice(0,19)+" UTC",v10UnitLabel(x.unit),x.district,v17Display(x.designation),x.previousTotal,x.newTotal,x.newTotal-x.previousTotal,x.previousSanctioned??"Not entered",x.newSanctioned??"Not entered",x.registered,x.reason,x.source]);}
 function v10MovementRows(){
@@ -4276,7 +4333,7 @@ function v10Render(){
  v4El("v10Coverage").textContent=v10StorageInvalid?"Staff strength storage could not be read. Restore a valid backup.":represented?represented.toLocaleString()+" recorded district/designation groups · "+rows.filter(r=>r.sanctioned!=null).length.toLocaleString()+" with sanctioned figures":"No aggregate strength figures entered. Use Edit Strength to enter figures or import CSV.";
  const reportRows=v17ReportRows(rows),designations=v15Designations(reportRows);
  const datalist=v4El("v10Designations");datalist.replaceChildren(...designations.map(d=>new Option(v17ScaleLabel(d)+" • "+v17Display(d),v17Display(d))));
- if(v10View==="view"){v16UpdateDistricts(reportRows);v17UpdateScales(reportRows);v16RenderOptions(reportRows);v15Render();}
+ if(v10View==="view"){v21RenderDistrictOptions(reportRows);v16RenderOptions(reportRows);v21RenderMetricOptions();v15Render();}
  else if(v10View==="edit"){v10EditStats();v17RenderScaleEditor(designations);}
  else {
   v4Table("v10History",V10_HISTORY_HEADERS,v10HistoryRows());
@@ -4651,26 +4708,23 @@ function v20InitializeDemo(){
  }
 }
 v4El("v20LoadProfiles").onclick=()=>v20AddProfiles(false);
-for(const [trigger,menu] of [["v20ScaleTrigger","v20ScaleMenu"],["v20DesignationTrigger","v20DesignationMenu"]]){
+const V21_POPUPS=[["v21DistrictTrigger","v21DistrictMenu","v21DistrictDropdown"],["v20DesignationTrigger","v20DesignationMenu","v20DesignationDropdown"],["v21MetricTrigger","v21MetricMenu","v21MetricDropdown"]];
+for(const [trigger,menu] of V21_POPUPS){
  const btn=v4El(trigger),panel=v4El(menu);
- btn.onclick=(e)=>{e.stopPropagation();const opening=panel.hidden;
-  for(const [t,m] of [["v20ScaleTrigger","v20ScaleMenu"],["v20DesignationTrigger","v20DesignationMenu"]]){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");}
-  if(opening){panel.hidden=false;btn.setAttribute("aria-expanded","true");if(trigger==="v20DesignationTrigger")v4El("v16Search").focus();}
+ btn.onclick=e=>{e.stopPropagation();const opening=panel.hidden;
+  for(const [t,m] of V21_POPUPS){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");}
+  if(opening){panel.hidden=false;btn.setAttribute("aria-expanded","true");}
  };
 }
-document.addEventListener("click",e=>{
- for(const [t,m,root] of [["v20ScaleTrigger","v20ScaleMenu","v20ScaleDropdown"],["v20DesignationTrigger","v20DesignationMenu","v20DesignationDropdown"]]){
-  if(!v4El(root).contains(e.target)){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");}
- }
-});
-document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;for(const [t,m] of [["v20ScaleTrigger","v20ScaleMenu"],["v20DesignationTrigger","v20DesignationMenu"]])if(!v4El(m).hidden){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");v4El(t).focus();}});
+document.addEventListener("click",e=>{for(const [t,m,root] of V21_POPUPS)if(!v4El(root).contains(e.target)){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");}});
+document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;for(const [t,m] of V21_POPUPS)if(!v4El(m).hidden){v4El(m).hidden=true;v4El(t).setAttribute("aria-expanded","false");v4El(t).focus();}});
 
 function v20PrintReportHTML(data,scope,logos,generated){
  const fmt=n=>n==null?"—":typeof n==="number"?n.toLocaleString("en-US"):esc(n);
  const td=(x,cls="")=>'<td class="'+cls+'">'+fmt(x)+'</td>';
  const th=x=>'<th>'+esc(x)+'</th>';
  const reportTitle="STAFF STRENGTH REPORT",scopeText=[scope.unit,scope.district,scope.scales,scope.metric].filter(Boolean).map(esc).join(" · ");
- const totals='<div class="summary">'+V15_FIELDS.map(f=>'<div><span>'+esc(f[1])+'</span><strong>'+fmt(data.combined(f[0]))+'</strong></div>').join("")+'</div>';
+ const totals='<div class="summary">'+data.fields.map(f=>'<div><span>'+esc(f[1])+'</span><strong>'+fmt(data.combined(f[0]))+'</strong></div>').join("")+'</div>';
  const list=data.designations.map(d=>v17Display(d)+" — "+v17ScaleLabel(d));
  const selected='<p class="selection"><strong>Designations ('+list.length+'): </strong>'+list.map(esc).join("; ")+'</p>';
  let tables="";
@@ -4689,14 +4743,14 @@ function v20PrintReportHTML(data,scope,logos,generated){
   }
  }
  return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Staff Strength Report</title><style>'+
- '@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:16px;color:#241f30;font-size:12px;background:#fff}header{display:grid;grid-template-columns:48px 1fr 48px;gap:12px;align-items:center;border-bottom:2px solid #6552b1;padding:0 0 10px;text-align:center}header img{width:48px;height:48px;object-fit:contain}h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:4px 0;color:#54418d}.meta{margin:9px 0;line-height:1.4;color:#51495d}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.summary div{padding:7px 10px;background:#f4f0fb;border:1px solid #d9d1e7;border-radius:5px}.summary span{display:block;font-size:10px}.summary strong{font-size:16px}.selection{font-size:10px;line-height:1.35}.group-title{font-size:10px;font-weight:700;color:#54418d;margin:9px 0 5px}table{border-collapse:collapse;width:100%;table-layout:auto;font-size:10px;line-height:1.2}th,td{padding:3.5px 5px;border:1px solid #cfc9db;text-align:right;vertical-align:middle}th{background:#eee9f7;color:#4e3c7b;text-align:center;font-weight:700}.left{text-align:left}.group{font-size:10px}tbody tr:nth-child(even){background:#f9f7fc}.total td{background:#eee9f7;font-weight:700}.v15-active{color:#1b7245}.v15-vacant{color:#905a10}.v15-excess{color:#a93240}.report-note{font-size:9px;color:#6c6476;margin-top:10px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}.actions button{border:0;border-radius:7px;background:#6651aa;color:#fff;padding:10px 14px;font-weight:bold;cursor:pointer}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}@media print{body{margin:0}.actions{display:none}.new-page{break-before:page;page-break-before:always}table{font-size:8pt}th,td{padding:2.5px 4px}header,.summary{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
- '</style></head><body><div class="actions"><button type="button" onclick="window.print()">Print / Save PDF</button></div><header><img src="'+esc(logos.rescue)+'" alt="Rescue 1122"><div><h1>Punjab Emergency Services Department</h1><h2>'+reportTitle+'</h2><div>Human Resource Wing</div></div><img src="'+esc(logos.punjab)+'" alt="Government of Punjab"></header><p class="meta"><strong>Scope: </strong>'+scopeText+'<br><strong>Prepared: </strong>'+esc(generated)+'</p>'+totals+selected+tables+'<p class="report-note">— = no figure recorded. Vacant and excess totals include recorded sanctioned posts only. Demonstration data; not an official staffing return.</p></body></html>';
+ '@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{font-family:Arial,Helvetica,sans-serif;margin:16px;color:#241f30;font-size:12px;background:#fff}header{display:grid;grid-template-columns:48px 1fr 48px;gap:12px;align-items:center;border-bottom:2px solid #6552b1;padding:0 0 10px;text-align:center}header img{width:48px;height:48px;object-fit:contain}h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:4px 0;color:#54418d}.meta{margin:9px 0;line-height:1.4;color:#51495d}.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0}.summary div{padding:7px 10px;background:#f4f0fb;border:1px solid #d9d1e7;border-radius:5px}.summary span{display:block;font-size:10px}.summary strong{font-size:16px}.selection{font-size:10px;line-height:1.35}.group-title{font-size:10px;font-weight:700;color:#54418d;margin:9px 0 5px}table{border-collapse:collapse;width:100%;table-layout:auto;font-size:10px;line-height:1.2}th,td{padding:3.5px 5px;border:1px solid #cfc9db;text-align:right;vertical-align:middle}th{background:#eee9f7;color:#4e3c7b;text-align:center;font-weight:700}.left{text-align:left}.group{font-size:10px}tbody tr:nth-child(even){background:#f9f7fc}.total td{background:#eee9f7;font-weight:700}.v15-active{color:#1b7245}.v15-vacant{color:#905a10}.v15-excess{color:#a93240}.report-note{font-size:9px;color:#6c6476;margin-top:10px}.actions{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}.actions button{border:0;border-radius:7px;background:#6651aa;color:#fff;padding:10px 14px;font-weight:bold;cursor:pointer}thead{display:table-header-group}tr{break-inside:avoid;page-break-inside:avoid}@media print{body{margin:0}.actions{display:none}.new-page{break-before:page;page-break-before:always}table{font-size:8pt}th,td{padding:2.5px 4px}header,.summary{-webkit-print-color-adjust:exact;print-color-adjust:exact}th,.total td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}'+
+ '</style></head><body><div class="actions"><button type="button" onclick="window.print()">Print / Save PDF</button></div><header><img src="'+esc(logos.rescue)+'" alt="Rescue 1122"><div><h1>Punjab Emergency Services Department</h1><h2>'+reportTitle+'</h2><div>Human Resource Wing</div></div><img src="'+esc(logos.punjab)+'" alt="Government of Punjab"></header><p class="meta"><strong>Scope: </strong>'+scopeText+'<br><strong>Prepared: </strong>'+esc(generated)+'</p>'+totals+selected+tables+'<p class="report-note">— = no figure recorded. Vacant totals include recorded sanctioned posts only. Demonstration data; not an official staffing return.</p></body></html>';
 }
 v4El("v20Print").onclick=()=>{
- const data=v15SelectedMatrix();if(!data.locations.length||!data.designations.length)return;
+ const data=v15SelectedMatrix();if(!data.locations.length||!data.designations.length||!data.fields.length)return;
  const w=window.open("","_blank");if(!w){alert("Allow pop-ups for the HR portal, then choose Print Report again.");return;}
- const option=id=>{const el=v4El(id);return el.selectedOptions?.[0]?.textContent||el.value;};
- const scope={unit:option("v15Unit"),district:option("v16District"),scales:v4El("v20ScaleLabel").textContent,metric:option("v15Metric")};
+ const label=v4El("v21DistrictLabel").textContent;
+ const scope={district:label.startsWith("All ")?label+" ("+data.locations.length+")":data.locations.map(data.label).join(", "),metric:data.fields.map(f=>f[1]).join(", ")};
  const logos={rescue:new URL("rescue-logo.png",location.href).href,punjab:new URL("punjab-logo.png",location.href).href};
  w.document.open();w.document.write(v20PrintReportHTML(data,scope,logos,new Date().toLocaleString()));w.document.close();
 };
