@@ -819,6 +819,46 @@ header{background:#fff;backdrop-filter:none}
 #section-form #formTitle{margin:0 0 15px}
 @media(max-width:760px){#section-strength .v5-module-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+<style id="v23-performance-style">
+.container.v23-performance-mode>:not(#section-performance){display:none!important}
+#section-performance .v5-module-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v23-filter-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;margin-bottom:15px}
+.v23-filter-grid>div{min-width:0}
+.v23-filter-grid label{display:block;font-weight:650;color:#6c657b;font-size:11px;margin-bottom:6px}
+.v23-filter-grid input,.v23-filter-grid select,.v23-filter-grid button.ms-trigger{width:100%;min-height:42px}
+.v23-popover{width:max(100%,255px);max-width:calc(100vw - 42px);z-index:85}
+.v23-popover .v20-pop-actions{flex-wrap:wrap;margin:8px 0}
+.v23-checks{grid-template-columns:1fr;max-height:275px}
+.v23-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:9px;margin:12px 0}
+.v23-metric{background:#faf8fd;border:1px solid #e6e0ef;border-radius:10px;padding:13px 11px;min-width:0}
+.v23-metric small{display:block;font-size:11px;font-weight:650;color:#736980;margin-bottom:6px}
+.v23-metric strong{color:#352846;font-size:22px;font-variant-numeric:tabular-nums}
+.v23-grade-A{--v23-color:#2c8b65;--v23-soft:#e8f5ef}
+.v23-grade-B{--v23-color:#6653aa;--v23-soft:#eeeaf8}
+.v23-grade-C{--v23-color:#b67a1d;--v23-soft:#fff5e3}
+.v23-grade-D{--v23-color:#bb4857;--v23-soft:#fcecef}
+.v23-grade-missing{--v23-color:#91869f;--v23-soft:#f0edf5}
+.v23-grade-review{--v23-color:#995425;--v23-soft:#fff0e4}
+.v23-metric[class*="v23-grade-"] strong{color:var(--v23-color)}
+.v23-dist-card,.v23-entry-card{border:1px solid #e5e0ed;border-radius:11px;background:#fff;padding:16px;margin:14px 0}
+.v23-dist-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:11px}
+.v23-dist-heading h4,.v23-entry-card h4{margin:0 0 10px;color:#403257}
+.v23-dist-heading span{font-size:12px;color:#736980}
+.v23-distribution{display:flex;height:22px;border-radius:6px;overflow:hidden;background:#efedf3}
+.v23-distribution>div{background:var(--v23-color);min-width:0}
+.v23-legend{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;color:#61596e;font-size:11px}
+.v23-legend>span{display:inline-flex;align-items:center;gap:6px}
+.v23-legend i{width:9px;height:9px;border-radius:3px;background:var(--v23-color)}
+.v23-report-actions{flex-wrap:wrap;gap:10px}.v23-report-actions>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.v23-report-actions select{width:auto;max-width:100%}
+.v23-register table{min-width:810px}.v23-register td{vertical-align:middle}.v23-register td:nth-child(6){min-width:135px;max-width:240px;white-space:normal}
+.v23-name{font-weight:650;color:#54428b;background:transparent;border:none;box-shadow:none;text-align:left;padding:0;text-decoration:underline}
+.v23-pill{display:inline-block;color:var(--v23-color,#625b72);background:var(--v23-soft,#f4f1f8);font-size:11px;font-weight:700;border-radius:6px;padding:5px 8px;white-space:nowrap}
+.v23-pagination{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0;color:#766a85;font-size:12px}
+.v23-entry-details{background:#f8f6fb;border:1px solid #e4dfed;border-radius:9px;padding:12px;line-height:1.5;color:#5b506d;font-size:13px}
+#v23-view-entry .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1100px){.v23-filter-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){#section-performance .v5-module-nav,.v23-filter-grid,#v23-view-entry .form-grid{grid-template-columns:1fr}.v23-popover{width:100%;max-width:100%}.v23-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.v23-report-actions>div{width:100%}.v23-dist-heading{align-items:flex-start}}
+</style>
 </head>
 <body>
 
@@ -854,6 +894,7 @@ header{background:#fff;backdrop-filter:none}
     <button type="button" class="nav-btn" data-nav="leavereport"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H5V3zM14 3v6h5M8 13h8M8 17h5"/></svg><span>Leave Management</span></button>
     <button type="button" class="nav-btn" data-nav="transfers"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg><span>Transfer &amp; Posting</span></button>
     <button type="button" class="nav-btn" data-nav="strength"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h17M5 16v-5h3v5M11 16V7h3v9M17 16V3h3v13"/></svg><span>Staff Strength</span></button>
+    <button type="button" class="nav-btn" data-nav="performance"><span aria-hidden="true" style="font-size:18px;line-height:1;width:20px;text-align:center">▤</span><span>Performance Management</span></button>
     <button type="button" class="nav-btn" data-nav="organogram"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="9" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v10M5 17v-5h14v5"/></svg><span>HR Organogram</span></button>
 
     <div class="nav-group-label">Utilities</div>
@@ -1366,6 +1407,63 @@ header{background:#fff;backdrop-filter:none}
           </div>
         </form>
       </div>
+        </section>
+      </div>
+
+      <div class="panel" id="section-performance" hidden>
+        <div class="v5-header"><div><h3>Performance Management</h3></div></div>
+        <div class="v5-module-nav v23-tabs" role="group" aria-label="Performance workspace">
+          <button type="button" data-v23-view="register" class="active" aria-pressed="true">Performance Register</button>
+          <button type="button" data-v23-view="entry" aria-pressed="false">Record Evaluation</button>
+          <button type="button" data-v23-view="summary" aria-pressed="false">Performance Summary</button>
+        </div>
+        <div id="v23Filters">
+          <div class="v23-filter-grid">
+            <div><label for="v23Year">Evaluation Year</label><select id="v23Year"></select></div>
+            <div class="v20-dropdown" id="v23LocationDrop">
+              <label for="v23LocationTrigger">District / Unit</label><button type="button" id="v23LocationTrigger" class="ms-trigger v20-trigger" aria-expanded="false" aria-controls="v23LocationMenu"><span id="v23LocationLabel">All Locations</span><span aria-hidden="true">▾</span></button>
+              <div id="v23LocationMenu" class="v20-popover v23-popover" hidden><input type="search" id="v23LocationSearch" placeholder="Search locations" aria-label="Search locations"><div class="v20-pop-actions"><button type="button" class="secondary" id="v23LocationAll">Select all</button><button type="button" class="secondary" id="v23LocationNone">Clear all</button></div><div class="v16-checklist v23-checks" id="v23LocationOptions"></div></div>
+            </div>
+            <div class="v20-dropdown" id="v23DesignationDrop">
+              <label for="v23DesignationTrigger">Designation</label><button type="button" id="v23DesignationTrigger" class="ms-trigger v20-trigger" aria-expanded="false" aria-controls="v23DesignationMenu"><span id="v23DesignationLabel">All Designations</span><span aria-hidden="true">▾</span></button>
+              <div id="v23DesignationMenu" class="v20-popover v23-popover" hidden><input type="search" id="v23DesignationSearch" placeholder="Search designation or BS" aria-label="Search designations"><div class="v20-pop-actions"><button type="button" class="secondary" id="v23DesignationAll">Select all</button><button type="button" class="secondary" id="v23DesignationNone">Clear all</button></div><div class="v16-checklist v23-checks" id="v23DesignationOptions"></div></div>
+            </div>
+            <div><label for="v23GradeFilter">Grade</label><select id="v23GradeFilter"><option value="">All Grades / Statuses</option><option value="A">Grade A</option><option value="B">Grade B</option><option value="C">Grade C</option><option value="D">Grade D</option><option value="missing">Not Recorded</option><option value="review">Needs Review</option></select></div>
+            <div><label for="v23EmployeeFilter">Employee</label><input type="search" id="v23EmployeeFilter" placeholder="Name or service code"></div>
+          </div>
+          <div id="v23Metrics" class="v23-metrics"></div>
+          <div class="v23-dist-card"><div class="v23-dist-heading"><h4>Grade Distribution</h4><span id="v23Coverage"></span></div><div id="v23Distribution" class="v23-distribution" aria-label="Grade distribution"></div><div id="v23Legend" class="v23-legend"></div></div>
+          <p id="v23Scope" class="v2-note" role="status"></p>
+        </div>
+        <section id="v23-view-register">
+          <div class="v3-section-title v23-report-actions"><h4>Annual Performance Register</h4><div><button type="button" class="secondary" id="v23Export">Export CSV</button> <button type="button" id="v23Print">Print Report / Save PDF</button></div></div>
+          <div class="v3-table v23-register" id="v23Register"></div>
+          <div class="v23-pagination"><button type="button" class="secondary" id="v23Prev">Previous</button><span id="v23Page" role="status"></span><button type="button" class="secondary" id="v23Next">Next</button></div>
+          <p class="v2-note">Not Recorded means no annual grade for the selected year. Needs Review indicates duplicate or invalid annual records. Districts and designations reflect current employee profiles. Non-annual periods remain in the employee performance history and are not counted as annual grades.</p>
+        </section>
+        <section id="v23-view-entry" hidden>
+          <div class="v23-entry-card">
+            <h4>Annual Performance Evaluation (PER)</h4>
+            <form id="v23Form" class="form-grid">
+              <div><label for="v23EntrySearch">Search Employee</label><input type="search" id="v23EntrySearch" placeholder="Name, service code or district"></div>
+              <div><label for="v23EntryEmployee">Select Employee</label><select id="v23EntryEmployee" required><option value="">Select employee</option></select></div>
+              <div id="v23EmployeeDetails" class="full v23-entry-details"></div>
+              <div><label for="v23EntryYear">Evaluation Year</label><input type="number" id="v23EntryYear" min="1900" max="2100" required></div>
+              <div><label for="v23EntryGrade">Performance Grade</label><select id="v23EntryGrade" required><option value="">Select grade</option><option value="A">A — Outstanding</option><option value="B">B — Good / Satisfactory</option><option value="C">C — Average / Needs Improvement</option><option value="D">D — Unsatisfactory</option></select></div>
+              <div><label for="v23Reviewer">Reporting Officer (optional)</label><input id="v23Reviewer" maxlength="150" placeholder="Name / designation"></div>
+              <div><label for="v23EvaluationDate">Evaluation Date (optional)</label><input type="date" id="v23EvaluationDate"></div>
+              <div class="full"><label for="v23Remarks">Performance Remarks</label><textarea id="v23Remarks" rows="4" maxlength="1500" placeholder="Enter evaluation remarks"></textarea></div>
+              <div id="v23EntryStatus" class="full v2-note" role="status"></div>
+              <div class="full"><button type="submit" id="v23SaveEvaluation">Save Evaluation</button> <button type="button" class="secondary" id="v23ClearEntry">Clear Form</button></div>
+            </form>
+            <p class="v2-note">Grades are entered by the reviewer. This demo does not automatically determine eligibility for promotion, discipline or any other personnel decision.</p>
+          </div>
+          <div class="v23-entry-card"><h4>Employee Performance History</h4><div id="v23History" class="v3-table"></div></div>
+        </section>
+        <section id="v23-view-summary" hidden>
+          <div class="v3-section-title v23-report-actions"><h4>Performance Summary</h4><div><select id="v23GroupBy" aria-label="Group summary by"><option value="district">District / Unit</option><option value="designation">Designation</option></select> <button type="button" class="secondary" id="v23SummaryExport">Export CSV</button> <button type="button" id="v23SummaryPrint">Print Report / Save PDF</button></div></div>
+          <div id="v23Summary" class="v3-table"></div>
+          <p class="v2-note">Evaluated = employees with exactly one valid annual grade. Percentage is based on employee records in the selected scope, not aggregate staff strength.</p>
         </section>
       </div>
 
@@ -2142,6 +2240,7 @@ document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
     v5Mode(btn.dataset.nav==="transfers");
     v10Mode(btn.dataset.nav==="strength");
     v11Mode(btn.dataset.nav==="organogram");
+    v23Mode(btn.dataset.nav==="performance");
     const target = document.getElementById("section-" + btn.dataset.nav);
     if(btn.dataset.nav==="analytics")window.scrollTo({top:0,behavior:"smooth"});else if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
   };
@@ -2550,6 +2649,7 @@ function render(){
   v3RenderReport();
   v4RenderReport();
   if(!v4El("section-strength").hidden)v10Render();
+  v23RefreshIfOpen();
 }
 function getInitials(name){ return String(name||"HR").split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase() || "HR"; }
 
@@ -2708,7 +2808,7 @@ function renderPerformance(serviceNo){
     const li = document.createElement("li"); li.className = "perf-item";
     li.innerHTML = `<div><div class="history-meta">${esc(item.period||"-")} • <span class="grade-pill grade-${["A","B","C","D"].includes(item.grade)?item.grade:""}">Grade ${esc(item.grade||"-")}</span></div><div>${esc(item.note||"")}</div></div>`;
     const del = document.createElement("button"); del.type = "button"; del.className = "mini-del"; del.textContent = "Remove";
-    del.onclick = () => { ex.performanceHistory.splice(idx,1); saveExtras(); openProfile(serviceNo); setActiveTab("performance"); };
+    del.onclick = () => { ex.performanceHistory.splice(idx,1); saveExtras(); openProfile(serviceNo); setActiveTab("performance"); v23RefreshIfOpen(); };
     li.appendChild(del); list.appendChild(li);
   });
 }
@@ -2784,8 +2884,12 @@ document.getElementById("attendanceForm").onsubmit = function(e){
 document.getElementById("performanceForm").onsubmit = function(e){
   e.preventDefault(); if(!activeProfileServiceNo) return;
   const ex = getExtras(activeProfileServiceNo);
-  ex.performanceHistory.unshift({period:document.getElementById("perfPeriod").value.trim(),grade:document.getElementById("perfGrade").value,note:document.getElementById("perfNote").value.trim()});
-  saveExtras(); this.reset(); openProfile(activeProfileServiceNo); setActiveTab("performance");
+  const period=document.getElementById("perfPeriod").value.trim(),year=v23YearOf(period),record={period,grade:document.getElementById("perfGrade").value,note:document.getElementById("perfNote").value.trim()};
+  if(!period)return alert("Enter the evaluation period.");
+  if(year!==null&&v23Annual(activeProfileServiceNo,year).entries.length)return alert("An annual evaluation for this year already exists. Use Performance Management to update it.");
+  const previous=ex.performanceHistory;ex.performanceHistory=year!==null?v23SavePlan(previous,year,record):[record,...previous];
+  try{saveExtras();}catch(err){ex.performanceHistory=previous;return alert("Could not save the performance record.");}
+  this.reset(); openProfile(activeProfileServiceNo); setActiveTab("performance");v23RefreshIfOpen();
 };
 document.getElementById("disciplineForm").onsubmit = function(e){
   e.preventDefault(); if(!activeProfileServiceNo) return;
@@ -3528,7 +3632,7 @@ v4El("v6ViceEmployee").onchange=()=>v6SetMode(true);
 v4El("v7Ground").onchange=()=>{v4El("v7GroundBox").hidden=v4El("v7Ground").value!=="custom";};
 
 function v5Mode(on){
- v10Mode(false);v11Mode(false);
+ v10Mode(false);v11Mode(false);v23Mode(false);
  const section=v4El("section-transfers"),container=section.parentElement;container.classList.toggle("v5-transfer-mode",on);section.hidden=!on;
  if(on){v5RefreshEmployeeList();v5EmployeeDetails();v4RenderReport();}
 }
@@ -4764,6 +4868,216 @@ v4El("v20Print").onclick=()=>{
  const logos={rescue:new URL("rescue-logo.png",location.href).href,punjab:new URL("punjab-logo.png",location.href).href};
  w.document.open();w.document.write(v20PrintReportHTML(data,scope,logos,new Date().toLocaleString()));w.document.close();
 };
+
+/* Performance Management — one annual evaluation per employee, using existing profile extras. */
+const V23_GRADES=["A","B","C","D"],V23_KEYS=[...V23_GRADES,"missing","review"],V23_LABELS={A:"Grade A",B:"Grade B",C:"Grade C",D:"Grade D",missing:"Not Recorded",review:"Needs Review"};
+const v23El=id=>document.getElementById(id);
+let v23View="register",v23Page=0,v23LocationSelection=null,v23DesignationSelection=null;
+const v23YearOf=period=>/^\s*(19\d{2}|20\d{2}|2100)\s*$/.test(String(period??""))?Number(String(period).trim()):null;
+const v23YearNow=()=>new Date().getFullYear();
+const v23HistoryFor=code=>Array.isArray(profileExtras[code]?.performanceHistory)?profileExtras[code].performanceHistory.filter(x=>x&&typeof x==="object"):[];
+function v23Annual(code,year){
+ const entries=v23HistoryFor(code).filter(p=>v23YearOf(p.period)===Number(year));
+ if(!entries.length)return {status:"missing",entries,record:null};
+ if(entries.length!==1||!V23_GRADES.includes(entries[0].grade))return {status:"review",entries,record:null};
+ return {status:entries[0].grade,entries,record:entries[0]};
+}
+const v23Location=emp=>({unit:emp.unitType||"District",district:v10Clean(emp.district)||"Not recorded"});
+const v23LocKey=emp=>{const l=v23Location(emp);return v21LocationKey(l.unit,l.district);};
+const v23LocLabel=emp=>{const l=v23Location(emp);return l.unit==="District"?l.district:v10UnitLabel(l.unit)+" • "+l.district;};
+const v23Desig=emp=>v17DesignationLabel(emp.designation||"Not recorded");
+const v23DesigLabel=emp=>v17Display(v23Desig(emp))+" — "+v17ScaleLabel(v23Desig(emp));
+const v23EmployeeText=emp=>[emp.serviceNo,emp.name,emp.district,emp.designation,v17Display(v23Desig(emp)),v17ScaleLabel(v23Desig(emp)),emp.posting].join(" ");
+function v23LocationChoices(){
+ const map=new Map(PUNJAB_DISTRICTS.map(d=>[v21LocationKey("District",d),{key:v21LocationKey("District",d),label:d}]));
+ for(const e of employees)map.set(v23LocKey(e),{key:v23LocKey(e),label:v23LocLabel(e)});
+ for(const r of v17ReportRows())if(r.unit!=="District"){
+  const e={unitType:r.unit,district:r.district};map.set(v23LocKey(e),{key:v23LocKey(e),label:v23LocLabel(e)});
+ }
+ return [...map.values()].sort((a,b)=>a.label.localeCompare(b.label));
+}
+function v23DesignationChoices(){
+ const map=new Map();
+ for(const e of employees){const d=v23Desig(e);map.set(v17Code(d),{key:v17Code(d),label:v23DesigLabel(e),d});}
+ return [...map.values()].sort((a,b)=>v17Sort(a.d,b.d));
+}
+function v23Selections(kind){return kind==="Location"?v23LocationSelection:v23DesignationSelection;}
+function v23Assign(kind,value){if(kind==="Location")v23LocationSelection=value;else v23DesignationSelection=value;}
+function v23Choices(kind){return kind==="Location"?v23LocationChoices():v23DesignationChoices();}
+function v23RenderChecklist(kind){
+ const choices=v23Choices(kind),selected=v23Selections(kind),query=v10Norm(v23El("v23"+kind+"Search").value),root=v23El("v23"+kind+"Options");
+ const label=v23El("v23"+kind+"Label"),current=choices.filter(x=>selected===null||selected.has(x.key));
+ label.textContent=current.length===choices.length?(kind==="Location"?"All Locations":"All Designations"):current.length===1?current[0].label:current.length?current.length+" Selected":"None Selected";
+ v23El("v23"+kind+"Trigger").title=current.map(x=>x.label).join(", ");
+ root.replaceChildren();
+ for(const item of choices){
+  if(query&&!v10Norm(item.label).includes(query)&&!(kind==="Designation"&&v17Code(query)===item.key))continue;
+  const lab=document.createElement("label"),cb=document.createElement("input");
+  cb.type="checkbox";cb.checked=selected===null||selected.has(item.key);
+  cb.onchange=()=>{let set=v23Selections(kind);if(set===null)set=new Set(choices.map(x=>x.key));if(cb.checked)set.add(item.key);else set.delete(item.key);v23Assign(kind,set);v23Page=0;v23RenderReport();const chosen=choices.filter(x=>set.has(x.key));label.textContent=chosen.length===choices.length?(kind==="Location"?"All Locations":"All Designations"):chosen.length===1?chosen[0].label:chosen.length?chosen.length+" Selected":"None Selected";v23El("v23"+kind+"Trigger").title=chosen.map(x=>x.label).join(", ");};
+  lab.append(cb,v3Text("span",item.label,"v17-option-name"));root.append(lab);
+ }
+ if(!root.children.length)root.append(v3Text("p","No matching options.","v2-note"));
+}
+function v23RefreshYears(){
+ const el=v23El("v23Year"),old=el.value,now=v23YearNow(),ys=new Set([now,now-1,now-2,now-3,now-4]),recorded=new Set();
+ for(const e of employees)for(const p of v23HistoryFor(e.serviceNo)){const y=v23YearOf(p.period);if(y!==null){ys.add(y);recorded.add(y);}}
+ if(v23YearOf(old)!==null)ys.add(Number(old));
+ el.replaceChildren(...[...ys].sort((a,b)=>b-a).map(y=>new Option(String(y),String(y))));
+ el.value=old&&ys.has(Number(old))?old:String(recorded.has(now)?now:[...recorded].sort((a,b)=>b-a)[0]??now);
+}
+function v23Rows(year,locationSelection,designationSelection,grade,query){
+ const q=v10Norm(query);
+ const rows=[];
+ for(const emp of employees){
+  if(locationSelection!==null&&!locationSelection.has(v23LocKey(emp)))continue;
+  if(designationSelection!==null&&!designationSelection.has(v17Code(v23Desig(emp))))continue;
+  if(q&&!v10Norm(v23EmployeeText(emp)).includes(q))continue;
+  const annual=v23Annual(emp.serviceNo,year);
+  if(grade&&grade!==annual.status)continue;
+  rows.push({emp,...annual});
+ }
+ return rows.sort((a,b)=>v17Sort(v23Desig(a.emp),v23Desig(b.emp))||String(a.emp.name).localeCompare(String(b.emp.name))||String(a.emp.serviceNo).localeCompare(String(b.emp.serviceNo)));
+}
+function v23CurrentRows(){return v23Rows(Number(v23El("v23Year").value),v23LocationSelection,v23DesignationSelection,v23El("v23GradeFilter").value,v23El("v23EmployeeFilter").value);}
+function v23Counts(rows){
+ const counts=Object.fromEntries(V23_KEYS.map(k=>[k,0]));for(const row of rows)counts[row.status]++;
+ const evaluated=V23_GRADES.reduce((n,k)=>n+counts[k],0);
+ return {counts,total:rows.length,evaluated,rate:rows.length?100*evaluated/rows.length:null};
+}
+function v23Summaries(rows,kind){
+ const map=new Map();
+ for(const r of rows){const key=kind==="designation"?v17Code(v23Desig(r.emp)):v23LocKey(r.emp),label=kind==="designation"?v23DesigLabel(r.emp):v23LocLabel(r.emp);if(!map.has(key))map.set(key,{label,rows:[],designation:v23Desig(r.emp)});map.get(key).rows.push(r);}
+ return [...map.values()].sort((a,b)=>kind==="designation"?v17Sort(a.designation,b.designation):a.label.localeCompare(b.label)).map(g=>({label:g.label,...v23Counts(g.rows)}));
+}
+const v23GradeText=row=>V23_LABELS[row.status]||"Needs Review";
+const v23RowValues=r=>[r.emp.serviceNo,r.emp.name,v23LocLabel(r.emp),v23DesigLabel(r.emp),r.emp.status||"Not recorded",v23GradeText(r),r.record?.note||"",r.record?.reviewer||"",r.record?.evaluatedOn||""];
+const V23_HEADERS=["Service Code","Employee Name","District / Unit","Designation","Employment Status","Grade","Remarks","Reporting Officer","Evaluation Date"];
+const V23_SUM_HEADERS=["District / Unit or Designation","Employees","A","B","C","D","Not Recorded","Needs Review","Evaluated","Completion %"];
+function v23SummaryValues(s){return [s.label,s.total,...V23_KEYS.map(k=>s.counts[k]),s.evaluated,s.rate===null?"—":s.rate.toFixed(1)+"%"];}
+function v23SummaryTable(rows,kind){return [[kind==="designation"?"Designation":"District / Unit",...V23_SUM_HEADERS.slice(1)],...v23Summaries(rows,kind).map(v23SummaryValues),v23SummaryValues({label:"Total",...v23Counts(rows)})];}
+function v23RegisterTable(rows){
+ const root=v23El("v23Register");root.replaceChildren();
+ const per=20,pages=Math.max(1,Math.ceil(rows.length/per));v23Page=Math.min(Math.max(0,v23Page),pages-1);
+ v23El("v23Prev").disabled=v23Page===0;v23El("v23Next").disabled=v23Page>=pages-1;
+ v23El("v23Page").textContent=rows.length?(v23Page*per+1)+"–"+Math.min(rows.length,(v23Page+1)*per)+" of "+rows.length:"0 records";
+ if(!rows.length){root.append(v3Text("p","No matching employee records.","v2-note"));return;}
+ const table=document.createElement("table"),head=document.createElement("thead"),tr=document.createElement("tr"),body=document.createElement("tbody");
+ for(const h of ["Code","Name","District / Unit","Designation","Grade","Remarks","Action"])tr.append(v3Text("th",h));head.append(tr);
+ for(const r of rows.slice(v23Page*per,(v23Page+1)*per)){
+  const line=document.createElement("tr"),name=document.createElement("td"),b=document.createElement("button"),grade=document.createElement("td"),action=document.createElement("td"),edit=document.createElement("button");
+  b.type="button";b.className="v23-name";b.textContent=r.emp.name;b.onclick=()=>{openProfile(r.emp.serviceNo);setActiveTab("performance");};name.append(b);
+  grade.append(v3Text("span",v23GradeText(r),"v23-pill v23-grade-"+r.status));
+  edit.type="button";edit.className="secondary";edit.textContent=r.status==="missing"?"Record":r.status==="review"?"Review":"Edit";edit.onclick=()=>v23OpenEntry(r.emp.serviceNo,Number(v23El("v23Year").value));action.append(edit);
+  line.append(v3Text("td",r.emp.serviceNo),name,v3Text("td",v23LocLabel(r.emp)),v3Text("td",v23DesigLabel(r.emp)),grade,v3Text("td",r.record?.note||"—"),action);body.append(line);
+ }
+ table.append(head,body);root.append(table);
+}
+function v23RenderReport(){
+ const rows=v23CurrentRows(),stats=v23Counts(rows),root=v23El("v23Metrics"),bar=v23El("v23Distribution"),legend=v23El("v23Legend");root.replaceChildren();bar.replaceChildren();legend.replaceChildren();
+ for(const [label,value,key] of [["Employee Records",stats.total,""],["Evaluated",stats.evaluated,""],...V23_KEYS.map(k=>[V23_LABELS[k],stats.counts[k],k])]){
+  const card=document.createElement("div");card.className="v23-metric"+(key?" v23-grade-"+key:"");card.append(v3Text("small",label),v3Text("strong",value.toLocaleString()));root.append(card);
+ }
+ for(const k of V23_KEYS){
+  if(stats.counts[k]){const seg=document.createElement("div");seg.className="v23-grade-"+k;seg.style.flexGrow=String(stats.counts[k]);seg.title=V23_LABELS[k]+": "+stats.counts[k];bar.append(seg);}
+  const item=document.createElement("span"),dot=document.createElement("i");item.className="v23-grade-"+k;item.append(dot,document.createTextNode(V23_LABELS[k]+" · "+stats.counts[k]));legend.append(item);
+ }
+ v23El("v23Coverage").textContent=stats.rate===null?"No matching records":stats.rate.toFixed(1)+"% evaluated";
+ v23El("v23Scope").textContent=v23El("v23Year").value+" • "+rows.length+" employee record(s) • "+stats.evaluated+" valid annual evaluation(s)";
+ for(const id of ["v23Export","v23Print","v23SummaryExport","v23SummaryPrint"])v23El(id).disabled=!rows.length;
+ if(v23View==="register")v23RegisterTable(rows);
+ if(v23View==="summary"){const table=v23SummaryTable(rows,v23El("v23GroupBy").value);v4Table("v23Summary",table[0],rows.length?table.slice(1):[]);}
+}
+function v23EntryEmployees(){
+ const sel=v23El("v23EntryEmployee"),old=sel.value,q=v10Norm(v23El("v23EntrySearch").value);
+ const sorted=employees.filter(e=>!q||v10Norm(v23EmployeeText(e)).includes(q)||String(e.serviceNo)===old).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+ sel.replaceChildren(new Option("Select employee",""),...sorted.map(e=>new Option(e.name+" — "+e.serviceNo+" — "+v23LocLabel(e),e.serviceNo)));
+ if(sorted.some(e=>String(e.serviceNo)===old))sel.value=old;
+}
+function v23EntryEmployee(){return employees.find(e=>String(e.serviceNo)===v23El("v23EntryEmployee").value);}
+function v23LoadEntry(){
+ const e=v23EntryEmployee(),year=v23YearOf(v23El("v23EntryYear").value),details=v23El("v23EmployeeDetails"),msg=v23El("v23EntryStatus");
+ details.textContent=e?e.name+" • "+e.serviceNo+" • "+v23DesigLabel(e)+" • "+v23LocLabel(e)+(e.posting?" • "+e.posting:""):"Select an employee to view their profile and performance history.";
+ for(const id of ["v23EntryGrade","v23Reviewer","v23EvaluationDate","v23Remarks"])v23El(id).value="";
+ const a=e&&year?v23Annual(e.serviceNo,year):null;
+ if(a?.record){v23El("v23EntryGrade").value=a.record.grade;v23El("v23Remarks").value=a.record.note||"";v23El("v23Reviewer").value=a.record.reviewer||"";v23El("v23EvaluationDate").value=a.record.evaluatedOn||"";}
+ msg.textContent=!e||!year?"":a.status==="review"?"Multiple or invalid annual records exist for this year. Review the history below before replacing them.":a.record?"Existing evaluation selected. Saving will update this year only.":"No annual evaluation recorded for "+year+".";
+ v23El("v23SaveEvaluation").textContent=a&&a.status!=="missing"?"Update Evaluation":"Save Evaluation";
+ v23El("v23SaveEvaluation").disabled=!e||!year;
+ const hist=e?v23HistoryFor(e.serviceNo).slice().sort((a,b)=>(v23YearOf(b.period)||0)-(v23YearOf(a.period)||0)):[];
+ v4Table("v23History",["Period / Year","Grade","Remarks","Reporting Officer","Evaluation Date"],hist.map(p=>[p.period,p.grade,p.note,p.reviewer||"",p.evaluatedOn||""]));
+}
+function v23ClearEntry(){
+ v23El("v23Form").reset();v23El("v23EntrySearch").value="";v23El("v23EntryYear").value=v23El("v23Year").value||String(v23YearNow());v23EntryEmployees();v23LoadEntry();
+}
+function v23OpenEntry(code,year){
+ v23SetView("entry");v23El("v23EntrySearch").value="";v23EntryEmployees();v23El("v23EntryEmployee").value=String(code);v23El("v23EntryYear").value=String(year);v23LoadEntry();v23El("v23-view-entry").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function v23SavePlan(history,year,record){
+ // Replace only the chosen canonical annual year; preserve other periods and their metadata.
+ const source=Array.isArray(history)?history:[];
+ const kept=source.filter(p=>v23YearOf(p?.period)!==year),annual=[record,...kept.filter(p=>v23YearOf(p?.period)!==null)].sort((a,b)=>v23YearOf(b.period)-v23YearOf(a.period));
+ return [...annual,...kept.filter(p=>v23YearOf(p?.period)===null)];
+}
+function v23SaveEvaluation(event){
+ event.preventDefault();const e=v23EntryEmployee(),year=v23YearOf(v23El("v23EntryYear").value),grade=v23El("v23EntryGrade").value,msg=v23El("v23EntryStatus");
+ if(!e||year===null||!V23_GRADES.includes(grade)){msg.textContent="Select an employee, a valid year and grade.";return;}
+ const date=v23El("v23EvaluationDate").value;if(date&&!v2ValidDate(date)){msg.textContent="Enter a valid evaluation date.";return;}
+ const a=v23Annual(e.serviceNo,year);
+ if(a.entries.length&&!confirm("Replace "+a.entries.length+" existing annual evaluation record(s) for "+e.name+" in "+year+"? Other periods remain unchanged."))return;
+ const ex=getExtras(e.serviceNo),previous=ex.performanceHistory,record={period:String(year),grade,note:v23El("v23Remarks").value.trim(),reviewer:v23El("v23Reviewer").value.trim(),evaluatedOn:date,updatedAt:new Date().toISOString()};
+ ex.performanceHistory=v23SavePlan(previous,year,record);
+ try{saveExtras();}catch(err){ex.performanceHistory=previous;msg.textContent="Could not save. Browser storage may be full; export a backup.";return;}
+ v23RefreshYears();v23LoadEntry();msg.textContent="Evaluation saved for "+e.name+" • "+year+" • Grade "+grade+".";
+}
+function v23SetView(view){
+ if(!["register","entry","summary"].includes(view))return;
+ v23View=view;v23Page=0;for(const k of ["register","entry","summary"])v23El("v23-view-"+k).hidden=k!==view;
+ v23El("v23Filters").hidden=view==="entry";
+ document.querySelectorAll("[data-v23-view]").forEach(b=>{b.classList.toggle("active",b.dataset.v23View===view);b.setAttribute("aria-pressed",String(b.dataset.v23View===view));});
+ if(view==="entry"){v23EntryEmployees();if(!v23El("v23EntryYear").value)v23El("v23EntryYear").value=v23El("v23Year").value||String(v23YearNow());v23LoadEntry();}
+ else v23RenderReport();
+}
+function v23Render(){
+ v23RefreshYears();v23RenderChecklist("Location");v23RenderChecklist("Designation");
+ if(v23View==="entry"){v23EntryEmployees();v23LoadEntry();}else v23RenderReport();
+}
+function v23Mode(on){
+ const section=v23El("section-performance");section.parentElement.classList.toggle("v23-performance-mode",on);section.hidden=!on;if(on)v23Render();
+}
+function v23RefreshIfOpen(){if(!v23El("section-performance").hidden)v23Render();}
+function v23ReportHTML(table,title,year,stats,scope,logos){
+ const cell=(tag,x)=>"<"+tag+">"+esc(x??"")+"</"+tag+">";
+ const heads="<tr>"+table[0].map(x=>cell("th",x)).join("")+"</tr>",body=table.slice(1).map(r=>"<tr>"+r.map(x=>cell("td",x)).join("")+"</tr>").join("");
+ return '<!doctype html><html><head><meta charset="utf-8"><title>'+esc(title)+'</title><style>@page{size:A4 landscape;margin:10mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#241f30;margin:18px}header{display:flex;align-items:center;justify-content:space-between;text-align:center;border-bottom:2px solid #6651aa;padding-bottom:10px}header img{width:55px;height:55px;object-fit:contain}h1{font-size:19px;margin:0 0 6px}h2{font-size:15px;margin:0;color:#55418b}p{line-height:1.5}table{border-collapse:collapse;width:100%;font-size:11px}th,td{border:1px solid #d8d2e3;padding:6px;vertical-align:top;overflow-wrap:anywhere}th{background:#eee9f7;color:#4e3b7a}thead{display:table-header-group}tr{break-inside:avoid}tbody tr:nth-child(even){background:#f8f6fb}.actions{display:flex;justify-content:flex-end;margin-bottom:12px}.actions button{padding:10px 15px;color:#fff;background:#6651aa;border:0;border-radius:7px;font-weight:bold}@media print{body{margin:0}.actions{display:none}th{print-color-adjust:exact}table{font-size:8pt}td,th{padding:4px}}</style></head><body><div class="actions"><button onclick="window.print()">Print / Save PDF</button></div><header><img src="'+esc(logos.rescue)+'" alt="Rescue 1122"><div><h1>Punjab Emergency Services Department</h1><h2>'+esc(title)+'</h2><p>Human Resource Wing · Evaluation Year '+year+'</p></div><img src="'+esc(logos.punjab)+'" alt="Government of Punjab"></header><p>'+esc(scope)+'</p><p><strong>Employees:</strong> '+stats.total+' &nbsp; <strong>Evaluated:</strong> '+stats.evaluated+' &nbsp; '+V23_KEYS.map(k=>esc(V23_LABELS[k])+": "+stats.counts[k]).join(" &nbsp; ")+'</p><table><thead>'+heads+'</thead><tbody>'+body+'</tbody></table><p>Current employee postings; annual grades recorded by reviewer. Demonstration data only.</p></body></html>';
+}
+function v23Output(summary,print){
+ const rows=v23CurrentRows(),year=Number(v23El("v23Year").value);if(!rows.length)return;
+ const table=summary?v23SummaryTable(rows,v23El("v23GroupBy").value):[["Evaluation Year",...V23_HEADERS],...rows.map(r=>[year,...v23RowValues(r)])];
+ if(!print){v3DownloadCsv("performance-"+(summary?"summary":"register")+"-"+year+".csv",table);return;}
+ const w=window.open("","_blank");if(!w){alert("Allow pop-ups, then select Print Report again.");return;}
+ const scope=[v23El("v23LocationLabel").textContent,v23El("v23DesignationLabel").textContent,v23El("v23GradeFilter").selectedOptions[0].textContent,v23El("v23EmployeeFilter").value].filter(Boolean).join(" • ");
+ const logos={rescue:new URL("rescue-logo.png",location.href).href,punjab:new URL("punjab-logo.png",location.href).href};
+ w.document.open();w.document.write(v23ReportHTML(table,summary?"PERFORMANCE SUMMARY":"ANNUAL PERFORMANCE REGISTER",year,v23Counts(rows),scope,logos));w.document.close();
+}
+document.querySelectorAll("[data-v23-view]").forEach(b=>b.onclick=()=>v23SetView(b.dataset.v23View));
+for(const kind of ["Location","Designation"]){
+ const trigger=v23El("v23"+kind+"Trigger"),panel=v23El("v23"+kind+"Menu");
+ trigger.onclick=e=>{e.stopPropagation();const open=panel.hidden;for(const k of ["Location","Designation"]){v23El("v23"+k+"Menu").hidden=true;v23El("v23"+k+"Trigger").setAttribute("aria-expanded","false");}panel.hidden=!open;trigger.setAttribute("aria-expanded",String(open));};
+ v23El("v23"+kind+"Search").oninput=()=>v23RenderChecklist(kind);
+ v23El("v23"+kind+"All").onclick=()=>{v23Assign(kind,null);v23RenderChecklist(kind);v23Page=0;v23RenderReport();};
+ v23El("v23"+kind+"None").onclick=()=>{v23Assign(kind,new Set());v23RenderChecklist(kind);v23Page=0;v23RenderReport();};
+}
+document.addEventListener("click",e=>{for(const k of ["Location","Designation"])if(!v23El("v23"+k+"Drop").contains(e.target)){v23El("v23"+k+"Menu").hidden=true;v23El("v23"+k+"Trigger").setAttribute("aria-expanded","false");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")for(const k of ["Location","Designation"])if(!v23El("v23"+k+"Menu").hidden){v23El("v23"+k+"Menu").hidden=true;v23El("v23"+k+"Trigger").setAttribute("aria-expanded","false");v23El("v23"+k+"Trigger").focus();}});
+for(const id of ["v23Year","v23GradeFilter","v23GroupBy"])v23El(id).onchange=()=>{v23Page=0;v23RenderReport();};
+v23El("v23EmployeeFilter").oninput=()=>{v23Page=0;v23RenderReport();};
+v23El("v23EntrySearch").oninput=v23EntryEmployees;v23El("v23EntryEmployee").onchange=v23LoadEntry;v23El("v23EntryYear").onchange=v23LoadEntry;
+v23El("v23ClearEntry").onclick=v23ClearEntry;v23El("v23Form").onsubmit=v23SaveEvaluation;
+v23El("v23Prev").onclick=()=>{v23Page--;v23RegisterTable(v23CurrentRows());};v23El("v23Next").onclick=()=>{v23Page++;v23RegisterTable(v23CurrentRows());};
+v23El("v23Export").onclick=()=>v23Output(false,false);v23El("v23Print").onclick=()=>v23Output(false,true);
+v23El("v23SummaryExport").onclick=()=>v23Output(true,false);v23El("v23SummaryPrint").onclick=()=>v23Output(true,true);
+
 
 // Provide year choices for stored data and the current year.
 const yearSelect=document.getElementById("analyticsYear");
