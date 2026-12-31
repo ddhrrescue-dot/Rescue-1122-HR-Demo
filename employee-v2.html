@@ -906,6 +906,112 @@ header{background:#fff;backdrop-filter:none}
 @media(max-width:850px){#section-performance .v5-module-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.v25-filter-grid,.v25-attribute-grid,.v25-grade-picker{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.v25-fields,.v25-filter-grid,.v25-attribute-grid,.v25-indicator{grid-template-columns:1fr}.v25-block{padding:12px}.v25-grade-picker{grid-template-columns:1fr}.v25-actions{flex-wrap:wrap}}
 </style>
+<style id="v27-report-css">
+/* Compact PER document. Scoped so register/table styles cannot leak into it. */
+#v25-review .v25-actions{gap:8px;align-items:center;margin:0 0 10px}
+#v25-review .v25-actions h4{margin:0;font-size:15px}
+#v25ReviewSummary{padding:8px 12px;margin:0 0 12px;border-radius:8px;background:#faf8fd}
+.per27-statusbar{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;font-size:12px;color:#5c526b}
+.per27-statusbar strong{color:#392e4d}
+.per27-statusbar .v25-state{font-size:11px;padding:4px 9px}
+.per27-route{margin-top:6px;font-size:12px;color:#6651aa}
+.per27-route summary{cursor:pointer;font-weight:650;width:fit-content}
+.per27-route .v25-flow{margin-top:8px;gap:5px}
+.per27-route .v25-step{padding:5px 8px;font-size:11px}
+#v25ReviewDetails{padding:0;border:0;background:transparent;margin:0;min-width:0}
+#v25ReviewAttachment:empty{display:none}
+#v25-review .per27-audit{margin:12px 0;padding:10px 13px}
+.per27-audit>summary{font-size:13px;font-weight:700;color:#493a60;cursor:pointer}
+.per27-audit[open]>summary{margin:0 0 8px}
+.per27-audit .v25-audit-row{padding:7px 0}
+.per27-paper,.per27-paper *{box-sizing:border-box}
+.per27-paper{width:100%;max-width:860px;min-width:0;margin:0 auto;background:#fff;color:#23232b;border:1px solid #ded9e7;border-radius:7px;padding:21px 25px;font:13px/1.38 Arial,Helvetica,sans-serif;overflow-wrap:anywhere}
+.per27-paper .per27-letterhead{display:grid;grid-template-columns:45px minmax(0,1fr) 45px;gap:10px;align-items:center;text-align:center;padding-bottom:10px;border-bottom:2px solid #65529a}
+.per27-paper .per27-letterhead img{display:block;width:45px;height:45px;object-fit:contain}
+.per27-paper .per27-dept{font-size:16px;font-weight:750;line-height:1.18;color:#29243b;margin:0 0 3px;text-transform:none}
+.per27-paper .per27-title{font-size:14px;font-weight:700;line-height:1.25;letter-spacing:0;color:#514178;margin:0}
+.per27-paper .per27-stamp{text-align:center;color:#824747;font-size:10px;line-height:1.3;margin:6px 0 8px;font-weight:700;letter-spacing:.25px}
+.per27-paper .per27-particulars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;margin:0 0 8px}
+.per27-paper .per27-particulars>div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:5px;align-items:start;padding:4px 0;border-bottom:1px solid #ece8f0;min-width:0}
+.per27-paper .per27-particulars dt,.per27-paper .per27-particulars dd{margin:0;font-size:12px;line-height:1.3;white-space:normal;min-width:0}
+.per27-paper .per27-particulars dt{color:#656170;font-weight:600}
+.per27-paper .per27-particulars dd{color:#242331;font-weight:650}
+.per27-paper section{margin:0;padding:0}
+.per27-paper .per27-section-title{margin:10px 0 4px;font-size:13px;line-height:1.25;font-weight:750;color:#403258;letter-spacing:0;text-align:left;break-after:avoid;page-break-after:avoid}
+.per27-paper .per27-paragraph{margin:0 0 4px;line-height:1.38;color:#25252e;font-size:12px;white-space:pre-wrap}
+.per27-paper .per27-table{width:100%!important;min-width:0!important;max-width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 5px;font-size:12px;line-height:1.32;background:#fff}
+.per27-paper .per27-table th,.per27-paper .per27-table td,.per27-paper .per27-table tr:last-child td{border:1px solid #cfcbd8!important;padding:5px 7px;line-height:1.32;min-width:0!important;white-space:normal;overflow-wrap:anywhere;vertical-align:top;text-align:left;font-size:12px}
+.per27-paper .per27-table th{background:#efedf5;color:#493b68;font-weight:700}
+.per27-paper .per27-table td{color:#242331;background:#fff}
+.per27-paper .per27-table tbody tr:nth-child(even) td{background:#fbfafc}
+.per27-paper .per27-table tr:hover td{background:inherit}
+.per27-paper .per27-table .per27-grade-col{width:58px}
+.per27-paper .per27-table .per27-grade-cell{text-align:center;vertical-align:middle;font-weight:750;font-size:12px;white-space:nowrap}
+.per27-paper .per27-indicator-name{display:block;font-weight:700;margin:0 0 2px;color:#252331;line-height:1.28}
+.per27-paper .per27-description,.per27-paper .per27-remarks{display:block;white-space:pre-wrap;line-height:1.32;overflow-wrap:anywhere}
+.per27-paper .per27-attributes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));list-style:none;padding:0;margin:0 0 5px;border-top:1px solid #cfcbd8;border-left:1px solid #cfcbd8}
+.per27-paper .per27-attributes li{display:grid;grid-template-columns:minmax(0,1fr) 40px;align-items:stretch;min-width:0;margin:0;border-right:1px solid #cfcbd8;border-bottom:1px solid #cfcbd8;color:#242331}
+.per27-paper .per27-attributes li>span{padding:5px 7px;line-height:1.3;font-size:12px}
+.per27-paper .per27-attributes li>strong{display:flex;align-items:center;justify-content:center;border-left:1px solid #cfcbd8;padding:3px;font-size:12px;color:#403258;background:#f6f4fa}
+.per27-paper .per27-grades{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border:1px solid #cfcbd8;background:#f5f2fa;margin:0 0 4px}
+.per27-paper .per27-grades.per27-one-grade{grid-template-columns:minmax(0,1fr)}
+.per27-paper .per27-grades>div{padding:5px 9px;min-width:0}
+.per27-paper .per27-grades>div+div{border-left:1px solid #cfcbd8}
+.per27-paper .per27-grades small{font-size:10px;color:#655977;display:block;margin:0 0 1px}
+.per27-paper .per27-grades strong{font-size:12px;color:#332447;display:block;line-height:1.28}
+.per27-paper .per27-legend{font-size:10.5px;color:#5a5464;line-height:1.3;margin:3px 0 0}
+.per27-paper .per27-sign-who-col{width:36%}
+.per27-paper .per27-signer{display:block;font-size:12px;font-weight:700;margin:0;line-height:1.3}
+.per27-paper .per27-sign-role{display:block;font-size:11px;color:#504958;line-height:1.3;margin-top:1px}
+.per27-paper .per27-sign-date{display:block;font-size:10px;color:#665e6d;margin-top:2px;line-height:1.25}
+.per27-paper .per27-foot{font-size:10px;line-height:1.28;margin:8px 0 0;color:#6c6575;border-top:1px solid #ddd8e5;padding-top:5px}
+@media screen and (max-width:620px){
+ .per27-paper{padding:12px 11px;font-size:12px}
+ .per27-paper .per27-letterhead{grid-template-columns:32px minmax(0,1fr) 32px;gap:6px}
+ .per27-paper .per27-letterhead img{width:32px;height:32px}
+ .per27-paper .per27-dept{font-size:13px}.per27-paper .per27-title{font-size:12px}
+ .per27-paper .per27-particulars{grid-template-columns:minmax(0,1fr)}
+ .per27-paper .per27-particulars>div{grid-template-columns:94px minmax(0,1fr);padding:3px 0}
+ .per27-paper .per27-table .per27-grade-col{width:47px}
+ .per27-paper .per27-table th,.per27-paper .per27-table td,.per27-paper .per27-table tr:last-child td{padding:4px 5px;font-size:11px}
+ .per27-paper .per27-table .per27-grade-cell{font-size:11px}
+ .per27-paper .per27-attributes{grid-template-columns:minmax(0,1fr)}
+ .per27-paper .per27-attributes li>span{padding:4px 6px;font-size:11px}
+ .per27-paper .per27-sign-who-col{width:39%}
+ .per27-paper .per27-signer{font-size:11px}.per27-paper .per27-sign-role{font-size:10px}.per27-paper .per27-sign-date{font-size:9px}
+}
+@media print{
+ .per27-paper{width:100%;max-width:none;min-width:0;padding:0;border:0;border-radius:0;margin:0;font:10pt/1.25 Arial,Helvetica,sans-serif;color:#111}
+ .per27-paper .per27-letterhead{grid-template-columns:11mm minmax(0,1fr) 11mm;gap:2.5mm;padding-bottom:2mm;border-color:#4b4163}
+ .per27-paper .per27-letterhead img{width:11mm;height:11mm}
+ .per27-paper .per27-dept{font-size:13pt;margin:0 0 1mm}.per27-paper .per27-title{font-size:11pt}
+ .per27-paper .per27-stamp{font-size:8pt;margin:1.5mm 0 2mm}
+ .per27-paper .per27-particulars{gap:0 4mm;margin:0 0 1.5mm}
+ .per27-paper .per27-particulars>div{grid-template-columns:25mm minmax(0,1fr);gap:1mm;padding:1mm 0}
+ .per27-paper .per27-particulars dt,.per27-paper .per27-particulars dd{font-size:9.3pt;line-height:1.23}
+ .per27-paper .per27-section-title{font-size:10.2pt;margin:2.5mm 0 1mm;line-height:1.2}
+ .per27-paper .per27-paragraph{font-size:9.5pt;line-height:1.26;margin:0 0 1mm}
+ .per27-paper .per27-table{font-size:9.2pt;line-height:1.23;margin:0 0 1mm}
+ .per27-paper .per27-table th,.per27-paper .per27-table td,.per27-paper .per27-table tr:last-child td{font-size:9.2pt;padding:1.1mm 1.6mm;line-height:1.23}
+ .per27-paper .per27-table .per27-grade-col{width:13mm}
+ .per27-paper .per27-table .per27-grade-cell{font-size:9.2pt}
+ .per27-paper .per27-description,.per27-paper .per27-remarks{line-height:1.23}
+ .per27-paper .per27-indicator-name{margin-bottom:.5mm;line-height:1.2}
+ .per27-paper .per27-table thead{display:table-header-group}
+ .per27-paper .per27-table tr,.per27-paper .per27-particulars>div,.per27-paper .per27-attributes li,.per27-paper .per27-grades{break-inside:avoid;page-break-inside:avoid}
+ .per27-paper .per27-attributes{margin-bottom:1mm;gap:0}
+ .per27-paper .per27-attributes li{grid-template-columns:minmax(0,1fr) 10mm}
+ .per27-paper .per27-attributes li>span{font-size:9.2pt;padding:1mm 1.6mm;line-height:1.22}
+ .per27-paper .per27-attributes li>strong{font-size:9.2pt;padding:.6mm}
+ .per27-paper .per27-grades{margin:0 0 1mm}
+ .per27-paper .per27-grades>div{padding:1mm 2mm}
+ .per27-paper .per27-grades small{font-size:8pt}.per27-paper .per27-grades strong{font-size:9.5pt}
+ .per27-paper .per27-legend{font-size:8.3pt;margin:1mm 0}
+ .per27-paper .per27-signer{font-size:9.2pt}.per27-paper .per27-sign-role{font-size:8.6pt}.per27-paper .per27-sign-date{font-size:8pt}
+ .per27-paper .per27-foot{font-size:8pt;margin:2mm 0 0;padding-top:1mm}
+ .per27-paper .per27-table th,.per27-paper .per27-attributes li>strong,.per27-paper .per27-grades{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
 </head>
 <body>
 
@@ -1617,7 +1723,7 @@ header{background:#fff;backdrop-filter:none}
               <div class="v25-form-actions"><button type="button" class="secondary" id="v25Return">Return for Correction</button><button type="button" id="v25Approve">Countersign & Forward</button></div>
               <p class="v25-message" id="v25ReviewMessage" role="status"></p>
             </div>
-            <div class="v25-block"><h4>Internal Movement &amp; Approval History</h4><p class="v2-note">Administrative HR routing and DEO forwarding notes for officer PERs are internal and are not printed as PER comments.</p><div id="v25Audit"></div></div>
+            <details class="v25-block per27-audit" id="v27AuditDetails"><summary>Internal Movement &amp; Approval History</summary><p class="v2-note">Administrative HR routing and DEO forwarding notes for officer PERs are internal and are not printed as PER comments.</p><div id="v25Audit"></div></details>
           </div>
         </section>
 
@@ -5504,18 +5610,19 @@ function v25TextTable(headers,rows){
 }
 function v25OpenReview(id){
  const r=v25Find(id);if(!r)return;v25ReviewId=id;v25SetView("review");
- v25El("v25ReviewTitle").textContent=V25_TEMPLATES[r.template].title;
+ v25El("v25ReviewTitle").textContent=["Draft","Returned"].includes(r.status)?"Draft PER Preview":"Electronic PER Preview";
  v25El("v26EditDraft").hidden=!["Draft","Returned"].includes(r.status);
  const summary=v25El("v25ReviewSummary");summary.replaceChildren();
- const grid=document.createElement("div");grid.className="v25-summary-grid";
- for(const [label,val] of [["Employee",r.employee.name],["Code",r.employee.code],["Designation",r.employee.designation],["District / Unit",r.employee.district+" • "+r.employee.unit],["Period",r.from+" to "+r.to],["Workflow",v26Status(r)],["Reported Grade",v25Grade(r.overall)],["Current Grade",v25Grade(v25CurrentGrade(r))],["Reporting Officer",v25RoleName(r.route[0])+" • "+(r.reporter||"Not entered")]]){
-  const box=document.createElement("div");box.append(v3Text("small",label),v3Text("strong",val||"—"));grid.append(box);
- }
- const flow=document.createElement("div");flow.className="v25-flow";v25Flow(flow,r.route,r.wing,r.status,r.status==="Completed"&&r.workflowVersion!==26);summary.append(grid,flow);
- const detail=v25El("v25ReviewDetails");detail.replaceChildren(v3Text("h4","1. Role and Goal Statement"),v3Text("p",r.roleStatement||"—"),v3Text("h4","2. Job Specifications"),v3Text("p",r.jobSpec||"—"),v3Text("h4","3. Responsibilities & Performance Indicators"),v25TextTable(["Indicator","Description","Grade"],r.indicators.map(x=>[x.name,x.description,v25Grade(x.grade)])),v3Text("h4","4. Personality Attributes"),v25TextTable(["Attribute","Grade"],r.attributes.map(x=>[x.name,v25Grade(x.grade)])),v3Text("h4","5. Overall Performance"),v3Text("p",v25Grade(r.overall))); 
- if(r.template!=="OFFICER")detail.append(v3Text("h4","6. Reporting Officer Remarks"),v3Text("p",r.remarks||"—"));
- const signed=(r.approvals||[]).map(x=>[v25RoleName(x.role,r.wing),x.name,v25Grade(x.grade),x.note]);
- if(signed.length)detail.append(v3Text("h4","Counter-Signing Remarks"),v25TextTable(["Authority","Officer","Grade","Remarks"],signed));
+ const bar=document.createElement("div");bar.className="per27-statusbar";
+ const status=v3Text("span",v26Status(r),"v25-state");status.dataset.status=r.status;bar.append(status);
+ const assigned=v25Assigned(r);
+ if(assigned)bar.append(v3Text("span","Assigned to: "+v25RoleName(assigned,r.wing)));
+ const route=document.createElement("details");route.className="per27-route";
+ route.append(v3Text("summary","View workflow route"));
+ const flow=document.createElement("div");flow.className="v25-flow";v25Flow(flow,r.route,r.wing,r.status,r.status==="Completed"&&r.workflowVersion!==26);route.append(flow);
+ summary.append(bar,route);
+ const detail=v25El("v25ReviewDetails");detail.innerHTML=v27PERBody(r,v27PERLogos());
+ v25El("v27AuditDetails").open=false;
  const attachment=v25El("v25ReviewAttachment");attachment.replaceChildren();
  if(r.attachment){const b=v3Text("button","Download supporting document: "+r.attachment.name,"secondary");b.type="button";b.onclick=()=>{try{v25DownloadBytes(r.attachment.name,r.attachment.data,r.attachment.mime);}catch(e){alert("Attachment could not be opened.");}};attachment.append(b);}
  const audit=v25El("v25Audit");audit.replaceChildren();
@@ -5543,17 +5650,72 @@ function v25Act(action){
  const err=v25Persist(plan.record);if(err){msg.textContent=err;return;}v25OpenReview(r.id);
  msg.textContent="Workflow updated.";
 }
-function v25PrintHTML(r,logos){
- const e=r.employee,escape=esc,fmt=x=>escape(x||"—"),table=(headers,rows)=>"<table><thead><tr>"+headers.map(x=>"<th>"+fmt(x)+"</th>").join("")+"</tr></thead><tbody>"+rows.map(row=>"<tr>"+row.map(x=>"<td>"+fmt(x)+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
- const attrs=table(["Personality Attribute","Grade"],r.attributes.map(x=>[x.name,v25Grade(x.grade)]));
- const report=table(["Responsibilities & Performance Indicators","Grading"],r.indicators.map(x=>[x.name+"\n"+x.description,v25Grade(x.grade)]));
- const signRows=r.route.map((role,i)=>{const ap=i===0?{name:r.reporter,grade:r.overall,note:r.remarks,at:r.submittedAt}:r.approvals?.[i-1];return [i===0?"Reporting Officer":i===1?"Counter-Signing Authority":"Second Counter-Signing Authority",v25RoleName(role,r.wing),ap?.name||"Pending",ap?.grade?v25Grade(ap.grade):"—",ap?.at||"—",i===0?"":ap?.note||""];});
- const status=v26Status(r),title=V25_TEMPLATES[r.template].title;
- return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>'+fmt(title)+'</title><style>@page{size:A4 portrait;margin:12mm}*{box-sizing:border-box}body{font:11px Arial,sans-serif;color:#111;margin:14px;line-height:1.32}header{display:grid;grid-template-columns:58px 1fr 58px;gap:8px;align-items:center;text-align:center;border-bottom:2px solid #55417e;padding-bottom:8px}header img{width:58px;height:58px;object-fit:contain}h1{font-size:15px;margin:0 0 5px}h2{font-size:14px;margin:0}h3{font-size:12px;margin:12px 0 5px}p{margin:5px 0;white-space:pre-wrap}table{border-collapse:collapse;width:100%;margin:6px 0;font-size:10px}th,td{border:1px solid #666;padding:5px;vertical-align:top;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere}th{background:#eeeaf5;color:#312345}thead{display:table-header-group}tr{break-inside:avoid}td:last-child{min-width:74px}.details{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:10px 0}.details div{border-bottom:1px solid #ddd;padding:3px}.notice{font-size:10px;color:#833b3b;text-align:center;margin:7px 0;font-weight:bold}.actions{text-align:right;margin-bottom:10px}.actions button{background:#6651aa;color:white;padding:8px 14px;border:0;border-radius:6px;cursor:pointer}.sign{font-size:10px}.foot{font-size:9px;color:#666;margin-top:12px}@media print{body{margin:0}.actions{display:none}th{print-color-adjust:exact;-webkit-print-color-adjust:exact}}</style></head><body><div class="actions"><button onclick="window.print()">Print / Save PDF</button></div><header><img src="'+fmt(logos.rescue)+'" alt="Rescue 1122"><div><h1>Punjab Emergency Services Department</h1><h2>'+fmt(title)+'</h2></div><img src="'+fmt(logos.punjab)+'" alt="Punjab"></header><p class="notice">DEMONSTRATION — '+fmt(status.toUpperCase())+' — NOT AN OFFICIAL SIGNED PER</p><div class="details">'+[["Name",e.name],["Father's Name",e.father],["District",e.district],["CNIC",e.cnic],["Service Code",e.code],["BS",e.bps],["Designation",e.designation],["Station / Office",e.station],["Period From",r.from],["Period To",r.to]].map(([k,v])=>"<div><strong>"+fmt(k)+": </strong>"+fmt(v)+"</div>").join("")+'</div><h3>1. ROLE AND GOAL STATEMENT</h3><p>'+fmt(r.roleStatement)+'</p><h3>2. JOB SPECIFICATIONS</h3><p>'+fmt(r.jobSpec)+'</p><h3>3. RESPONSIBILITIES &amp; PERFORMANCE INDICATORS</h3>'+report+'<h3>4. PERSONALITY ATTRIBUTES (A, B, C, D)</h3>'+attrs+'<h3>5. OVERALL PERFORMANCE</h3>'+table(["Reporting Officer Grade","Current Endorsed Grade"],[[v25Grade(r.overall),v25Grade(v25CurrentGrade(r))]])+'<p>'+V25_GRADE.map(g=>fmt(v25Grade(g))).join(" • ") +'</p>'+(r.template!=="OFFICER"?'<h3>6. COMMENTS OF REPORTING OFFICER</h3><p>'+fmt(r.remarks)+'</p>':'')+'<h3>REPORTING &amp; COUNTER-SIGNING AUTHORITIES</h3>'+table(["Stage","Role","Name","Grade","Recorded At","Remarks"],signRows)+'<p class="foot">Workflow audit entries are local demo records, not authenticated electronic signatures. Original template content adapted to the confirmed grading scheme.</p></body></html>';
+function v27PERLogos(){
+ return {rescue:new URL("rescue-logo.png",location.href).href,punjab:new URL("punjab-logo.png",location.href).href};
 }
+function v27PERDate(value){
+ const s=String(value||"");
+ const m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+ const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ if(!m||!months[Number(m[2])-1])return s||"—";
+ return m[3]+" "+months[Number(m[2])-1]+" "+m[1];
+}
+function v27PERStamp(value){
+ const s=String(value||"");if(!s)return "";
+ const date=new Date(s);
+ if(Number.isNaN(date.getTime()))return s;
+ // Consistent Pakistan local time for the date and recorded time.
+ try{return new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Karachi",day:"2-digit",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).format(date)+" PKT";}
+ catch{return s;}
+}
+const v27PERValue=x=>{const t=String(x??"").replace(/\r\n?/g,"\n").replace(/[ \t]+(?=\n)/g,"").replace(/\n[ \t]*\n(?:[ \t]*\n)+/g,"\n\n").trim();return esc(t||"—");};
+function v27PERGrade(g){
+ return V25_GRADE.includes(g)?'<span title="'+esc(v25Grade(g))+'" aria-label="'+esc(v25Grade(g))+'">'+esc(g)+'</span>':"—";
+}
+function v27PERBody(r,logos){
+ const e=r.employee||{},fmt=v27PERValue,
+  grade=g=>v27PERGrade(g),allGrade=g=>fmt(v25Grade(g)),
+  bps=String(e.bps??"").trim(),
+  title=V25_TEMPLATES[r.template].title,
+  status=v26Status(r);
+ const particulars=[
+  ["Employee name",e.name],["Father’s name",e.father],
+  ["Service code",e.code],["CNIC",e.cnic],
+  ["Designation",e.designation],["Basic pay scale",bps?/^(?:BS|BPS)[ -]?/i.test(bps)?bps:"BS-"+bps:""],
+  ["District / unit",[e.district,e.unit&&e.unit!=="District"?e.unit:""].filter(Boolean).join(" / ")],
+  ["Station / office",e.station],
+  ["Evaluation period",v27PERDate(r.from)+" – "+v27PERDate(r.to)]
+ ];
+ const particularsHTML=particulars.map(([label,val])=>'<div><dt>'+fmt(label)+'</dt><dd>'+fmt(val)+'</dd></div>').join("");
+ const indicators=(r.indicators||[]).map((item,i)=>'<tr><td><span class="per27-indicator-name">'+fmt((i+1)+". "+(item.name||""))+'</span><span class="per27-description">'+fmt(item.description)+'</span></td><td class="per27-grade-cell">'+grade(item.grade)+'</td></tr>').join("");
+ const attrs=(r.attributes||[]).map(x=>'<li><span>'+fmt(x.name)+'</span><strong>'+grade(x.grade)+'</strong></li>').join("");
+ const signRows=(r.route||[]).map((role,i)=>{
+   const ap=i===0?{name:r.reporter,grade:r.overall,at:r.submittedAt}:r.approvals?.[i-1],
+   stage=i===0?"Reporting Officer":i===1?"Counter-Signing Authority":"Second Counter-Signing Authority",
+   name=ap?.name||"Pending",
+   time=v27PERStamp(ap?.at);
+   return '<tr><td><span class="per27-signer">'+fmt(name)+'</span><span class="per27-sign-role">'+fmt(stage+" · "+v25RoleName(role,r.wing))+'</span>'+(time?'<span class="per27-sign-date">'+fmt(time)+'</span>':'')+'</td><td class="per27-grade-cell">'+grade(ap?.grade)+'</td><td><span class="per27-remarks">'+fmt(i===0?"":ap?.note)+'</span></td></tr>';
+ }).join("");
+ const heading=(n,title)=>'<h3 class="per27-section-title">'+n+'. '+title+'</h3>';
+ const text=(x)=>'<p class="per27-paragraph">'+fmt(x)+'</p>';
+ return '<article class="per27-paper" aria-label="Performance Evaluation Report"><div class="per27-letterhead"><img src="'+fmt(logos.rescue)+'" alt="Rescue 1122"><div><h1 class="per27-dept">Punjab Emergency Services Department</h1><h2 class="per27-title">'+fmt(title)+'</h2></div><img src="'+fmt(logos.punjab)+'" alt="Punjab"></div><p class="per27-stamp">'+fmt(status.toUpperCase())+' · DEMONSTRATION ONLY — NOT AN OFFICIAL SIGNED PER</p><dl class="per27-particulars">'+particularsHTML+'</dl>'+
+ '<section>'+heading(1,"Role and Goal Statement")+text(r.roleStatement)+'</section>'+
+ '<section>'+heading(2,"Job Specifications")+text(r.jobSpec)+'</section>'+
+ '<section>'+heading(3,"Responsibilities &amp; Performance Indicators")+'<table class="per27-table"><colgroup><col><col class="per27-grade-col"></colgroup><thead><tr><th scope="col">Responsibility / Performance Indicator</th><th scope="col" class="per27-grade-cell">Grade</th></tr></thead><tbody>'+indicators+'</tbody></table></section>'+
+ '<section>'+heading(4,"Personality Attributes")+'<ul class="per27-attributes" aria-label="Personality attributes and grades">'+attrs+'</ul></section>'+
+ '<section>'+heading(5,"Overall Performance")+'<div class="per27-grades'+(r.approvals?.length?'':' per27-one-grade')+'"><div><small>Reported grade</small><strong>'+allGrade(r.overall)+'</strong></div>'+(r.approvals?.length?'<div><small>Latest endorsed grade</small><strong>'+allGrade(v25CurrentGrade(r))+'</strong></div>':'')+'</div><p class="per27-legend">Grading: '+V25_GRADE.map(allGrade).join(' &nbsp;·&nbsp; ')+'</p></section>'+
+ (r.template!=="OFFICER"?'<section>'+heading(6,"Comments of Reporting Officer")+text(r.remarks)+'</section>':'')+
+ '<section><h3 class="per27-section-title">Reporting &amp; Counter-Signing Authorities</h3><table class="per27-table per27-sign-table"><colgroup><col class="per27-sign-who-col"><col class="per27-grade-col"><col></colgroup><thead><tr><th scope="col">Authority / officer</th><th scope="col" class="per27-grade-cell">Grade</th><th scope="col">Counter-signing remarks</th></tr></thead><tbody>'+signRows+'</tbody></table></section><p class="per27-foot">Electronic demonstration record. Internal administrative forwarding notes are excluded. No authenticated electronic signature.</p></article>';
+}
+function v25PrintHTML(r,logos){
+ const title=v27PERValue(V25_TEMPLATES[r.template].title);
+ const css=document.getElementById("v27-report-css").textContent;
+ return '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+'</title><style>@page{size:A4 portrait;margin:10mm 11mm}body{margin:14px;background:#f6f5f9;color:#242331;font-family:Arial,Helvetica,sans-serif}.per27-print-actions{width:100%;max-width:860px;margin:0 auto 8px;display:flex;justify-content:flex-end}.per27-print-actions button{font:600 13px Arial;background:#6651aa;color:#fff;padding:9px 14px;border:0;border-radius:5px;cursor:pointer}@media print{body{margin:0;background:#fff}.per27-print-actions{display:none}}'+css+'</style></head><body><div class="per27-print-actions"><button type="button" onclick="window.print()">Print / Save PDF</button></div>'+v27PERBody(r,logos)+'</body></html>';
+}
+
 function v25PrintRecord(id){
  const r=v25Find(id);if(!r)return;const w=window.open("","_blank");if(!w){alert("Allow pop-ups and select Print PER again.");return;}
- const logos={rescue:new URL("rescue-logo.png",location.href).href,punjab:new URL("punjab-logo.png",location.href).href};w.document.open();w.document.write(v25PrintHTML(r,logos));w.document.close();
+ const logos=v27PERLogos();w.document.open();w.document.write(v25PrintHTML(r,logos));w.document.close();
 }
 function v25ExportRegister(){
  const rows=v25Rows();if(!rows.length)return;
