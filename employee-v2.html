@@ -1086,6 +1086,62 @@ header{background:#fff;backdrop-filter:none}
  .v28-per-list .v28-per-heading{display:none}
 }
 </style>
+<style id="v29-css">
+.container.v29-discipline-mode>:not(#section-discipline){display:none!important}
+#section-discipline[hidden],#section-discipline [hidden]{display:none!important}
+#section-discipline{min-width:0}
+.v29-head,.v29-detail-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.v29-head h3,.v29-detail-head h4{margin:0;color:#3c2f58}
+.v29-head p{margin:5px 0 0;color:#71677e;font-size:13px}
+.v29-metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin:16px 0}
+.v29-metric{border:1px solid #e6dfee;background:#fff;border-radius:10px;padding:12px 12px 10px}
+.v29-metric strong{display:block;font-size:25px;color:#3c2f58;line-height:1.15;font-weight:750}
+.v29-metric span{display:block;font-size:11.5px;color:#71677e;font-weight:600;margin-top:5px}
+.v29-tabs{display:flex;gap:3px;border:1px solid #e4ddec;background:#f6f3fb;border-radius:8px;padding:4px;margin-bottom:15px;flex-wrap:wrap}
+.v29-tabs button{flex:1;color:#6a607a;background:transparent;border:0;font-size:13px;padding:10px 8px;box-shadow:none}
+.v29-tabs button.active{background:#6651aa;color:#fff;border-radius:6px;font-weight:700}
+.v29-tabs button:disabled{opacity:.45}
+.v29-filter-grid,.v29-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.v29-filter-grid,.v29-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.v29-full{grid-column:1/-1}
+#section-discipline label{font-size:12px;font-weight:650;color:#574875;display:block;margin-bottom:5px;line-height:1.25}
+#section-discipline input,#section-discipline select,#section-discipline textarea{width:100%;max-width:100%;min-width:0;font-size:13px;margin:0;box-sizing:border-box}
+#section-discipline textarea{resize:vertical;min-height:76px}
+.v29-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.v29-actions button,.v29-detail-head button{font-size:12px;min-height:34px}
+.v29-actions span,.v29-pager span{color:#70657d;font-size:12px}
+.v29-table-wrap{max-width:100%;overflow-x:auto;border:1px solid #e5dfee;border-radius:8px}
+.v29-table-wrap table{width:100%;min-width:815px;border-collapse:collapse;font-size:12px}
+.v29-table-wrap th,.v29-table-wrap td{padding:10px 9px;text-align:left;vertical-align:top;white-space:normal;overflow-wrap:anywhere}
+.v29-table-wrap th{background:#eee9f8;color:#514375;font-size:11px}
+.v29-table-wrap tbody tr:nth-child(even){background:#faf8fd}
+.v29-table-wrap td small{display:block;color:#70657d;margin-top:4px}
+.v29-link{border:0;background:transparent!important;color:#5a449c!important;font-weight:700!important;text-align:left;padding:0!important;box-shadow:none!important;cursor:pointer;white-space:normal}
+.v29-status{font-size:11px;font-weight:700;color:#594781;border-radius:5px;padding:4px 7px;display:inline-block;background:#eee9f8}
+.v29-overdue{color:#a13e40;font-weight:700}
+.v29-count-note{font-size:12px;color:#6d637b;margin:8px 0}
+.v29-pager{display:flex;justify-content:flex-end;align-items:center;gap:9px;margin-top:9px}
+.v29-form{border:1px solid #e5deed;border-radius:10px;padding:15px;background:#fbf9fe;min-width:0}
+.v29-form h4,.v29-case-card h4,.v29-timeline h4{color:#4b3d68;font-size:15px;margin:0 0 12px}
+.v29-info,.v29-case-card{background:#fff;border:1px solid #e1d9eb;border-radius:8px;padding:13px;margin:12px 0;white-space:normal;overflow-wrap:anywhere}
+.v29-info{font-size:12px;color:#665b76;background:#f6f2fc}
+.v29-case-card dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 14px;margin:0}
+.v29-case-card dt{font-size:11px;font-weight:650;color:#726583;margin-bottom:3px}
+.v29-case-card dd{font-size:13px;margin:0;color:#30273e;white-space:pre-wrap;overflow-wrap:anywhere}
+.v29-case-card .v29-wide{grid-column:1/-1}
+.v29-timeline{margin:15px 0}
+.v29-event{display:grid;grid-template-columns:116px minmax(0,1fr);gap:12px;border-bottom:1px solid #eee9f3;padding:12px 0}
+.v29-event-date{font-size:12px;color:#71667d;font-weight:650}
+.v29-event h5{font-size:13px;margin:0 0 4px;color:#42335f}
+.v29-event p{font-size:12px;line-height:1.45;margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.v29-event small{display:block;color:#776981}
+.v29-event button{margin-top:6px;font-size:11px}
+.v29-foot{color:#756a81;font-size:11px;line-height:1.4;margin:12px 0 0}
+#v29Document{margin-top:16px}
+.v29-doc-body{white-space:pre-wrap;overflow-wrap:anywhere}
+@media screen and (max-width:780px){.v29-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.v29-filter-grid,.v29-grid,.v29-three{grid-template-columns:repeat(2,minmax(0,1fr))}.v29-event{grid-template-columns:91px minmax(0,1fr)}}
+@media screen and (max-width:480px){.v29-filter-grid,.v29-grid,.v29-three,.v29-case-card dl{grid-template-columns:minmax(0,1fr)}.v29-form{padding:12px}.v29-event{grid-template-columns:1fr;gap:3px}.v29-tabs button{font-size:11px}}
+</style>
 </head>
 <body>
 
@@ -1122,6 +1178,7 @@ header{background:#fff;backdrop-filter:none}
     <button type="button" class="nav-btn" data-nav="transfers"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h17m-5-5 5 5-5 5M21 17H4m5-5-5 5 5 5"/></svg><span>Transfer &amp; Posting</span></button>
     <button type="button" class="nav-btn" data-nav="strength"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h17M5 16v-5h3v5M11 16V7h3v9M17 16V3h3v13"/></svg><span>Staff Strength</span></button>
     <button type="button" class="nav-btn" data-nav="performance"><span aria-hidden="true" style="font-size:18px;line-height:1;width:20px;text-align:center">▤</span><span>Performance Management</span></button>
+    <button type="button" class="nav-btn" data-nav="discipline"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.5 7.5 8 9 4.5-1.5 8-4.5 8-9V6zM9 12l2 2 4-4"/></svg><span>Discipline Management</span></button>
     <button type="button" class="nav-btn" data-nav="employeereports"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l5 5v13H5V3zM14 3v6h5M8 12h8M8 16h8"/></svg><span>Employees Reports</span></button>
     <button type="button" class="nav-btn" data-nav="organogram"><svg aria-hidden="true" class="v19-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="9" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v10M5 17v-5h14v5"/></svg><span>HR Organogram</span></button>
 
@@ -1804,6 +1861,71 @@ header{background:#fff;backdrop-filter:none}
 
       </div>
 
+      <div class="panel" id="section-discipline" hidden>
+        <div class="v29-head"><div><h3>Discipline Management</h3><p>Register, monitor and record disciplinary proceedings and appeals.</p></div><button type="button" id="v29New">+ Register Case</button></div>
+        <div id="v29Metrics" class="v29-metrics"></div>
+        <div class="v29-tabs" aria-label="Discipline workspace"><button type="button" id="v29RegisterTab" class="active">Case Register</button><button type="button" id="v29FormTab">New Case</button><button type="button" id="v29DetailTab" disabled>Case Proceedings</button></div>
+        <div id="v29RegisterView">
+          <div class="v29-filter-grid">
+            <div><label for="v29Query">Search cases / employees</label><input id="v29Query" type="search" placeholder="Name, CNIC, employee code or case reference"></div>
+            <div><label for="v29District">District / unit</label><select id="v29District"><option value="">All districts / units</option></select></div>
+            <div><label for="v29Designation">Designation</label><select id="v29Designation"><option value="">All designations</option></select></div>
+            <div><label for="v29FilterStatus">Case status</label><select id="v29FilterStatus"><option value="">All statuses</option></select></div>
+            <div><label for="v29DateFrom">Activity from</label><input id="v29DateFrom" type="date"></div>
+            <div><label for="v29DateTo">Activity to</label><input id="v29DateTo" type="date"></div>
+          </div>
+          <div class="v29-actions"><button type="button" class="secondary" id="v29Clear">Clear Filters</button><button type="button" class="secondary" id="v29Export">Export CSV</button><button type="button" class="secondary" id="v29PrintRegister">Print / Save PDF</button><span id="v29RegisterMessage" role="status"></span></div>
+          <div class="v29-table-wrap" id="v29RegisterTable"></div>
+          <div class="v29-pager"><button type="button" class="secondary" id="v29Prev">Previous</button><span id="v29Page"></span><button type="button" class="secondary" id="v29Next">Next</button></div>
+        </div>
+        <div id="v29FormView" hidden>
+          <form id="v29CaseForm" class="v29-form">
+            <h4>Register disciplinary case</h4>
+            <div class="v29-grid">
+              <div><label for="v29EmployeeSearch">Search employee</label><input id="v29EmployeeSearch" placeholder="Employee name, CNIC, or service code" type="search"></div>
+              <div><label for="v29Employee">Select matching employee</label><select id="v29Employee" required disabled><option value="">Search for an employee first</option></select></div>
+            </div>
+            <div id="v29EmployeeInfo" class="v29-info">Select an employee to retrieve their particulars.</div>
+            <div class="v29-grid v29-three">
+              <div><label for="v29Reference">Case / file reference</label><input id="v29Reference" required maxlength="100" placeholder="e.g. DEMO-HR/001"></div>
+              <div><label for="v29Registered">Registration date</label><input id="v29Registered" type="date" required></div>
+              <div><label for="v29Incident">Reported incident date (optional)</label><input id="v29Incident" type="date"></div>
+              <div><label for="v29Category">Reported nature of case</label><select id="v29Category" required><option value="">Select category</option><option>Attendance / absence</option><option>Conduct / discipline</option><option>Negligence / duty performance</option><option>Complaint / misconduct</option><option>Administrative matter</option><option>Other</option></select></div>
+              <div><label for="v29Reporting">Reporting officer / office</label><input id="v29Reporting" required maxlength="150" placeholder="Name or designation"></div>
+              <div><label for="v29Authority">Competent authority (as designated)</label><input id="v29Authority" required maxlength="150" placeholder="Enter approved authority"></div>
+              <div class="v29-full"><label for="v29Subject">Case subject</label><input id="v29Subject" required maxlength="200"></div>
+              <div class="v29-full"><label for="v29Allegations">Reported allegations / facts</label><textarea id="v29Allegations" rows="4" required maxlength="8000" placeholder="Record the allegations neutrally; this is not a finding of guilt."></textarea></div>
+              <div class="v29-full"><label for="v29Rule">Applicable rule / regulation reference (optional)</label><input id="v29Rule" maxlength="300" placeholder="Enter the verified reference, if applicable"></div>
+            </div>
+            <div class="v29-actions"><button type="submit">Register Case</button><button type="button" class="secondary" id="v29CancelNew">Back to Register</button><span id="v29FormMessage" role="status"></span></div>
+          </form>
+        </div>
+        <div id="v29DetailView" hidden>
+          <div class="v29-detail-head"><div id="v29CaseHeading"></div><button type="button" class="secondary" id="v29Back">Back to Register</button></div>
+          <div id="v29CaseSummary"></div>
+          <div id="v29Timeline"></div>
+          <form id="v29ActionForm" class="v29-form">
+            <h4>Record next proceeding</h4>
+            <div class="v29-grid">
+              <div><label for="v29Action">Action</label><select id="v29Action" required><option value="">Select action</option></select></div>
+              <div><label for="v29ActionDate">Action date</label><input id="v29ActionDate" type="date" required></div>
+              <div><label for="v29ActionRef">Document / order reference</label><input id="v29ActionRef" maxlength="160" required></div>
+              <div><label for="v29Actor">Officer / authority</label><input id="v29Actor" maxlength="150" required></div>
+              <div id="v29DueWrap" hidden><label for="v29Due">Response / report due date (optional)</label><input id="v29Due" type="date"></div>
+              <div id="v29OutcomeWrap" hidden><label for="v29Outcome">Recorded outcome</label><select id="v29Outcome"></select></div>
+              <div class="v29-full" id="v29TextWrap"><label for="v29ActionText" id="v29ActionTextLabel">Proceeding details</label><textarea id="v29ActionText" rows="4" maxlength="8000" required></textarea></div>
+              <div class="v29-full" id="v29ExtraWrap" hidden><label for="v29Extra" id="v29ExtraLabel">Additional particulars</label><textarea id="v29Extra" rows="3" maxlength="5000"></textarea></div>
+            </div>
+            <div class="v29-actions"><button type="button" class="secondary" id="v29PreviewAction" disabled>Preview Draft Document</button><button type="submit" id="v29SaveAction" disabled>Save Proceeding</button><span id="v29ActionMessage" role="status"></span></div>
+          </form>
+          <div id="v29Document" hidden>
+            <div class="v29-detail-head"><h4>Document preview</h4><div class="v29-actions"><button type="button" class="secondary" id="v29DownloadDoc">Download HTML</button><button type="button" class="secondary" id="v29PrintDoc">Print / Save PDF</button><button type="button" class="secondary" id="v29CloseDoc">Close</button></div></div>
+            <div id="v29DocumentBody"></div>
+          </div>
+        </div>
+        <p class="v29-foot">Local demonstration. No document is dispatched, authenticated or legally issued by this system. Use only fictitious records; authorities, deadlines and applicable provisions must be verified before official use.</p>
+      </div>
+
       <div class="panel" id="section-employeereports" hidden>
         <div class="v28-module-head"><div><h3>Employees Reports</h3><p>Search an employee and choose the reports to view, combine or download.</p></div><span class="v28-readonly">Read-only</span></div>
         <div class="v28-controls">
@@ -2034,8 +2156,12 @@ header{background:#fff;backdrop-filter:none}
 
     <div id="tab-discipline" class="tab-panel" hidden>
       <h4>Discipline History</h4>
+      <p class="v2-note">Cases are managed in the dedicated Discipline Management module. Historical notes are retained below.</p>
+      <button type="button" class="secondary" id="v29ProfileOpen">Register a Disciplinary Case</button>
+      <h4 style="margin-top:13px">Registered Cases</h4><ul id="v29ProfileCases" class="history-list"></ul>
+      <h4 style="margin-top:13px">Legacy Discipline Notes</h4>
       <ul id="disciplineList" class="history-list"></ul>
-      <form id="disciplineForm" class="entry-form">
+      <form id="disciplineForm" class="entry-form" style="display:none" hidden>
         <div><label for="discDate">Date</label><input id="discDate" type="date" required></div>
         <div>
           <label for="discType">Action / Category</label>
@@ -2613,6 +2739,7 @@ document.querySelectorAll(".nav-btn[data-nav]").forEach(btn => {
     v11Mode(btn.dataset.nav==="organogram");
     v23Mode(btn.dataset.nav==="performance");
     v28Mode(btn.dataset.nav==="employeereports");
+    v29Mode(btn.dataset.nav==="discipline");
     const target = document.getElementById("section-" + btn.dataset.nav);
     if(btn.dataset.nav==="analytics")window.scrollTo({top:0,behavior:"smooth"});else if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
   };
@@ -3023,6 +3150,7 @@ function render(){
   if(!v4El("section-strength").hidden)v10Render();
   v23RefreshIfOpen();
   v28RefreshIfOpen();
+  v29RefreshIfOpen();
 }
 function getInitials(name){ return String(name||"HR").split(/\s+/).slice(0,2).map(p=>p[0]||"").join("").toUpperCase() || "HR"; }
 
@@ -3033,7 +3161,7 @@ function renderCompleteTrackRecord(serviceNo){
 
   const histHtml = hist.slice(0,5).map(h => `<li><strong>${esc(h.date)}</strong> (${esc(h.type)}): ${esc(h.note)}</li>`);
   const perfHtml = ex.performanceHistory.slice(0,5).map(p => `<li><strong>${esc(p.period)}</strong> — Grade ${esc(v23GradeDescription(p.grade))}: ${esc(p.note)}</li>`);
-  const discHtml = ex.disciplineHistory.slice(0,5).map(d => `<li><strong>${esc(d.date)}</strong> (${esc(d.type)}): ${esc(d.note)}</li>`);
+  const discHtml = v28Sort([...ex.disciplineHistory,...v29ProfileRows(serviceNo)],d=>d.date).slice(0,5).map(d => `<li><strong>${esc(d.date)}</strong> (${esc(d.type)}): ${esc(d.note)}</li>`);
   const chkHtml = CHECKLIST_LABELS.map((lbl,i) => `<li>${ex.checklist[i] ? "✓" : "☐"} ${esc(lbl)}</li>`);
 
   document.getElementById("completeTrackRecord").innerHTML = `
@@ -3188,6 +3316,13 @@ function renderPerformance(serviceNo){
 }
 function renderDiscipline(serviceNo){
   const ex = getExtras(serviceNo), list = document.getElementById("disciplineList"); list.replaceChildren();
+  const cases=v29ProfileRows(serviceNo),caseList=document.getElementById("v29ProfileCases");caseList.replaceChildren();
+  if(!cases.length){const li=document.createElement("li");li.textContent="No registered disciplinary cases.";caseList.append(li);}
+  for(const item of v28Sort(cases,x=>x.date)){
+    const li=document.createElement("li");li.className="discipline-item";
+    li.innerHTML='<div><div class="history-meta">'+esc(item.date)+' • '+esc(item.type)+'</div><div>'+esc(item.note)+'</div></div>';
+    const open=document.createElement("button");open.type="button";open.className="secondary";open.textContent="Open Case";open.onclick=()=>v29Navigate(serviceNo,item.caseId);li.append(open);caseList.append(li);
+  }
   if(!ex.disciplineHistory.length){ const li = document.createElement("li"); li.textContent = "No discipline records logged."; list.appendChild(li); return; }
   ex.disciplineHistory.forEach((item,idx) => {
     const li = document.createElement("li"); li.className = "discipline-item";
@@ -3320,6 +3455,8 @@ function editEmployee(serviceNo){
   const emp = employees.find(e => e.serviceNo === serviceNo); if(!emp) return;
   document.querySelectorAll(".nav-btn[data-nav]").forEach(b=>b.classList.toggle("active",b.dataset.nav==="strength"));
   v5Mode(false);
+  v28Mode(false);
+  v29Mode(false);
   v10Mode(true);
   v10SetView("add");
   editing = serviceNo; fillForm(emp);
@@ -5992,7 +6129,7 @@ function v28ReportSection(id,e,r,p){
   return v28Sub("Annual evaluations")+v28Metrics(V23_GRADES.map(g=>[v23GradeDescription(g),grades[g]]))+v28Table(["Period","Grade","Remarks","Reviewer"],a,[18,25,39,18])+v28Sub("Electronic PER register")+v28Table(["Evaluation period","Reported grade","Latest grade","Workflow status","Counter-signing authorities"],eRows,[22,21,21,17,19])+v28Note("Annual evaluations and electronic PERs are separate records. Pending, returned and draft PERs have not been finalized; internal DEO/HR forwarding notes are excluded.");
  }
  case "perForms":return pers.length?v28Note(pers.length+" electronic PER form(s) included below. Their recorded workflow status is shown on each form."):v28Note("No electronic PER forms exist in the selected period.");
- case "discipline":return v28Table(["Date","Record / case type","Details / order reference","Recorded status / outcome"],discipline.map(x=>[v28Date(x.date),x.type,[x.note,x.reference].filter(Boolean).join("\n"),[x.status,x.outcome].filter(Boolean).join(" · ")]),[20,22,40,18])+v28Note("Existing discipline history only; a dedicated inquiry and case-tracking module has not yet been configured.");
+ case "discipline":return v28Sub("Registered disciplinary cases")+v29ReportCases(code,p)+v28Sub("Legacy discipline notes")+v28Table(["Date","Record / case type","Details / order reference","Recorded status / outcome"],discipline.map(x=>[v28Date(x.date),x.type,[x.note,x.reference].filter(Boolean).join("\n"),[x.status,x.outcome].filter(Boolean).join(" · ")]),[20,22,40,18]);
  case "promotion":return v28Fields([["Current designation",v17Display(e.designation||"")],["Current scale",v28Bps(e.bps)],["Seniority / roster number",b.seniorityNo],["Joining date",v28Date(e.joiningDate)],["Recorded service",v2Duration(e.joiningDate,cutoff)],["Last recorded promotion",v28Date(e.promotionDate)],["Time since last promotion",v2Duration(e.promotionDate,cutoff)],["Next promotion due / eligibility","Not assessed — approved criteria not configured"]])+v28Sub("Promotion history")+v28Table(["Date","Event","Details"],history.filter(h=>/promot|upgrad|senior/i.test(String(h.type||""))).map(x=>[v28Date(x.date),x.type,x.note]),[20,24,56])+v28Note("No promotion entitlement or upgradation is inferred from service length or vacancy alone.");
  case "vacancy":{
   const keyset=new Set(v10State.rows.map(v10Key)),group=v14ProfileGroup(e,keyset),row=v10Lookup(group);
@@ -6064,6 +6201,265 @@ v28El("v28ClearAll").onclick=()=>{v28El("v28Options").querySelectorAll("input").
 v28El("v28Preview").onclick=()=>{const x=v28Generate();if(x){v28El("v28Dropdown").open=false;v28El("v28PreviewArea").innerHTML=x.report.body;v28El("v28Message").textContent="Report generated from current records.";}};
 v28El("v28Download").onclick=()=>{const x=v28Generate();if(x){const code=String(x.e.serviceNo).replace(/[^a-zA-Z0-9_-]/g,"_");downloadFile("employee-report-"+code+"-"+v2Date()+".html",v28DocumentHTML(x.report),"text/html;charset=utf-8");v28El("v28Message").textContent="Report downloaded. Open it to print or save as PDF.";}};
 v28El("v28Print").onclick=()=>{const x=v28Generate();if(!x)return;const w=window.open("","_blank");if(!w){v28El("v28Message").textContent="Allow pop-ups in your browser to preview the printable report.";return;}w.document.open();w.document.write(v28DocumentHTML(x.report));w.document.close();v28El("v28Message").textContent="Use Print / Save PDF in the opened report."};
+
+/* Discipline: case records are stored once in profileExtras[serviceNo].disciplineCases;
+   profile, central reports and register are read-only projections of those records. */
+const V29_STATUS=["Registered","Notice recorded","Reply recorded","Under inquiry","Inquiry report recorded","Decided","Appeal pending","Appeal decided","Closed"];
+const V29_ACTIONS={
+ notice:{label:"Record show-cause notice",title:"SHOW-CAUSE NOTICE",next:"Notice recorded",text:"Notice wording / grounds",extra:"Instructions for submission of reply (optional)",due:true,doc:true},
+ reply:{label:"Record employee reply",next:"Reply recorded",text:"Summary of reply / explanation",extra:"Document or evidence references (optional)"},
+ inquiry:{label:"Record inquiry appointment",title:"INQUIRY APPOINTMENT ORDER",next:"Under inquiry",text:"Inquiry terms of reference",extra:"Inquiry officer / committee particulars",due:true,doc:true,extraRequired:true},
+ findings:{label:"Record inquiry findings",next:"Inquiry report recorded",text:"Findings and supporting reasons",extra:"Recommendations (if recorded)"},
+ decision:{label:"Record final decision / order",title:"DISCIPLINARY DECISION / ORDER",next:"Decided",text:"Decision, reasons and order wording",extra:"Recorded procedural basis / approvals (optional)",outcomes:["Exonerated / cleared","Warning / advisory","Penalty imposed","Proceedings withdrawn","Other recorded disposition"],doc:true},
+ appeal:{label:"Register appeal / review",next:"Appeal pending",text:"Grounds of appeal / review",extra:"Appeal / review reference details (optional)"},
+ appealDecision:{label:"Record appeal / review decision",title:"APPEAL / REVIEW DECISION",next:"Appeal decided",text:"Decision and reasons",extra:"Directions / revised order particulars (optional)",outcomes:["Upheld","Modified","Set aside","Remitted / fresh proceedings","Other recorded disposition"],doc:true},
+ close:{label:"Close case",next:"Closed",text:"Closure / filing reasons"},
+ note:{label:"Record administrative case note",text:"Administrative note / correction reference"}
+};
+const V29_NEXT={
+ "Registered":["notice","inquiry","decision","note"],
+ "Notice recorded":["reply","inquiry","decision","note"],
+ "Reply recorded":["inquiry","decision","note"],
+ "Under inquiry":["findings","decision","note"],
+ "Inquiry report recorded":["decision","note"],
+ "Decided":["appeal","close","note"],
+ "Appeal pending":["appealDecision","note"],
+ "Appeal decided":["appeal","inquiry","close","note"],
+ "Closed":["appeal","note"]
+};
+const v29El=id=>document.getElementById(id);
+const v29Clean=x=>String(x??"").trim();
+const v29Person=e=>({code:String(e.serviceNo),name:v29Clean(e.name),designation:v17Display(e.designation||""),bps:v28Bps(e.bps),district:v29Clean(e.district),unit:v29Clean(e.unitType),station:v29Clean(e.posting)});
+const v29Cases=code=>v28List(profileExtras?.[String(code)]?.disciplineCases).filter(c=>typeof c.id==="string"&&c.employee&&typeof c.reference==="string"&&v2ValidDate(c.registered)&&V29_STATUS.includes(c.status)&&Array.isArray(c.events)&&c.events.every(x=>x&&v2ValidDate(x.date)&&typeof x.reference==="string"&&typeof x.kind==="string"&&Object.hasOwn(V29_ACTIONS,x.kind)));
+const v29All=()=>employees.flatMap(e=>v29Cases(e.serviceNo).map(c=>({e,c}))).sort((a,b)=>v29LastDate(b.c).localeCompare(v29LastDate(a.c))||a.c.reference.localeCompare(b.c.reference));
+const v29LastDate=c=>c.events?.at(-1)?.date||c.registered;
+const v29Find=id=>v29All().find(x=>x.c.id===id);
+function v29StatusAt(c,end=""){
+ let s="Registered";for(const x of c.events||[]){if(end&&x.date>end)continue;s=V29_ACTIONS[x.kind]?.next||s;}return s;
+}
+function v29Due(c,today=v2Date()){
+ const kind=c.status==="Notice recorded"?"notice":c.status==="Under inquiry"?"inquiry":"";
+ const last=kind?[...c.events].reverse().find(x=>x.kind===kind):null;
+ return last&&v2ValidDate(last.due)?{date:last.due,overdue:last.due<today}:null;
+}
+function v29Decision(c,end=""){
+ const x=[...(c.events||[])].reverse().find(x=>(x.kind==="decision"||x.kind==="appealDecision")&&(!end||x.date<=end));
+ return x?{outcome:x.outcome,date:x.date,reference:x.reference}:null;
+}
+function v29NewPlan(e,form,all,today=v2Date(),id){
+ if(!e)return {error:"Select an employee."};
+ const r={reference:v29Clean(form.reference),registered:v29Clean(form.registered),incident:v29Clean(form.incident),category:v29Clean(form.category),reporting:v29Clean(form.reporting),authority:v29Clean(form.authority),subject:v29Clean(form.subject),allegations:v29Clean(form.allegations),rule:v29Clean(form.rule)};
+ if(!r.reference||!r.category||!r.reporting||!r.authority||!r.subject||!r.allegations)return {error:"Complete the required case particulars."};
+ if(!v2ValidDate(r.registered)||r.registered>today)return {error:"Enter a valid registration date, not in the future."};
+ if(r.incident&&(!v2ValidDate(r.incident)||r.incident>r.registered))return {error:"The incident date must be on or before the registration date."};
+ if(all.some(x=>v29Clean(x.reference).toLowerCase()===r.reference.toLowerCase()))return {error:"This case reference already exists. Open the existing case or enter a unique reference."};
+ return {record:{...r,id,employee:v29Person(e),status:"Registered",events:[]}};
+}
+function v29Allowed(c){const actions=V29_NEXT[c.status]||[];return c.status==="Appeal decided"&&v29Decision(c)?.outcome!=="Remitted / fresh proceedings"?actions.filter(k=>k!=="inquiry"):actions;}
+function v29ActionPlan(c,form,today=v2Date()){
+ const kind=form.kind,def=V29_ACTIONS[kind];
+ if(!c||!def||!v29Allowed(c).includes(kind))return {error:"This action is not available at the current case stage."};
+ const event={kind,date:v29Clean(form.date),reference:v29Clean(form.reference),actor:v29Clean(form.actor),text:v29Clean(form.text),extra:def.extra?v29Clean(form.extra):"",due:def.due?v29Clean(form.due):"",outcome:def.outcomes?v29Clean(form.outcome):""};
+ if(!event.reference||!event.actor||!event.text)return {error:"Enter the document reference, officer / authority and proceeding details."};
+ if(!v2ValidDate(event.date)||event.date<v29LastDate(c)||event.date>today)return {error:"Action date must be on or after the last recorded proceeding, and not in the future."};
+ if(event.due&&(!v2ValidDate(event.due)||event.due<event.date))return {error:"The due date cannot precede the action date."};
+ if(def.extraRequired&&!event.extra)return {error:"Enter inquiry officer / committee particulars."};
+ if(def.outcomes&&!def.outcomes.includes(event.outcome))return {error:"Select the actual recorded outcome."};
+ if(c.events.some(x=>x.kind===kind&&x.reference.toLowerCase()===event.reference.toLowerCase()))return {error:"This proceeding reference has already been recorded for this action."};
+ return {event,record:{...c,status:def.next||c.status,events:[...c.events,event]}};
+}
+function v29Persist(code,record){
+ code=String(code);if(!findEmployeeByCode(code))return "Employee record was not found.";
+ const previous=profileExtras[code],current=previous&&typeof previous==="object"?previous:{};
+ if(current.disciplineCases!==undefined&&!Array.isArray(current.disciplineCases))return "Existing case data is unreadable. Restore a valid JSON backup before editing.";
+ const list=Array.isArray(current.disciplineCases)?current.disciplineCases:[],index=list.findIndex(x=>x?.id===record.id),next=list.slice();
+ if(index<0)next.push(record);else next[index]=record;
+ profileExtras[code]={...current,disciplineCases:next};
+ try{saveExtras();return "";}catch(err){if(previous===undefined)delete profileExtras[code];else profileExtras[code]=previous;return "Unable to save. Check browser storage and export a JSON backup.";}
+}
+const v29Loc=c=>[c.employee.district,c.employee.unit&&c.employee.unit!=="District"?c.employee.unit:""].filter(Boolean).join(" / ")||"Not recorded";
+const v29Designation=c=>[c.employee.designation,c.employee.bps].filter(Boolean).join(" — ");
+function v29InPeriod(c,p){
+ if(!p.from&&!p.to)return true;
+ if(p.to&&c.registered>p.to)return false;
+ const hasActivity=[c.registered,...c.events.map(x=>x.date)].some(d=>v28DateMatch(d,p));
+ const overlapping=!!p.from&&c.registered<p.from&&v29StatusAt(c,p.from)!=="Closed";
+ return hasActivity||overlapping;
+}
+function v29Filter(all,f){
+ const q=v29Clean(f.query).toLowerCase(),digits=q.replace(/\D/g,""),p={from:f.from||"",to:f.to||""};
+ if((p.from&&!v2ValidDate(p.from))||(p.to&&!v2ValidDate(p.to))||(p.from&&p.to&&p.from>p.to))return {error:"Select a valid date range.",rows:[]};
+ const rows=all.filter(({e,c})=>(!q||[c.reference,c.subject,c.employee.name,c.employee.code,e.name,e.cnic].some(x=>v29Clean(x).toLowerCase().includes(q))||(/^[\d\s-]+$/.test(q)&&digits.length>=3&&v29Clean(e.cnic).replace(/\D/g,"").includes(digits)))&&(!f.district||v29Loc(c)===f.district)&&(!f.designation||v29Designation(c)===f.designation)&&(!f.status||c.status===f.status)&&v29InPeriod(c,p));
+ return {rows};
+}
+function v29RegisterValues(c){
+ const due=v29Due(c),decision=v29Decision(c);
+ return [c.reference,c.employee.code,c.employee.name,v29Designation(c),v29Loc(c),c.category,c.subject,c.registered,c.status,v29LastDate(c),due?.date||"",due?.overdue?"Overdue":"",decision?.outcome||""];
+}
+const V29_HEADERS=["Case reference","Employee code","Employee name","Designation / scale","District / unit","Category","Subject","Registered","Current status","Last activity","Due date","Due status","Latest decision"];
+function v29CSV(rows){const quote=x=>'"'+String(x??"").replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"';return "\ufeff"+rows.map(row=>row.map(quote).join(",")).join("\r\n");}
+function v29Paper(title,body,subtitle=""){
+ const logos=v27PERLogos();
+ return {title,body:'<article class="v28-paper"><div class="v28-letterhead"><img src="'+esc(logos.rescue)+'" alt="Rescue 1122"><div><h1>Punjab Emergency Services Department</h1><h2>'+esc(title)+'</h2></div><img src="'+esc(logos.punjab)+'" alt="Punjab"></div><p class="v28-meta">'+esc(subtitle||("Generated "+v28Date(v2Date())))+' · LOCAL DEMONSTRATION — NOT AN AUTHENTICATED ORDER</p>'+body+'<p class="v28-footer">For demonstration and review only. No official signature, dispatch or legal issuance is represented.</p></article>'};
+}
+function v29RegisterReport(rows){
+ const body=v28Metrics([["Cases in selection",rows.length],["Pending proceedings",rows.filter(x=>!["Decided","Appeal decided","Closed"].includes(x.c.status)).length],["Decided / closed",rows.filter(x=>["Decided","Appeal decided","Closed"].includes(x.c.status)).length]])+
+ v28Table(["Case / registration","Employee / designation","District / unit","Subject","Status / decision"],rows.map(({c})=>[[c.reference,v28Date(c.registered)].join("\n"),[c.employee.code,c.employee.name,v29Designation(c)].join("\n"),v29Loc(c),c.subject,[c.status,v29Decision(c)?.outcome,v29Due(c)?.date?"Due: "+v28Date(v29Due(c).date):""].filter(Boolean).join("\n")]),[19,24,14,24,19])+v28Note("District and designation are the particulars recorded when the case was registered. The register shows current case status; activity date filters include ongoing cases.");
+ return v29Paper("Disciplinary Case Register",body);
+}
+function v29CaseFields(c){
+ return [["Case reference",c.reference],["Employee",c.employee.name],["Employee code",c.employee.code],["Designation",v29Designation(c)],["District / unit",v29Loc(c)],["Station / office",c.employee.station],["Registered",v28Date(c.registered)],["Incident date",v28Date(c.incident)],["Category",c.category],["Reporting officer / office",c.reporting],["Competent authority (recorded)",c.authority],["Rule reference (as supplied)",c.rule]];
+}
+function v29CaseDocument(c,event=null,draft=false){
+ if(!event){
+  const body=v28Fields([...v29CaseFields(c),["Current status",c.status],["Latest recorded outcome",v29Decision(c)?.outcome]])+v28Sub("Case subject and reported allegations")+v28Fields([["Subject",c.subject],["Allegations / reported facts",c.allegations]])+
+  v28Sub("Proceedings")+v29EventsTable(c.events)+v28Note("Allegations are not findings. The recorded status and outcome reflect the saved case history.");
+  return v29Paper("DISCIPLINARY CASE RECORD",body,c.reference);
+ }
+ const def=V29_ACTIONS[event.kind];
+ const body=v28Fields([["Case reference",c.reference],["Document reference",event.reference],["Date",v28Date(event.date)],["Employee",c.employee.name],["Service code",c.employee.code],["Designation / scale",v29Designation(c)],["District / station",[v29Loc(c),c.employee.station].filter(Boolean).join(" / ")],["Authority (recorded)",event.actor],["Applicable rule reference (as supplied)",c.rule]])+
+ v28Sub("Subject: "+c.subject)+
+ (event.kind==="notice"?v28Sub("Reported allegations")+ '<p class="v28-text">'+v28Text(c.allegations)+'</p>':"")+
+ v28Sub(def.text)+'<p class="v28-text">'+v28Text(event.text)+'</p>'+
+ (event.extra?v28Sub(def.extra||"Additional particulars")+'<p class="v28-text">'+v28Text(event.extra)+'</p>':"")+
+ (event.due?v28Fields([["Recorded due date",v28Date(event.due)]]):"")+
+ (event.outcome?v28Fields([["Recorded outcome",event.outcome]]):"")+
+ v28Note(draft?"Draft preview only. Review wording and competent authority before recording the proceeding.":"Recorded local document preview. No signature or official issuance is represented.");
+ return v29Paper(def.title||def.label,body,(draft?"DRAFT — ":"RECORDED DEMO COPY — ")+event.reference);
+}
+function v29EventsTable(events){
+ return v28Table(["Date / reference","Proceeding","Authority","Details / outcome"],events.map(x=>[[v28Date(x.date),x.reference].join("\n"),V29_ACTIONS[x.kind]?.label||x.kind,x.actor,[x.text,x.extra,x.outcome,x.due?"Due: "+v28Date(x.due):""].filter(Boolean).join("\n")]),[21,22,19,38]);
+}
+function v29ReportCases(code,p){
+ const cases=v29Cases(code).filter(c=>v29InPeriod(c,p));
+ if(!cases.length)return v28Note("No registered disciplinary cases in the selected period.");
+ return cases.map(c=>{
+  const status=p.to?v29StatusAt(c,p.to):c.status,decision=v29Decision(c,p.to),events=c.events.filter(x=>v28DateMatch(x.date,p));
+  return v28Sub(c.reference+" — "+c.subject)+v28Fields([["Registered",v28Date(c.registered)],["Category",c.category],["Status"+(p.to?" as of "+v28Date(p.to):""),status],["Recorded outcome",decision?.outcome],["District / designation",v29Loc(c)+" / "+v29Designation(c)],["Reported allegations",c.allegations]])+
+   (events.length?v29EventsTable(events):v28Note("No proceeding recorded during the selected period; case was ongoing or registered in this period."));
+ }).join("")+v28Note("Allegations are not findings. Proceeding history is date-filtered; case background is shown for context, and status reflects the selected end date.");
+}
+function v29ProfileRows(code){
+ return v29Cases(code).map(c=>({date:v29LastDate(c),type:"Case "+c.reference,note:c.subject+" — "+c.status+(v29Decision(c)?.outcome?" · "+v29Decision(c).outcome:""),caseId:c.id}));
+}
+let v29SelectedId="",v29PageIndex=0,v29ViewName="register",v29CurrentDoc=null;
+function v29SelectOptions(id,options,placeholder){
+ const el=v29El(id),old=el.value;el.replaceChildren(new Option(placeholder,""),...options.map(x=>new Option(x,x)));if(options.includes(old))el.value=old;
+}
+function v29RefreshFilters(all){
+ const distinct=fn=>[...new Set(all.map(({c})=>fn(c)))].sort((a,b)=>a.localeCompare(b));
+ v29SelectOptions("v29District",distinct(v29Loc),"All districts / units");v29SelectOptions("v29Designation",distinct(v29Designation),"All designations");v29SelectOptions("v29FilterStatus",V29_STATUS,"All statuses");
+}
+function v29FilterValue(){return {query:v29El("v29Query").value,district:v29El("v29District").value,designation:v29El("v29Designation").value,status:v29El("v29FilterStatus").value,from:v29El("v29DateFrom").value,to:v29El("v29DateTo").value};}
+function v29RenderRegister(){
+ const all=v29All(),r=v29Filter(all,v29FilterValue()),rows=r.rows;
+ const metrics=[["Total Cases",all.length],["Pending Proceedings",all.filter(x=>["Registered","Notice recorded","Reply recorded","Inquiry report recorded"].includes(x.c.status)).length],["Under Inquiry",all.filter(x=>x.c.status==="Under inquiry").length],["Appeal Pending",all.filter(x=>x.c.status==="Appeal pending").length],["Decided / Closed",all.filter(x=>["Decided","Appeal decided","Closed"].includes(x.c.status)).length]];
+ v29El("v29Metrics").innerHTML=metrics.map(([label,num])=>'<div class="v29-metric"><strong>'+num+'</strong><span>'+esc(label)+'</span></div>').join("");
+ const root=v29El("v29RegisterTable"),size=15,pages=Math.max(1,Math.ceil(rows.length/size));v29PageIndex=Math.min(v29PageIndex,pages-1);
+ v29El("v29RegisterMessage").textContent=r.error||rows.length+" case(s) match the filters.";
+ v29El("v29Export").disabled=v29El("v29PrintRegister").disabled=!!r.error||!rows.length;
+ v29El("v29Prev").disabled=v29PageIndex===0;v29El("v29Next").disabled=v29PageIndex===pages-1;v29El("v29Page").textContent=rows.length?(v29PageIndex*size+1)+"–"+Math.min(rows.length,(v29PageIndex+1)*size)+" of "+rows.length:"0 cases";
+ if(!rows.length){root.innerHTML='<div class="v28-empty"><strong>'+esc(r.error||"No matching cases")+'</strong><p>'+esc(r.error?"Adjust the date filters.":"Register a new disciplinary case or adjust the filters.")+'</p></div>';return;}
+ const table=document.createElement("table"),thead=document.createElement("thead"),tr=document.createElement("tr"),tbody=document.createElement("tbody");
+ for(const h of ["Case reference / date","Employee","District / designation","Subject","Case status","Due date"]){const th=document.createElement("th");th.textContent=h;tr.append(th);}thead.append(tr);table.append(thead,tbody);
+ for(const {c} of rows.slice(v29PageIndex*size,(v29PageIndex+1)*size)){
+  const tr=document.createElement("tr"),ref=document.createElement("button");ref.type="button";ref.className="v29-link";ref.textContent=c.reference;ref.onclick=()=>v29OpenCase(c.id);
+  const add=(text,small)=>{const td=document.createElement("td");td.textContent=text;if(small){const s=document.createElement("small");s.textContent=small;td.append(s);}tr.append(td);return td;};
+  const first=add("",v28Date(c.registered));first.prepend(ref);
+  add(c.employee.name,c.employee.code);add(v29Loc(c),v29Designation(c));add(c.subject,c.category);
+  const stat=add("",v29Decision(c)?.outcome);const pill=document.createElement("span");pill.className="v29-status";pill.textContent=c.status;stat.prepend(pill);
+  const due=v29Due(c);const d=add(due?v28Date(due.date):"—",due?.overdue?"Overdue":"");if(due?.overdue)d.classList.add("v29-overdue");tbody.append(tr);
+ }
+ root.replaceChildren(table);
+}
+function v29View(view){
+ v29ViewName=view;
+ for(const [key,tab,box] of [["register","v29RegisterTab","v29RegisterView"],["new","v29FormTab","v29FormView"],["detail","v29DetailTab","v29DetailView"]]){v29El(tab).classList.toggle("active",view===key);v29El(box).hidden=view!==key;}
+ if(view==="register")v29RenderRegister();
+ if(view==="new")v29EmployeeSearch();
+ if(view==="detail")v29RenderDetail();
+}
+function v29EmployeeSearch(){
+ const q=v29El("v29EmployeeSearch").value,sel=v29El("v29Employee"),old=sel.value,found=v28SearchEmployees(q);
+ sel.replaceChildren(new Option(q.trim()?(found.length?"Select matching employee":"No employee found"):"Search for an employee first",""),...found.map(e=>new Option([e.name,e.serviceNo,v17Display(e.designation||""),e.district].filter(Boolean).join(" — "),String(e.serviceNo))));sel.disabled=!found.length;
+ if(found.some(e=>String(e.serviceNo)===old))sel.value=old;else if(found.length===1)sel.value=String(found[0].serviceNo);v29EmployeeInfo();
+}
+function v29EmployeeInfo(){
+ const e=findEmployeeByCode(v29El("v29Employee").value);v29El("v29EmployeeInfo").textContent=e?[e.name,"Code: "+e.serviceNo,v17Display(e.designation||""),v28Bps(e.bps),e.district,e.posting].filter(Boolean).join(" · "):"Select an employee to retrieve their particulars.";
+}
+function v29StartNew(code=""){
+ v29El("v29CaseForm").reset();v29El("v29Registered").value=v2Date();v29El("v29FormMessage").textContent="";
+ if(code)v29El("v29EmployeeSearch").value=String(code);v29View("new");
+ if(code){v29El("v29Employee").value=String(code);v29EmployeeInfo();}
+}
+function v29OpenCase(id){
+ if(!v29Find(id))return;v29SelectedId=id;v29El("v29DetailTab").disabled=false;v29View("detail");
+}
+function v29ActionFields(){
+ const def=V29_ACTIONS[v29El("v29Action").value];
+ v29El("v29PreviewAction").disabled=!def?.doc;v29El("v29SaveAction").disabled=!def;
+ v29El("v29TextWrap").hidden=!def;v29El("v29ActionText").required=!!def;v29El("v29ActionTextLabel").textContent=def?.text||"Proceeding details";
+ v29El("v29DueWrap").hidden=!def?.due;v29El("v29ExtraWrap").hidden=!def?.extra;v29El("v29Extra").required=!!def?.extraRequired;v29El("v29ExtraLabel").textContent=def?.extra||"Additional particulars";
+ v29El("v29OutcomeWrap").hidden=!def?.outcomes;v29SelectOptions("v29Outcome",def?.outcomes||[],"Select outcome");v29El("v29Outcome").required=!!def?.outcomes;
+ v29El("v29ActionMessage").textContent="";
+}
+function v29RenderDetail(){
+ const item=v29Find(v29SelectedId);if(!item){v29SelectedId="";v29El("v29DetailTab").disabled=true;v29View("register");return;}
+ const {c}=item,heading=v29El("v29CaseHeading");heading.innerHTML='<h4>'+esc(c.reference)+" — "+esc(c.subject)+'</h4><span class="v29-status">'+esc(c.status)+'</span>';
+ const body=v29El("v29CaseSummary"),fields=[...v29CaseFields(c),["Latest outcome",v29Decision(c)?.outcome],["Recorded due date",v29Due(c)?v28Date(v29Due(c).date)+(v29Due(c).overdue?" · Overdue":""):""],["Reported allegations",c.allegations]];
+ body.innerHTML='<div class="v29-case-card"><dl>'+fields.map(([label,val])=>'<div'+(label==="Reported allegations"?' class="v29-wide"':'')+'><dt>'+esc(label)+'</dt><dd>'+v28Text(val)+'</dd></div>').join("")+'</dl></div>';
+ const rec=document.createElement("button");rec.type="button";rec.className="secondary";rec.textContent="View / Print Case Record";rec.onclick=()=>v29ShowDocument(v29CaseDocument(c));body.append(rec);
+ const root=v29El("v29Timeline");root.innerHTML='<section class="v29-timeline"><h4>Proceeding history</h4><div class="v29-event"><div class="v29-event-date">'+esc(v28Date(c.registered))+'</div><div><h5>Case registered</h5><small>'+esc(c.reference+" · "+c.reporting)+'</small><p>'+esc(c.subject)+'</p></div></div></section>';
+ const list=root.firstElementChild;
+ for(const x of c.events){
+  const def=V29_ACTIONS[x.kind],div=document.createElement("div");div.className="v29-event";
+  div.innerHTML='<div class="v29-event-date">'+esc(v28Date(x.date))+'</div><div><h5>'+esc(def?.label||x.kind)+'</h5><small>'+esc([x.reference,x.actor,x.outcome,x.due?"Due: "+v28Date(x.due):""].filter(Boolean).join(" · "))+'</small><p>'+esc(x.text)+'</p>'+(x.extra?'<p>'+esc(x.extra)+'</p>':"")+'</div>';
+  if(def?.doc){const b=document.createElement("button");b.type="button";b.className="secondary";b.textContent="View Document";b.onclick=()=>v29ShowDocument(v29CaseDocument(c,x,false));div.lastElementChild.append(b);}list.append(div);
+ }
+ v29El("v29ActionForm").reset();v29El("v29ActionDate").value=v2Date();v29El("v29Action").replaceChildren(new Option("Select action",""),...v29Allowed(c).map(k=>new Option(V29_ACTIONS[k].label,k)));v29El("v29Actor").value=c.authority;v29ActionFields();
+ v29El("v29Document").hidden=true;v29CurrentDoc=null;
+}
+function v29ActionValues(){return {kind:v29El("v29Action").value,date:v29El("v29ActionDate").value,reference:v29El("v29ActionRef").value,actor:v29El("v29Actor").value,text:v29El("v29ActionText").value,extra:v29El("v29Extra").value,due:v29El("v29Due").value,outcome:v29El("v29Outcome").value};}
+function v29ShowDocument(report){v29CurrentDoc=report;v29El("v29DocumentBody").innerHTML=report.body;v29El("v29Document").hidden=false;v29El("v29Document").scrollIntoView({behavior:"smooth",block:"start"});}
+function v29Print(report){const w=window.open("","_blank");if(!w){alert("Allow pop-ups to open the printable report.");return;}w.document.open();w.document.write(v28DocumentHTML(report));w.document.close();}
+function v29Mode(on){const section=v29El("section-discipline");section.hidden=!on;section.parentElement.classList.toggle("v29-discipline-mode",on);if(on){if(v29SelectedId&&!v29Find(v29SelectedId)){v29SelectedId="";v29El("v29DetailTab").disabled=true;}v29RefreshFilters(v29All());v29View("register");}}
+function v29RefreshIfOpen(){if(!v29El("section-discipline").hidden){v29RefreshFilters(v29All());v29RenderRegister();if(v29ViewName==="new")v29EmployeeSearch();if(v29ViewName==="detail"&&!v29Find(v29SelectedId)){v29SelectedId="";v29El("v29DetailTab").disabled=true;v29View("register");}}}
+function v29Navigate(code="",caseId=""){
+ document.getElementById("closeModalBtn")?.click();
+ const btn=document.querySelector('.nav-btn[data-nav="discipline"]');btn?.click();
+ if(caseId)v29OpenCase(caseId);else if(code)v29StartNew(code);
+}
+v29El("v29New").onclick=()=>v29StartNew();
+v29El("v29FormTab").onclick=()=>v29View("new");
+v29El("v29RegisterTab").onclick=v29El("v29Back").onclick=v29El("v29CancelNew").onclick=()=>v29View("register");
+v29El("v29DetailTab").onclick=()=>{if(v29SelectedId)v29OpenCase(v29SelectedId);};
+v29El("v29EmployeeSearch").oninput=v29EmployeeSearch;v29El("v29Employee").onchange=v29EmployeeInfo;
+v29El("v29Registered").value=v2Date();
+for(const id of ["v29Query","v29District","v29Designation","v29FilterStatus","v29DateFrom","v29DateTo"]){v29El(id)[id==="v29Query"?"oninput":"onchange"]=()=>{v29PageIndex=0;v29RenderRegister();};}
+v29El("v29Clear").onclick=()=>{for(const id of ["v29Query","v29District","v29Designation","v29FilterStatus","v29DateFrom","v29DateTo"])v29El(id).value="";v29PageIndex=0;v29RenderRegister();};
+v29El("v29Prev").onclick=()=>{v29PageIndex=Math.max(0,v29PageIndex-1);v29RenderRegister();};v29El("v29Next").onclick=()=>{v29PageIndex++;v29RenderRegister();};
+v29El("v29Export").onclick=()=>{const r=v29Filter(v29All(),v29FilterValue());if(!r.error&&r.rows.length)downloadFile("discipline-register-"+v2Date()+".csv",v29CSV([V29_HEADERS,...r.rows.map(({c})=>v29RegisterValues(c))]),"text/csv;charset=utf-8");};
+v29El("v29PrintRegister").onclick=()=>{const r=v29Filter(v29All(),v29FilterValue());if(!r.error&&r.rows.length)v29Print(v29RegisterReport(r.rows));};
+v29El("v29CaseForm").onsubmit=event=>{
+ event.preventDefault();const e=findEmployeeByCode(v29El("v29Employee").value),form={};for(const [key,id] of [["reference","v29Reference"],["registered","v29Registered"],["incident","v29Incident"],["category","v29Category"],["reporting","v29Reporting"],["authority","v29Authority"],["subject","v29Subject"],["allegations","v29Allegations"],["rule","v29Rule"]])form[key]=v29El(id).value;
+ const id=typeof crypto!=="undefined"&&typeof crypto.randomUUID==="function"?crypto.randomUUID():"case-"+Date.now()+"-"+Math.random().toString(36).slice(2);
+ const plan=v29NewPlan(e,form,v29All().map(x=>x.c),v2Date(),id),msg=v29El("v29FormMessage");if(plan.error){msg.textContent=plan.error;return;}
+ const error=v29Persist(e.serviceNo,plan.record);if(error){msg.textContent=error;return;}
+ v29El("v29CaseForm").reset();v29El("v29Registered").value=v2Date();v29RefreshFilters(v29All());v29RenderRegister();v29OpenCase(id);v29El("v29ActionMessage").textContent="Case registered. Record the next proceeding when available.";
+};
+v29El("v29Action").onchange=()=>{v29El("v29Outcome").value="";v29El("v29Due").value="";v29El("v29Extra").value="";v29El("v29ActionText").value="";v29El("v29ActionRef").value="";v29El("v29Document").hidden=true;v29CurrentDoc=null;v29ActionFields();};
+v29El("v29PreviewAction").onclick=()=>{const item=v29Find(v29SelectedId);if(!item)return;const plan=v29ActionPlan(item.c,v29ActionValues());v29El("v29ActionMessage").textContent=plan.error||"";if(!plan.error&&V29_ACTIONS[plan.event.kind]?.doc)v29ShowDocument(v29CaseDocument(item.c,plan.event,true));};
+v29El("v29ActionForm").onsubmit=event=>{
+ event.preventDefault();const item=v29Find(v29SelectedId);if(!item)return;const plan=v29ActionPlan(item.c,v29ActionValues());if(plan.error){v29El("v29ActionMessage").textContent=plan.error;return;}
+ if(!confirm("Record this proceeding in the local case history? This does not issue an official document."))return;
+ const error=v29Persist(item.e.serviceNo,plan.record);if(error){v29El("v29ActionMessage").textContent=error;return;}
+ v29RenderRegister();v29RenderDetail();v29El("v29ActionMessage").textContent="Proceeding saved · "+plan.record.status;
+ if(V29_ACTIONS[plan.event.kind]?.doc)v29ShowDocument(v29CaseDocument(plan.record,plan.event,false));
+};
+v29El("v29DownloadDoc").onclick=()=>{if(v29CurrentDoc)downloadFile("discipline-document-"+v2Date()+".html",v28DocumentHTML(v29CurrentDoc),"text/html;charset=utf-8");};
+v29El("v29PrintDoc").onclick=()=>{if(v29CurrentDoc)v29Print(v29CurrentDoc);};
+v29El("v29CloseDoc").onclick=()=>{v29El("v29Document").hidden=true;v29CurrentDoc=null;};
+v29El("v29ProfileOpen").onclick=()=>v29Navigate(activeProfileServiceNo);
 
 // Provide year choices for stored data and the current year.
 const yearSelect=document.getElementById("analyticsYear");
